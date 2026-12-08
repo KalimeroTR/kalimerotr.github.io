@@ -1,7 +1,7 @@
 // KalimeroTR Abone Sayacı Modülü
-// Gerçek abone sayını SUBSCRIBER_COUNT değerine yaz; sahte rastgele artırma kapalıdır.
+// Güncel abone sayını SUBSCRIBER_COUNT değerine yaz.
 (function () {
-  const SUBSCRIBER_COUNT = 0; // Güncel abone sayını buraya gir
+  const SUBSCRIBER_COUNT = 0;
 
   function formatCount(num) {
     return new Intl.NumberFormat("tr-TR").format(num);

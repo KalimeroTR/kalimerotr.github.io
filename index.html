@@ -3,20 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>KalimeroTR | Oyun İçerik Üreticisi &amp; Geliştirici</title>
-  <meta name="description" content="KalimeroTR resmi web sitesi. Gameplay videoları, Valorant ve CS2 Shorts içerikleri, Oto-Tycoon oyun geliştirme süreci ve ekipman detayları." />
-  <meta name="keywords" content="KalimeroTR, oyun videoları, CS2, Valorant, EA FC 26, Forza Horizon 5, Oto-Tycoon, Unity 6" />
-  <meta name="author" content="KalimeroTR" />
+  <title>KalimeroTR | Resmî YouTube Kanal Tanıtımı</title>
+  <meta name="description" content="KalimeroTR YouTube kanalı tanıtım sitesi. Son videolar, Shorts içerikleri, FPS, Simülasyon, Yarış ve MOBA kategorileri ile ekipman detayları." />
   <meta name="theme-color" content="#090d16" />
-  <link rel="canonical" href="https://kalimerotr.com.tr/" />
-
-  <!-- Open Graph / Sosyal Medya -->
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="KalimeroTR | Resmi Web Sitesi" />
-  <meta property="og:description" content="Gameplay videoları, kısa editler, Oto-Tycoon geliştirme günlüğü ve kurulum detayları." />
-  <meta property="og:url" content="https://kalimerotr.com.tr/" />
-
-  <!-- Sayfa yüklenmeden önce kayıtlı tema ve seçenekleri uygula (titremeyi önler) -->
+  <link rel="icon" type="image/webp" href="logo.webp" />
   <script>
     (function () {
       try {
@@ -32,300 +22,1074 @@
       } catch (e) {}
     })();
   </script>
+  <style>
+    :root {
+      --bg: #080c14;
+      --bg-elev: #0f1626;
+      --card: rgba(17, 25, 43, 0.78);
+      --card-border: rgba(148, 163, 184, 0.16);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #00e5ff;
+      --accent-2: #8b5cf6;
+      --danger: #f43f5e;
+      --radius: 18px;
+      --shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+    }
+    html[data-theme="arena-gold"] {
+      --bg: #0d0b07;
+      --bg-elev: #18140c;
+      --card: rgba(28, 23, 13, 0.82);
+      --card-border: rgba(250, 204, 21, 0.2);
+      --accent: #facc15;
+      --accent-2: #f97316;
+    }
+    html[data-theme="synthwave"] {
+      --bg: #0d0718;
+      --bg-elev: #190e2e;
+      --card: rgba(31, 16, 56, 0.82);
+      --card-border: rgba(236, 72, 153, 0.24);
+      --accent: #ec4899;
+      --accent-2: #38bdf8;
+    }
+    html[data-theme="matrix-pro"] {
+      --bg: #050d08;
+      --bg-elev: #0b1a10;
+      --card: rgba(12, 28, 18, 0.84);
+      --card-border: rgba(34, 197, 94, 0.22);
+      --accent: #22c55e;
+      --accent-2: #10b981;
+    }
+    html[data-theme="light"] {
+      --bg: #f4f7fb;
+      --bg-elev: #ffffff;
+      --card: rgba(255, 255, 255, 0.9);
+      --card-border: rgba(15, 23, 42, 0.12);
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #0284c7;
+      --accent-2: #7c3aed;
+      --shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+    }
+    html[data-compact="on"] section { padding: 44px 0; }
+    html[data-glow="off"] .glow-box { box-shadow: none !important; }
+    html[data-animations="off"] * { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
 
-  <link rel="stylesheet" href="style.css" />
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+    #particleCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.65;
+    }
+    .page-wrap { position: relative; z-index: 1; }
+    .container { width: min(1160px, 92%); margin: 0 auto; }
+
+    /* Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(14px);
+      background: color-mix(in srgb, var(--bg) 80%, transparent);
+      border-bottom: 1px solid var(--card-border);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 70px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: 0.3px;
+    }
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1px solid var(--card-border);
+    }
+    .brand-accent { color: var(--accent); }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.92rem;
+      padding: 8px 12px;
+      border-radius: 10px;
+      transition: 0.2s ease;
+    }
+    .nav-links a:hover { color: var(--text); background: var(--card); }
+
+    .theme-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    select, button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .theme-select {
+      background: var(--bg-elev);
+      color: var(--text);
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      padding: 7px 11px;
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 1px solid var(--card-border);
+      background: var(--bg-elev);
+      color: var(--text);
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      text-decoration: none;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+    .btn:hover { transform: translateY(-2px); border-color: var(--accent); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #061018;
+      border: none;
+    }
+    html[data-theme="light"] .btn-primary { color: #ffffff; }
+
+    /* Hero */
+    .hero { padding: 42px 0 28px; }
+    .hero-banner {
+      position: relative;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1px solid var(--card-border);
+      min-height: 220px;
+      max-height: 300px;
+      margin-bottom: 24px;
+      background: linear-gradient(120deg, var(--bg-elev), color-mix(in srgb, var(--accent) 18%, var(--bg)));
+    }
+    .hero-banner img {
+      width: 100%;
+      height: 100%;
+      max-height: 300px;
+      object-fit: cover;
+      display: block;
+    }
+    .hero-banner-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(8,12,20,0.82) 0%, rgba(8,12,20,0.25) 60%, transparent 100%);
+      display: flex;
+      align-items: flex-end;
+      padding: 20px 24px;
+    }
+    .banner-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(8, 12, 20, 0.75);
+      border: 1px solid var(--card-border);
+      color: #f8fafc;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 24px;
+      align-items: start;
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 4vw, 3.1rem);
+      line-height: 1.15;
+      font-weight: 900;
+      margin-bottom: 14px;
+    }
+    .hero p { color: var(--muted); font-size: 1rem; margin-bottom: 20px; }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 22px; }
+
+    /* 2x2 Info Grid */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 16px;
+      backdrop-filter: blur(12px);
+      box-shadow: var(--shadow);
+      transform-style: preserve-3d;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .stat-card:hover { border-color: var(--accent); }
+    .stat-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .live-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 10px #22c55e;
+      display: inline-block;
+    }
+    .stat-sub { font-size: 0.88rem; color: var(--muted); }
+    .sub-number { font-size: 1.35rem; font-weight: 900; color: var(--text); }
+
+    /* Latest Video Card */
+    .latest-card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      backdrop-filter: blur(12px);
+      box-shadow: var(--shadow);
+    }
+    .thumb-wrap {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      background: #05080f;
+      cursor: pointer;
+      overflow: hidden;
+    }
+    .thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.3s ease;
+    }
+    .thumb-wrap:hover img { transform: scale(1.04); }
+    .play-badge {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0, 0, 0, 0.28);
+    }
+    .play-circle {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #061018;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 1.2rem;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    }
+    .card-body { padding: 18px; }
+    .tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    .card-title { font-size: 1.1rem; font-weight: 800; margin-bottom: 12px; }
+
+    /* Sections */
+    section { padding: 64px 0; }
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+    .section-head h2 { font-size: clamp(1.5rem, 2.8vw, 2.1rem); font-weight: 900; }
+    .section-head p { color: var(--muted); max-width: 640px; font-size: 0.95rem; }
+
+    .cat-badge-bar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+    .cat-pill {
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--text);
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 20px;
+      backdrop-filter: blur(12px);
+      box-shadow: var(--shadow);
+      transform-style: preserve-3d;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .panel:hover { border-color: var(--accent); }
+    .panel h3 { font-size: 1.08rem; font-weight: 800; margin-bottom: 8px; }
+    .panel p { color: var(--muted); font-size: 0.92rem; }
+
+    /* Shorts Strip */
+    .shorts-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 16px;
+    }
+    .short-card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .short-card:hover { transform: translateY(-4px); border-color: var(--accent); }
+    .short-thumb {
+      aspect-ratio: 9 / 16;
+      max-height: 320px;
+      width: 100%;
+      position: relative;
+      background: #05080f;
+    }
+    .short-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    /* FAQ */
+    .faq-list { display: flex; flex-direction: column; gap: 12px; }
+    .faq-item {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    .faq-q {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: none;
+      color: var(--text);
+      padding: 16px 20px;
+      font-size: 1rem;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .faq-a {
+      display: none;
+      padding: 0 20px 16px;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+    .faq-item.open .faq-a { display: block; }
+
+    /* Contact & Footer */
+    .contact-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    footer {
+      border-top: 1px solid var(--card-border);
+      padding: 26px 0;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 15, 0.78);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 60;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      width: min(720px, 100%);
+      background: var(--bg-elev);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+      color: var(--text);
+    }
+    .modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .close-btn {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      color: var(--text);
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      font-size: 1.1rem;
+      font-weight: 800;
+    }
+    .embed-frame {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border: none;
+      border-radius: 12px;
+      background: #000;
+    }
+    .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+    .field label { font-size: 0.88rem; font-weight: 700; color: var(--muted); }
+    .field input, .field textarea {
+      width: 100%;
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 0.94rem;
+    }
+    .modal-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: var(--accent);
+      color: #061018;
+      font-weight: 800;
+      padding: 10px 16px;
+      border-radius: 12px;
+      z-index: 80;
+      display: none;
+      box-shadow: var(--shadow);
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .grid-4 { grid-template-columns: repeat(2, 1fr); }
+      .grid-3 { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .stats-grid, .grid-4 { grid-template-columns: 1fr; }
+    }
+  </style>
 </head>
 <body>
-  <!-- Üst Menü / Navbar -->
-  <header class="navbar">
-    <div class="container nav-inner">
-      <a href="#ana-sayfa" class="brand" data-tab-link="ana-sayfa">
-        <span class="brand-badge">K</span>
-        <span class="brand-text">Kalimero<span class="brand-accent">TR</span></span>
-      </a>
+  <canvas id="particleCanvas"></canvas>
+  <div class="page-wrap">
+    <header class="navbar">
+      <div class="container nav-inner">
+        <a href="#ust" class="brand">
+          <img src="logo.webp" alt="KalimeroTR Logo" class="brand-logo" onerror="this.style.display='none'" />
+          <span>Kalimero<span class="brand-accent">TR</span></span>
+        </a>
 
-      <nav class="nav-tabs" aria-label="Ana Menü">
-        <button type="button" class="tab-btn active" data-tab="ana-sayfa">Ana Sayfa</button>
-        <button type="button" class="tab-btn" data-tab="oyunlar">Oyunlar &amp; İçerik</button>
-        <button type="button" class="tab-btn" data-tab="projeler">Oto-Tycoon</button>
-        <button type="button" class="tab-btn" data-tab="ekipman">Ekipman</button>
-        <button type="button" class="tab-btn options-trigger" data-tab="secenekler">
-          <span class="gear-icon" aria-hidden="true">⚙</span> Seçenekler
-        </button>
-      </nav>
+        <nav class="nav-links" aria-label="Bölümler">
+          <a href="#son-videolar">Son Videolar</a>
+          <a href="#shorts">Shorts</a>
+          <a href="#kanal-icerigi">Kanal İçeriği</a>
+          <a href="#hakkimda">Hakkımda &amp; Ekipmanlar</a>
+          <a href="#sss">SSS</a>
+          <a href="#iletisim">İletişim</a>
+        </nav>
+
+        <div class="theme-controls">
+          <select id="themeSelect" class="theme-select" aria-label="Tema Seç">
+            <option value="cyber-neon">Cyber Neon</option>
+            <option value="arena-gold">Arena Gold</option>
+            <option value="synthwave">Synthwave</option>
+            <option value="matrix-pro">Matrix Pro</option>
+            <option value="light">Aydınlık</option>
+          </select>
+          <button type="button" id="toggleParticlesBtn" class="btn" style="padding:7px 11px;font-size:0.84rem;">Parçacık: Açık</button>
+        </div>
+      </div>
+    </header>
+
+    <main id="ust">
+      <section class="hero" style="padding-bottom:24px;">
+        <div class="container">
+          <div class="hero-banner glow-box">
+            <img src="banner.webp" alt="KalimeroTR Banner" onerror="this.style.display='none'" />
+            <div class="hero-banner-overlay">
+              <span class="banner-pill">KalimeroTR • Oyun • Eğlence • Rekabet</span>
+            </div>
+          </div>
+
+          <div class="hero-grid">
+            <div>
+              <h1>Kalimero<span class="brand-accent">TR</span> YouTube Kanalı</h1>
+              <p>Akıcı oynanış kayıtları, bol sohbetli rekabet maçları ve ritimli kısa kliplerle düzenli YouTube içerikleri üretiyorum.</p>
+              <div class="hero-actions">
+                <a href="https://www.youtube.com/@kalimerotr" target="_blank" rel="noopener noreferrer" class="btn btn-primary">YouTube Kanalına Git</a>
+                <a href="#son-videolar" class="btn">Son Videoları Gör</a>
+              </div>
+
+              <div class="stats-grid">
+                <div class="stat-card tilt-card glow-box">
+                  <div class="stat-title"><span class="live-dot"></span> Canlı Abone Sayacı</div>
+                  <div class="sub-number" data-sub-counter id="liveSubCount">0</div>
+                  <div class="stat-sub">Güncel kanal abone sayısı</div>
+                </div>
+                <div class="stat-card tilt-card glow-box">
+                  <div class="stat-title">1080p 60 FPS</div>
+                  <div class="stat-sub">Net görüntü ve dengeli ses kurgusu</div>
+                </div>
+                <div class="stat-card tilt-card glow-box">
+                  <div class="stat-title">Maçlar &amp; Editler</div>
+                  <div class="stat-sub">Uzun karşılaşmalar ve hızlı Shorts klipleri</div>
+                </div>
+                <div class="stat-card tilt-card glow-box">
+                  <div class="stat-title">Sıfır Tekdüzelik</div>
+                  <div class="stat-sub">Her bölümde farklı oyun anları ve rekabet</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="latest-card tilt-card glow-box" id="heroLatestCard"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="son-videolar">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <span class="tag">YouTube Arşivi</span>
+              <h2>Son Videolar</h2>
+            </div>
+            <p>Kanaldaki tam uzunluktaki oynanış videoları en yeniden eskiye doğru sıralanır.</p>
+          </div>
+          <div class="grid-3" id="videosGrid"></div>
+        </div>
+      </section>
+
+      <section id="shorts">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <span class="tag">Dikey Klipler</span>
+              <h2>YouTube Shorts</h2>
+            </div>
+            <p>Hızlı anlar, editler ve kısa oynanış kesitleri.</p>
+          </div>
+          <div class="shorts-strip" id="shortsGrid"></div>
+        </div>
+      </section>
+
+      <section id="kanal-icerigi">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <span class="tag">4 Ana Oyun Türü</span>
+              <h2>Kanal İçeriği</h2>
+            </div>
+            <p>Kanaldaki içerikler dört ana tür altında toplanır.</p>
+          </div>
+
+          <div class="cat-badge-bar">
+            <span class="cat-pill">FPS</span>
+            <span class="cat-pill">Simülasyon</span>
+            <span class="cat-pill">Yarış</span>
+            <span class="cat-pill">MOBA</span>
+          </div>
+
+          <div class="grid-4">
+            <div class="panel tilt-card glow-box">
+              <span class="tag">Kategori 01</span>
+              <h3>FPS</h3>
+              <p>Valorant ve Counter-Strike 2 odaklı refleks, vuruş ve kurgu ağırlıklı klipler.</p>
+            </div>
+            <div class="panel tilt-card glow-box">
+              <span class="tag">Kategori 02</span>
+              <h3>Simülasyon</h3>
+              <p>EA FC 26 ve eFootball karşılaşmaları, paket açılımları ve saha içi mücadeleler.</p>
+            </div>
+            <div class="panel tilt-card glow-box">
+              <span class="tag">Kategori 03</span>
+              <h3>Yarış</h3>
+              <p>Forza Horizon ve Rocket League ile yüksek tempolu hız, drift ve aksiyon anları.</p>
+            </div>
+            <div class="panel tilt-card glow-box">
+              <span class="tag">Kategori 04</span>
+              <h3>MOBA</h3>
+              <p>League of Legends orman oyunları, baskınlar ve bol aksiyonlu maç kesitleri.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="hakkimda">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <span class="tag">Kurulum &amp; Tarz</span>
+              <h2>Hakkımda &amp; Ekipmanlarım</h2>
+            </div>
+            <p>Kayıt, kurgu ve oynanış kalitesini besleyen donanım ve üretim yaklaşımı.</p>
+          </div>
+
+          <div class="grid-3">
+            <div class="panel tilt-card glow-box">
+              <h3>İçerik Yaklaşımı</h3>
+              <p>Kurguda tempoyu diri tutan, doğal tepkileri öne çıkaran ve izleyicinin vaktini boşa harcamayan videolar hazırlıyorum.</p>
+            </div>
+            <div class="panel tilt-card glow-box">
+              <h3>PC &amp; Ekran</h3>
+              <p>AMD Ryzen 5 7500F, NVIDIA GeForce RTX 4060, 16 GB DDR5 RAM, 1 TB NVMe SSD ve 240 Hz monitör ile akıcı oynanış.</p>
+            </div>
+            <div class="panel tilt-card glow-box">
+              <h3>Kayıt, Ses &amp; Kontrol</h3>
+              <p>OBS Studio kayıtları, Razer BlackShark V2 X kulaklık, Gamepower Ogre klavye ve kablosuz kontrolcü düzeni.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="sss">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <span class="tag">Merak Edilenler</span>
+              <h2>Sıkça Sorulan Sorular</h2>
+            </div>
+          </div>
+
+          <div class="faq-list">
+            <div class="faq-item">
+              <button type="button" class="faq-q">
+                <span>Canlı yayın açıyor musun?</span>
+                <span>+</span>
+              </button>
+              <div class="faq-a">
+                Şu an düzenli canlı yayın açmıyorum; tüm odağım YouTube videoları ve Shorts içeriklerinde. Kanalı takip ederek destek vermek için abone olabilirsin.
+              </div>
+            </div>
+            <div class="faq-item">
+              <button type="button" class="faq-q">
+                <span>Kanalda hangi oyunlar yer alıyor?</span>
+                <span>+</span>
+              </button>
+              <div class="faq-a">
+                FPS, Simülasyon, Yarış ve MOBA kategorilerinde EA FC 26, eFootball, Rocket League, League of Legends, Valorant ve CS2 gibi oyunlardan içerikler paylaşılıyor.
+              </div>
+            </div>
+            <div class="faq-item">
+              <button type="button" class="faq-q">
+                <span>Yeni videolar nereye ekleniyor?</span>
+                <span>+</span>
+              </button>
+              <div class="faq-a">
+                Tüm uzun videolar ve Shorts içerikleri YouTube kanalında yayınlanıyor; sitedeki listeler de kanal akışına göre güncelleniyor.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="iletisim">
+        <div class="container">
+          <div class="panel glow-box contact-box">
+            <div>
+              <span class="tag">İletişim</span>
+              <h3>İş Birliği &amp; Mesaj</h3>
+              <p>E-posta adresi: <strong id="contactEmailText">yigitcanbicer.reklam@gmail.com</strong></p>
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <button type="button" id="copyEmailBtn" class="btn">E-postayı Kopyala</button>
+              <button type="button" id="openMailModalBtn" class="btn btn-primary">Mail Gönder</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container footer-inner">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <img src="logo.webp" alt="KalimeroTR" style="width:26px;height:26px;border-radius:6px;object-fit:cover;" onerror="this.style.display='none'" />
+          <span>KalimeroTR • YouTube Kanal Tanıtım Sitesi</span>
+        </div>
+        <span>Tüm hakları saklıdır.</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Video Modal -->
+  <div class="modal-backdrop" id="videoModal" aria-hidden="true">
+    <div class="modal-box">
+      <div class="modal-top">
+        <h3 id="videoModalTitle" style="font-size:1.05rem;font-weight:800;">Video Oynatıcı</h3>
+        <button type="button" class="close-btn" id="closeVideoModal" aria-label="Kapat">×</button>
+      </div>
+      <iframe id="videoIframe" class="embed-frame" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
     </div>
-  </header>
+  </div>
 
-  <!-- Ana İçerik Alanı -->
-  <main class="container main-content">
-    <!-- SEKME 1: ANA SAYFA -->
-    <section id="tab-ana-sayfa" class="tab-panel active">
-      <div class="hero-card">
-        <div class="hero-tag">OYUN • EDİT • OYUN GELİŞTİRME</div>
-        <h1>Merhaba, Ben <span class="accent-text">KalimeroTR</span></h1>
-        <p class="hero-desc">
-          YouTube ve canlı yayın platformlarında rekabetçi FPS, futbol ve yarış simülasyonu içerikleri üretiyor;
-          aynı zamanda Unity 6 ile 2D izometrik otomobil şirketi simülasyonu <strong>Oto-Tycoon</strong>'u geliştiriyorum.
-        </p>
-        <div class="hero-actions">
-          <button type="button" class="btn btn-primary" data-tab-link="oyunlar">İçerikleri İncele</button>
-          <button type="button" class="btn btn-secondary" data-tab-link="secenekler">Tema &amp; Seçenekler</button>
-        </div>
+  <!-- Mail Modal -->
+  <div class="modal-backdrop" id="mailModal" aria-hidden="true">
+    <div class="modal-box">
+      <div class="modal-top">
+        <h3 style="font-size:1.1rem;font-weight:800;">Mail Gönder</h3>
+        <button type="button" class="close-btn" id="closeMailModal" aria-label="Kapat">×</button>
       </div>
-
-      <div class="grid-3">
-        <article class="card">
-          <div class="card-kicker">YOUTUBE &amp; SHORTS</div>
-          <h3>Hızlı Editler &amp; Maç Özetleri</h3>
-          <p>
-            Valorant müzikli highlight Shorts videoları, CS2 maç kesitleri ve EA FC 26 oynanış bölümleri
-            yüksek kare hızı ve çok kanallı ses kurgusuyla hazırlanıyor.
-          </p>
-        </article>
-
-        <article class="card">
-          <div class="card-kicker">BAĞIMSIZ GELİŞTİRİCİ</div>
-          <h3>Oto-Tycoon (Unity 6)</h3>
-          <p>
-            1900 yılından 2100 yılına uzanan otomotiv tarihinde kendi markanı kur, Ar-Ge yatırımları yap,
-            fabrikalarını büyüt ve küresel rakiplerle rekabet et.
-          </p>
-        </article>
-
-        <article class="card">
-          <div class="card-kicker">CANLI &amp; TOPLULUK</div>
-          <h3>Çoklu Platform Varlığı</h3>
-          <p>
-            Tüm yayın ve profil hesaplarına tek merkezden ulaşabilir, aktif temayı sağ üstteki
-            <strong>Seçenekler</strong> sekmesinden zevkine göre değiştirebilirsin.
-          </p>
-        </article>
+      <div class="field">
+        <label for="mailSubject">Konu</label>
+        <input type="text" id="mailSubject" placeholder="İçerik / İş Birliği" />
       </div>
-
-      <div class="card social-card">
-        <div class="section-head">
-          <h2>Resmi Hesaplar</h2>
-          <span class="pill">@KalimeroTR</span>
-        </div>
-        <div class="social-links">
-          <a href="https://www.youtube.com/@KalimeroTR" target="_blank" rel="noopener noreferrer" class="social-btn">YouTube</a>
-          <a href="https://kick.com/kalimerotr" target="_blank" rel="noopener noreferrer" class="social-btn">Kick</a>
-          <a href="https://www.twitch.tv/kalimerotr" target="_blank" rel="noopener noreferrer" class="social-btn">Twitch</a>
-          <a href="https://www.faceit.com/en/players/KalimeroTR" target="_blank" rel="noopener noreferrer" class="social-btn">FACEIT</a>
-        </div>
+      <div class="field">
+        <label for="mailBody">Mesajın</label>
+        <textarea id="mailBody" rows="4" placeholder="Mesajını buraya yaz..."></textarea>
       </div>
-    </section>
-
-    <!-- SEKME 2: OYUNLAR & İÇERİK -->
-    <section id="tab-oyunlar" class="tab-panel">
-      <div class="section-header">
-        <h2>Oyunlar &amp; Video Serileri</h2>
-        <p>Kanalda ve yayınlarda aktif olarak yer alan ana oyun kategorileri.</p>
+      <div class="modal-actions">
+        <button type="button" id="sendGmailWebBtn" class="btn btn-primary">Gmail Web ile Gönder</button>
+        <button type="button" id="sendMailtoBtn" class="btn">Mail Uygulamasında Aç</button>
+        <button type="button" id="copyMailPayloadBtn" class="btn">Mesajı &amp; Adresi Kopyala</button>
       </div>
-
-      <div class="grid-2">
-        <article class="card">
-          <div class="card-top">
-            <span class="badge">FPS / REKABETÇİ</span>
-            <span class="meta-text">PC • 240Hz</span>
-          </div>
-          <h3>Counter-Strike 2</h3>
-          <p>Rekabetçi dereceli maçlar, FACEIT karşılaşmaları, özel görünüm ayarları ve maç içi kritik anlar.</p>
-        </article>
-
-        <article class="card">
-          <div class="card-top">
-            <span class="badge">SHORTS / EDİT</span>
-            <span class="meta-text">PC • 60 FPS</span>
-          </div>
-          <h3>Valorant Highlight Clips</h3>
-          <p>Ritim senkronlu geçişler, keyframe efektleri ve yüksek tempolu kısa dikey videolar.</p>
-        </article>
-
-        <article class="card">
-          <div class="card-top">
-            <span class="badge">SPOR / FUTBOL</span>
-            <span class="meta-text">PC &amp; Mobil</span>
-          </div>
-          <h3>EA FC 26 &amp; eFootball</h3>
-          <p>Kariyer modu bölümleri, çevrimiçi rekabetçi maçlar ve kadro kurma içerikleri.</p>
-        </article>
-
-        <article class="card">
-          <div class="card-top">
-            <span class="badge">YARIŞ / SİMÜLASYON</span>
-            <span class="meta-text">PC / Xbox</span>
-          </div>
-          <h3>Forza Horizon 4 &amp; 5 / F1</h3>
-          <p>Açık dünya sürüşleri, özel araç ayarları ve pist dereceleri.</p>
-        </article>
-      </div>
-    </section>
-
-    <!-- SEKME 3: PROJELER (OTO-TYCOON) -->
-    <section id="tab-projeler" class="tab-panel">
-      <div class="hero-card">
-        <div class="hero-tag">UNITY 6 • 2D İZOMETRİK SİMÜLASYON</div>
-        <h2>Oto-Tycoon Geliştirme Merkezi</h2>
-        <p class="hero-desc">
-          Otomobil endüstrisinin doğuşundan geleceğin elektrikli ve otonom araçlarına kadar uzanan
-          kapsamlı bir yönetim ve üretim simülasyonu.
-        </p>
-
-        <div class="grid-3 mt-1">
-          <div class="sub-box">
-            <h4>1900 – 2100 Dönemleri</h4>
-            <p>Tarihsel dönem geçişleri, değişen yakıt teknolojileri ve küresel ekonomik dalgalanmalar.</p>
-          </div>
-          <div class="sub-box">
-            <h4>Ar-Ge &amp; Mühendislik</h4>
-            <p>Motor, şasi, aerodinami ve güvenlik teknolojilerini geliştirerek rakiplerin önüne geç.</p>
-          </div>
-          <div class="sub-box">
-            <h4>Mobil Odaklı Arayüz</h4>
-            <p>Farklı ekran oranlarına tam uyumlu ölçeklenen 2D izometrik fabrika ve showroom ekranları.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SEKME 4: EKİPMAN -->
-    <section id="tab-ekipman" class="tab-panel">
-      <div class="section-header">
-        <h2>Sistem &amp; Ekipman</h2>
-        <p>Kayıt, kurgu ve oyun performansı için kullanılan donanım bileşenleri.</p>
-      </div>
-
-      <div class="grid-2">
-        <div class="card">
-          <h3>Bilgisayar Bileşenleri</h3>
-          <ul class="spec-list">
-            <li><span>İşlemci</span><strong>AMD Ryzen 5 7500F</strong></li>
-            <li><span>Ekran Kartı</span><strong>NVIDIA GeForce RTX 4060</strong></li>
-            <li><span>Bellek (RAM)</span><strong>16 GB DDR5 (EXPO Aktif)</strong></li>
-            <li><span>Depolama</span><strong>Crucial P3 Plus 1 TB NVMe SSD</strong></li>
-          </ul>
-        </div>
-
-        <div class="card">
-          <h3>Çevre Birimleri &amp; Yazılım</h3>
-          <ul class="spec-list">
-            <li><span>Monitör</span><strong>Samsung Odyssey G4 240Hz</strong></li>
-            <li><span>Kulaklık</span><strong>Razer BlackShark V2 X</strong></li>
-            <li><span>Klavye</span><strong>Gamepower Ogre Mekanik</strong></li>
-            <li><span>Kayıt &amp; Kurgu</span><strong>OBS Studio (HEVC) &amp; CapCut</strong></li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- SEKME 5: SEÇENEKLER (TEMALAR & SİTE AYARLARI) -->
-    <section id="tab-secenekler" class="tab-panel">
-      <div class="section-header">
-        <h2>Site Seçenekleri &amp; Temalar</h2>
-        <p>Yaptığın tüm seçimler tarayıcına otomatik kaydedilir ve site genelinde anında aktif olur.</p>
-      </div>
-
-      <div class="card mb-1">
-        <div class="section-head">
-          <h3>Renk Teması Seçimi (5 Tema)</h3>
-          <span id="active-theme-label" class="pill">Aktif: Cyber Neon</span>
-        </div>
-        <div class="theme-grid">
-          <button type="button" class="theme-choice active" data-theme-btn="cyber-neon">
-            <span class="swatch swatch-cyber"></span>
-            <span class="choice-info">
-              <strong>Cyber Neon</strong>
-              <small>Varsayılan camgöbeği &amp; gece mavisi</small>
-            </span>
-          </button>
-
-          <button type="button" class="theme-choice" data-theme-btn="aydinlik">
-            <span class="swatch swatch-light"></span>
-            <span class="choice-info">
-              <strong>Aydınlık</strong>
-              <small>Yüksek okunabilirlikli açık arayüz</small>
-            </span>
-          </button>
-
-          <button type="button" class="theme-choice" data-theme-btn="arena-gold">
-            <span class="swatch swatch-gold"></span>
-            <span class="choice-info">
-              <strong>Arena Gold</strong>
-              <small>Şampiyonlar ligi altın &amp; koyu bronz</small>
-            </span>
-          </button>
-
-          <button type="button" class="theme-choice" data-theme-btn="matrix-pro">
-            <span class="swatch swatch-matrix"></span>
-            <span class="choice-info">
-              <strong>Matrix Pro</strong>
-              <small>Klasik terminal yeşili &amp; siyah</small>
-            </span>
-          </button>
-
-          <button type="button" class="theme-choice" data-theme-btn="synthwave">
-            <span class="swatch swatch-synth"></span>
-            <span class="choice-info">
-              <strong>Synthwave</strong>
-              <small>Retro mor &amp; neon pembe vurgular</small>
-            </span>
-          </button>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="section-head">
-          <h3>Görünüm &amp; Performans Seçenekleri</h3>
-          <button type="button" id="reset-options-btn" class="btn-reset">Varsayılana Sıfırla</button>
-        </div>
-
-        <div class="options-list">
-          <div class="option-row">
-            <div>
-              <strong>Arayüz Animasyonları</strong>
-              <p>Geçiş efektlerini ve kart hareketlerini açıp kapatır.</p>
-            </div>
-            <button type="button" class="toggle-btn active" data-option-btn="animations" aria-pressed="true">
-              Açık
-            </button>
-          </div>
-
-          <div class="option-row">
-            <div>
-              <strong>Neon Parlama (Glow) Efektleri</strong>
-              <p>Kenarlık ışımalarını ve vurgu gölgelerini kontrol eder.</p>
-            </div>
-            <button type="button" class="toggle-btn active" data-option-btn="glow" aria-pressed="true">
-              Açık
-            </button>
-          </div>
-
-          <div class="option-row">
-            <div>
-              <strong>Kompakt Görünüm Modu</strong>
-              <p>Kart boşluklarını daraltarak ekranda daha fazla içerik gösterir.</p>
-            </div>
-            <button type="button" class="toggle-btn" data-option-btn="compact" aria-pressed="false">
-              Kapalı
-            </button>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- Bildirim Çubuğu (Toast) -->
-  <div id="status-toast" class="toast" role="status" aria-live="polite"></div>
-
-  <!-- Alt Bilgi -->
-  <footer class="footer">
-    <div class="container footer-inner">
-      <span>© 2026 KalimeroTR • Tüm Hakları Saklıdır</span>
-      <span>kalimerotr.com.tr</span>
     </div>
-  </footer>
+  </div>
 
-  <script src="main.js"></script>
+  <div class="toast" id="toastBox"></div>
+
+  <script src="subscriber-counter.js"></script>
+  <script>
+    const CHANNEL_VIDEOS = [
+      {
+        id: "eFootball-2027",
+        ytId: "VIDcn2JoJmA",
+        title: "BU KADAR BOŞ YAPILAN MAÇ GÖRMEDİNİZ!! | eFootball",
+        category: "Simülasyon",
+        date: "Güncel Video"
+      },
+      {
+        id: "fifa-dayim",
+        ytId: "NFhEYIq7qW8",
+        title: "17 YILLIK FİFACI DAYIM İÇİMDEN GEÇTİ !!",
+        category: "Simülasyon",
+        date: "12 Eylül 2026"
+      },
+      {
+        id: "lol-jungle",
+        ytId: "zElRIHZXH40",
+        title: "JUNGLE OYNAMAZ OLAYDIM! - LEAGUE OF LEGENDS",
+        category: "MOBA",
+        date: "20 Ekim 2024"
+      }
+    ];
+
+    const CHANNEL_SHORTS = [
+      {
+        ytId: "NOh1LwD9hss",
+        title: "ROCKET LEAGUE BEST MOMENTS #1"
+      },
+      {
+        ytId: "yOZMKp3YekI",
+        title: "Ankara Rüzgarı Valorant Edit"
+      }
+    ];
+
+    const CONTACT_EMAIL = "yigitcanbicer.reklam@gmail.com";
+
+    function showToast(msg) {
+      const box = document.getElementById("toastBox");
+      box.textContent = msg;
+      box.style.display = "block";
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => { box.style.display = "none"; }, 2400);
+    }
+
+    function openVideoModal(ytId, title) {
+      document.getElementById("videoModalTitle").textContent = title;
+      document.getElementById("videoIframe").src = `https://www.youtube.com/embed/${ytId}?autoplay=1`;
+      document.getElementById("videoModal").classList.add("open");
+    }
+
+    function closeVideoModal() {
+      document.getElementById("videoModal").classList.remove("open");
+      document.getElementById("videoIframe").src = "";
+    }
+
+    function renderVideos() {
+      const latest = CHANNEL_VIDEOS[0];
+      const heroCard = document.getElementById("heroLatestCard");
+      if (latest && heroCard) {
+        const thumb = `https://img.youtube.com/vi/${latest.ytId}/hqdefault.jpg`;
+        heroCard.innerHTML = `
+          <div class="thumb-wrap" data-yt="${latest.ytId}" data-title="${latest.title.replace(/"/g, '&quot;')}">
+            <img src="${thumb}" alt="${latest.title}" />
+            <div class="play-badge"><span class="play-circle">▶</span></div>
+          </div>
+          <div class="card-body">
+            <span class="tag">SON VİDEO • ${latest.category}</span>
+            <div class="card-title">${latest.title}</div>
+            <button type="button" class="btn btn-primary" style="width:100%;" data-yt="${latest.ytId}" data-title="${latest.title.replace(/"/g, '&quot;')}">Videoyu Aç</button>
+          </div>
+        `;
+      }
+
+      const grid = document.getElementById("videosGrid");
+      if (grid) {
+        grid.innerHTML = CHANNEL_VIDEOS.map((v, idx) => `
+          <article class="panel tilt-card glow-box" style="padding:0;overflow:hidden;">
+            <div class="thumb-wrap" data-yt="${v.ytId}" data-title="${v.title.replace(/"/g, '&quot;')}">
+              <img src="https://img.youtube.com/vi/${v.ytId}/hqdefault.jpg" alt="${v.title}" />
+              <div class="play-badge"><span class="play-circle">▶</span></div>
+            </div>
+            <div class="card-body">
+              <span class="tag">${idx === 0 ? "EN SON VİDEO" : v.category} • ${v.date}</span>
+              <h3 style="margin-bottom:10px;">${v.title}</h3>
+              <button type="button" class="btn" style="width:100%;" data-yt="${v.ytId}" data-title="${v.title.replace(/"/g, '&quot;')}">İzle</button>
+            </div>
+          </article>
+        `).join("");
+      }
+
+      const shortsGrid = document.getElementById("shortsGrid");
+      if (shortsGrid) {
+        shortsGrid.innerHTML = CHANNEL_SHORTS.map((s) => `
+          <article class="short-card" data-yt="${s.ytId}" data-title="${s.title.replace(/"/g, '&quot;')}">
+            <div class="short-thumb">
+              <img src="https://img.youtube.com/vi/${s.ytId}/hqdefault.jpg" alt="${s.title}" />
+              <div class="play-badge"><span class="play-circle">▶</span></div>
+            </div>
+            <div class="card-body" style="padding:14px;">
+              <span class="tag">SHORTS</span>
+              <div style="font-weight:800;font-size:0.96rem;">${s.title}</div>
+            </div>
+          </article>
+        `).join("");
+      }
+
+      document.querySelectorAll("[data-yt]").forEach((el) => {
+        el.addEventListener("click", () => {
+          openVideoModal(el.getAttribute("data-yt"), el.getAttribute("data-title"));
+        });
+      });
+    }
+
+    // Theme selector
+    const themeSelect = document.getElementById("themeSelect");
+    const savedTheme = localStorage.getItem("kalimero_theme") || "cyber-neon";
+    themeSelect.value = savedTheme;
+    themeSelect.addEventListener("change", (e) => {
+      const val = e.target.value;
+      document.documentElement.setAttribute("data-theme", val);
+      localStorage.setItem("kalimero_theme", val);
+    });
+
+    // FAQ accordion
+    document.querySelectorAll(".faq-q").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const item = btn.parentElement;
+        item.classList.toggle("open");
+        const icon = btn.querySelector("span:last-child");
+        if (icon) icon.textContent = item.classList.contains("open") ? "−" : "+";
+      });
+    });
+
+    // Modals & Mail actions
+    const mailModal = document.getElementById("mailModal");
+    document.getElementById("openMailModalBtn").addEventListener("click", () => mailModal.classList.add("open"));
+    document.getElementById("closeMailModal").addEventListener("click", () => mailModal.classList.remove("open"));
+    document.getElementById("closeVideoModal").addEventListener("click", closeVideoModal);
+    document.getElementById("videoModal").addEventListener("click", (e) => {
+      if (e.target.id === "videoModal") closeVideoModal();
+    });
+    mailModal.addEventListener("click", (e) => {
+      if (e.target.id === "mailModal") mailModal.classList.remove("open");
+    });
+
+    document.getElementById("copyEmailBtn").addEventListener("click", () => {
+      navigator.clipboard?.writeText(CONTACT_EMAIL);
+      showToast("E-posta adresi kopyalandı!");
+    });
+
+    document.getElementById("sendGmailWebBtn").addEventListener("click", () => {
+      const sub = encodeURIComponent(document.getElementById("mailSubject").value || "KalimeroTR İletişim");
+      const body = encodeURIComponent(document.getElementById("mailBody").value || "");
+      window.open(`https://mail.google.com/mail/?view=cm&fs=1&to=${CONTACT_EMAIL}&su=${sub}&body=${body}`, "_blank", "noopener");
+    });
+
+    document.getElementById("sendMailtoBtn").addEventListener("click", () => {
+      const sub = encodeURIComponent(document.getElementById("mailSubject").value || "KalimeroTR İletişim");
+      const body = encodeURIComponent(document.getElementById("mailBody").value || "");
+      window.location.href = `mailto:${CONTACT_EMAIL}?subject=${sub}&body=${body}`;
+    });
+
+    document.getElementById("copyMailPayloadBtn").addEventListener("click", () => {
+      const sub = document.getElementById("mailSubject").value || "KalimeroTR İletişim";
+      const body = document.getElementById("mailBody").value || "";
+      navigator.clipboard?.writeText(`Alıcı: ${CONTACT_EMAIL}
+Konu: ${sub}
+
+${body}`);
+      showToast("Adres ve mesaj kopyalandı!");
+    });
+
+    // Subtle 3D tilt
+    document.querySelectorAll(".tilt-card").forEach((card) => {
+      card.addEventListener("mousemove", (e) => {
+        if (document.documentElement.getAttribute("data-animations") === "off") return;
+        const r = card.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5;
+        const y = (e.clientY - r.top) / r.height - 0.5;
+        card.style.transform = `perspective(700px) rotateX(${(-y * 6).toFixed(2)}deg) rotateY(${(x * 6).toFixed(2)}deg)`;
+      });
+      card.addEventListener("mouseleave", () => {
+        card.style.transform = "";
+      });
+    });
+
+    // Particle network
+    const canvas = document.getElementById("particleCanvas");
+    const ctx = canvas.getContext("2d");
+    let particlesEnabled = true;
+    let particles = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+
+    function initParticles() {
+      const count = Math.min(55, Math.floor((window.innerWidth * window.innerHeight) / 26000));
+      particles = Array.from({ length: count }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        vx: (Math.random() - 0.5) * 0.45,
+        vy: (Math.random() - 0.5) * 0.45,
+        r: 1.5 + Math.random() * 1.5
+      }));
+    }
+
+    function animateParticles() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      if (particlesEnabled) {
+        const accent = getComputedStyle(document.documentElement).getPropertyValue("--accent").trim() || "#00e5ff";
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+          if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+
+          ctx.fillStyle = accent;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fill();
+
+          for (let j = i + 1; j < particles.length; j++) {
+            const q = particles[j];
+            const dx = p.x - q.x;
+            const dy = p.y - q.y;
+            const dist = Math.hypot(dx, dy);
+            if (dist < 120) {
+              ctx.strokeStyle = accent;
+              ctx.globalAlpha = (1 - dist / 120) * 0.22;
+              ctx.lineWidth = 1;
+              ctx.beginPath();
+              ctx.moveTo(p.x, p.y);
+              ctx.lineTo(q.x, q.y);
+              ctx.stroke();
+              ctx.globalAlpha = 1;
+            }
+          }
+        }
+      }
+      requestAnimationFrame(animateParticles);
+    }
+
+    document.getElementById("toggleParticlesBtn").addEventListener("click", (e) => {
+      particlesEnabled = !particlesEnabled;
+      e.target.textContent = `Parçacık: ${particlesEnabled ? "Açık" : "Kapalı"}`;
+    });
+
+    window.addEventListener("resize", () => {
+      resizeCanvas();
+      initParticles();
+    });
+
+    resizeCanvas();
+    initParticles();
+    animateParticles();
+    renderVideos();
+  </script>
 </body>
 </html>
