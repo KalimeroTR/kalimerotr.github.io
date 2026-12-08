@@ -3,76 +3,72 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>KalimeroTR | Resmî YouTube Kanal Tanıtımı</title>
-  <meta name="description" content="KalimeroTR YouTube kanalı tanıtım sitesi. Son videolar, Shorts içerikleri, FPS, Simülasyon, Yarış ve MOBA kategorileri ile ekipman detayları." />
+  <title>KalimeroTR | YouTube Kanal Tanıtım Sitesi</title>
+  <meta name="description" content="KalimeroTR YouTube kanalı tanıtım sitesi. Gameplay videoları, Valorant ve Rocket League Shorts klipleri, kanal evreni, ekipman detayları ve SSS." />
   <meta name="theme-color" content="#090d16" />
-  <link rel="icon" type="image/webp" href="logo.webp" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b1020'/%3E%3Cpath d='M14 26c0-5 4-9 9-9h18c5 0 9 4 9 9v10c0 6-5 10-10 9l-5-3H29l-5 3c-5 1-10-3-10-9V26z' fill='none' stroke='%2300e5ff' stroke-width='3'/%3E%3Ctext x='32' y='56' text-anchor='middle' fill='%23ff2a55' font-family='sans-serif' font-weight='900' font-size='12'%3ETR%3C/text%3E%3C/svg%3E" />
   <script>
     (function () {
       try {
         var root = document.documentElement;
-        var theme = localStorage.getItem("kalimero_theme") || "cyber-neon";
-        var anim = localStorage.getItem("kalimero_animations") || "on";
-        var glow = localStorage.getItem("kalimero_glow") || "on";
-        var compact = localStorage.getItem("kalimero_compact") || "off";
-        root.setAttribute("data-theme", theme);
-        root.setAttribute("data-animations", anim);
-        root.setAttribute("data-glow", glow);
-        root.setAttribute("data-compact", compact);
+        root.setAttribute("data-theme", localStorage.getItem("kalimero_theme") || "cyber-neon");
+        root.setAttribute("data-animations", localStorage.getItem("kalimero_animations") || "on");
+        root.setAttribute("data-glow", localStorage.getItem("kalimero_glow") || "on");
+        root.setAttribute("data-compact", localStorage.getItem("kalimero_compact") || "off");
       } catch (e) {}
     })();
   </script>
   <style>
     :root {
       --bg: #080c14;
-      --bg-elev: #0f1626;
-      --card: rgba(17, 25, 43, 0.78);
-      --card-border: rgba(148, 163, 184, 0.16);
-      --text: #f1f5f9;
+      --bg-elev: #0f172a;
+      --card: rgba(16, 24, 42, 0.78);
+      --border: rgba(148, 163, 184, 0.16);
+      --text: #f8fafc;
       --muted: #94a3b8;
       --accent: #00e5ff;
       --accent-2: #8b5cf6;
-      --danger: #f43f5e;
+      --tr-red: #ff2a55;
       --radius: 18px;
-      --shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+      --shadow: 0 18px 42px rgba(0, 0, 0, 0.36);
     }
     html[data-theme="arena-gold"] {
-      --bg: #0d0b07;
-      --bg-elev: #18140c;
-      --card: rgba(28, 23, 13, 0.82);
-      --card-border: rgba(250, 204, 21, 0.2);
+      --bg: #0c0a06;
+      --bg-elev: #17130b;
+      --card: rgba(28, 22, 12, 0.82);
+      --border: rgba(250, 204, 21, 0.22);
       --accent: #facc15;
-      --accent-2: #f97316;
+      --accent-2: #fb923c;
     }
     html[data-theme="synthwave"] {
-      --bg: #0d0718;
+      --bg: #0c0717;
       --bg-elev: #190e2e;
-      --card: rgba(31, 16, 56, 0.82);
-      --card-border: rgba(236, 72, 153, 0.24);
+      --card: rgba(30, 15, 54, 0.82);
+      --border: rgba(236, 72, 153, 0.24);
       --accent: #ec4899;
       --accent-2: #38bdf8;
     }
     html[data-theme="matrix-pro"] {
-      --bg: #050d08;
-      --bg-elev: #0b1a10;
-      --card: rgba(12, 28, 18, 0.84);
-      --card-border: rgba(34, 197, 94, 0.22);
+      --bg: #050c08;
+      --bg-elev: #0a1810;
+      --card: rgba(11, 26, 17, 0.84);
+      --border: rgba(34, 197, 94, 0.22);
       --accent: #22c55e;
       --accent-2: #10b981;
     }
     html[data-theme="light"] {
       --bg: #f4f7fb;
       --bg-elev: #ffffff;
-      --card: rgba(255, 255, 255, 0.9);
-      --card-border: rgba(15, 23, 42, 0.12);
+      --card: rgba(255, 255, 255, 0.92);
+      --border: rgba(15, 23, 42, 0.12);
       --text: #0f172a;
       --muted: #475569;
       --accent: #0284c7;
       --accent-2: #7c3aed;
       --shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
     }
-    html[data-compact="on"] section { padding: 44px 0; }
-    html[data-glow="off"] .glow-box { box-shadow: none !important; }
+    html[data-compact="on"] section { padding: 42px 0; }
+    html[data-glow="off"] .glow { box-shadow: none !important; }
     html[data-animations="off"] * { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -85,7 +81,7 @@
       overflow-x: hidden;
       min-height: 100vh;
     }
-    #particleCanvas {
+    #particles {
       position: fixed;
       inset: 0;
       width: 100%;
@@ -94,8 +90,23 @@
       pointer-events: none;
       opacity: 0.65;
     }
-    .page-wrap { position: relative; z-index: 1; }
+    .wrap { position: relative; z-index: 1; }
     .container { width: min(1160px, 92%); margin: 0 auto; }
+
+    /* Intro Curtain */
+    .intro-curtain {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: radial-gradient(circle at center, rgba(16, 26, 48, 0.96), var(--bg));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+    }
+    .intro-curtain.hide { opacity: 0; visibility: hidden; pointer-events: none; }
 
     /* Navbar */
     .navbar {
@@ -103,285 +114,196 @@
       top: 0;
       z-index: 40;
       backdrop-filter: blur(14px);
-      background: color-mix(in srgb, var(--bg) 80%, transparent);
-      border-bottom: 1px solid var(--card-border);
+      background: color-mix(in srgb, var(--bg) 82%, transparent);
+      border-bottom: 1px solid var(--border);
     }
     .nav-inner {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      min-height: 70px;
+      gap: 14px;
+      min-height: 72px;
       flex-wrap: wrap;
     }
     .brand {
-      display: flex;
+      display: inline-flex;
       align-items: center;
       gap: 10px;
       text-decoration: none;
       color: var(--text);
-      font-weight: 800;
+      font-weight: 900;
       font-size: 1.15rem;
-      letter-spacing: 0.3px;
     }
-    .brand-logo {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
-      object-fit: cover;
-      border: 1px solid var(--card-border);
+    .tr-pill {
+      background: var(--tr-red);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 900;
+      padding: 2px 6px;
+      border-radius: 6px;
+      margin-left: 3px;
+      vertical-align: middle;
     }
-    .brand-accent { color: var(--accent); }
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+    .nav-links { display: flex; gap: 6px; flex-wrap: wrap; }
     .nav-links a {
       text-decoration: none;
       color: var(--muted);
       font-weight: 600;
-      font-size: 0.92rem;
-      padding: 8px 12px;
+      font-size: 0.9rem;
+      padding: 8px 11px;
       border-radius: 10px;
       transition: 0.2s ease;
     }
     .nav-links a:hover { color: var(--text); background: var(--card); }
 
-    .theme-controls {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    select, button {
-      font-family: inherit;
-      cursor: pointer;
-    }
+    .controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    select, button { font-family: inherit; cursor: pointer; }
     .theme-select {
       background: var(--bg-elev);
       color: var(--text);
-      border: 1px solid var(--card-border);
+      border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 7px 11px;
-      font-size: 0.86rem;
-      font-weight: 600;
+      padding: 7px 10px;
+      font-size: 0.85rem;
+      font-weight: 700;
     }
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      border: 1px solid var(--card-border);
       background: var(--bg-elev);
       color: var(--text);
+      border: 1px solid var(--border);
       padding: 10px 16px;
       border-radius: 12px;
       font-weight: 700;
       font-size: 0.92rem;
       text-decoration: none;
-      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+      transition: transform 0.2s ease, border-color 0.2s ease;
     }
     .btn:hover { transform: translateY(-2px); border-color: var(--accent); }
     .btn-primary {
       background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: #061018;
+      color: #051018;
       border: none;
     }
     html[data-theme="light"] .btn-primary { color: #ffffff; }
 
     /* Hero */
-    .hero { padding: 42px 0 28px; }
-    .hero-banner {
-      position: relative;
-      border-radius: 22px;
-      overflow: hidden;
-      border: 1px solid var(--card-border);
-      min-height: 220px;
-      max-height: 300px;
-      margin-bottom: 24px;
-      background: linear-gradient(120deg, var(--bg-elev), color-mix(in srgb, var(--accent) 18%, var(--bg)));
-    }
-    .hero-banner img {
-      width: 100%;
-      height: 100%;
-      max-height: 300px;
-      object-fit: cover;
-      display: block;
-    }
-    .hero-banner-overlay {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(90deg, rgba(8,12,20,0.82) 0%, rgba(8,12,20,0.25) 60%, transparent 100%);
-      display: flex;
-      align-items: flex-end;
-      padding: 20px 24px;
-    }
-    .banner-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 12px;
-      border-radius: 999px;
-      background: rgba(8, 12, 20, 0.75);
-      border: 1px solid var(--card-border);
-      color: #f8fafc;
-      font-size: 0.8rem;
-      font-weight: 700;
-    }
-
+    .hero { padding: 48px 0 32px; }
     .hero-grid {
       display: grid;
       grid-template-columns: 1.15fr 0.85fr;
       gap: 24px;
-      align-items: start;
+      align-items: center;
     }
-    .hero h1 {
-      font-size: clamp(2rem, 4vw, 3.1rem);
-      line-height: 1.15;
-      font-weight: 900;
-      margin-bottom: 14px;
-    }
+    .hero-head-row { display: flex; align-items: center; gap: 16px; margin-bottom: 14px; }
+    .hero h1 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.15; font-weight: 900; }
     .hero p { color: var(--muted); font-size: 1rem; margin-bottom: 20px; }
     .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 22px; }
 
-    /* 2x2 Info Grid */
-    .stats-grid {
+    .stats-row {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 14px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
     }
-    .stat-card {
+    .stat-box {
       background: var(--card);
-      border: 1px solid var(--card-border);
+      border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 16px;
+      padding: 14px;
       backdrop-filter: blur(12px);
       box-shadow: var(--shadow);
       transform-style: preserve-3d;
       transition: transform 0.2s ease, border-color 0.2s ease;
     }
-    .stat-card:hover { border-color: var(--accent); }
-    .stat-title {
-      font-size: 1.05rem;
-      font-weight: 800;
-      color: var(--accent);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 4px;
-    }
-    .live-dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: #22c55e;
-      box-shadow: 0 0 10px #22c55e;
-      display: inline-block;
-    }
-    .stat-sub { font-size: 0.88rem; color: var(--muted); }
-    .sub-number { font-size: 1.35rem; font-weight: 900; color: var(--text); }
+    .stat-box:hover { border-color: var(--accent); }
+    .stat-val { font-weight: 900; color: var(--accent); font-size: 1.02rem; }
+    .stat-lbl { font-size: 0.84rem; color: var(--muted); }
 
-    /* Latest Video Card */
-    .latest-card {
+    /* Showcase Card */
+    .showcase-card {
       background: var(--card);
-      border: 1px solid var(--card-border);
+      border: 1px solid var(--border);
       border-radius: var(--radius);
       overflow: hidden;
       backdrop-filter: blur(12px);
       box-shadow: var(--shadow);
     }
-    .thumb-wrap {
+    .thumb {
       position: relative;
       aspect-ratio: 16 / 9;
-      background: #05080f;
+      background: #050811;
       cursor: pointer;
       overflow: hidden;
     }
-    .thumb-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      transition: transform 0.3s ease;
-    }
-    .thumb-wrap:hover img { transform: scale(1.04); }
-    .play-badge {
+    .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.3s ease; }
+    .thumb:hover img { transform: scale(1.04); }
+    .play-overlay {
       position: absolute;
       inset: 0;
       display: flex;
       align-items: center;
       justify-content: center;
-      background: rgba(0, 0, 0, 0.28);
+      background: rgba(0, 0, 0, 0.26);
     }
-    .play-circle {
-      width: 58px;
-      height: 58px;
+    .play-btn {
+      width: 56px;
+      height: 56px;
       border-radius: 50%;
       background: var(--accent);
-      color: #061018;
+      color: #051018;
       display: flex;
       align-items: center;
       justify-content: center;
       font-weight: 900;
-      font-size: 1.2rem;
+      font-size: 1.15rem;
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
     }
-    .card-body { padding: 18px; }
-    .tag {
+    .card-pad { padding: 18px; }
+    .kicker {
       display: inline-block;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.6px;
       color: var(--accent);
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
-    .card-title { font-size: 1.1rem; font-weight: 800; margin-bottom: 12px; }
 
-    /* Sections */
-    section { padding: 64px 0; }
-    .section-head {
+    section { padding: 62px 0; }
+    .sec-head {
       display: flex;
-      align-items: flex-end;
       justify-content: space-between;
+      align-items: flex-end;
       gap: 16px;
       flex-wrap: wrap;
       margin-bottom: 24px;
     }
-    .section-head h2 { font-size: clamp(1.5rem, 2.8vw, 2.1rem); font-weight: 900; }
-    .section-head p { color: var(--muted); max-width: 640px; font-size: 0.95rem; }
+    .sec-head h2 { font-size: clamp(1.5rem, 2.8vw, 2.05rem); font-weight: 900; }
+    .sec-head p { color: var(--muted); max-width: 620px; font-size: 0.95rem; }
 
-    .cat-badge-bar {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 20px;
-    }
-    .cat-pill {
-      padding: 8px 14px;
-      border-radius: 999px;
+    .filter-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
+    .filter-btn {
       background: var(--card);
-      border: 1px solid var(--card-border);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 14px;
       font-weight: 700;
       font-size: 0.88rem;
+    }
+    .filter-btn.active, .filter-btn:hover {
       color: var(--text);
+      border-color: var(--accent);
+      background: color-mix(in srgb, var(--accent) 14%, var(--card));
     }
 
-    .grid-4 {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 16px;
-    }
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
-    }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
     .panel {
       background: var(--card);
-      border: 1px solid var(--card-border);
+      border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 20px;
       backdrop-filter: blur(12px);
@@ -390,86 +312,70 @@
       transition: transform 0.2s ease, border-color 0.2s ease;
     }
     .panel:hover { border-color: var(--accent); }
-    .panel h3 { font-size: 1.08rem; font-weight: 800; margin-bottom: 8px; }
+    .panel h3 { font-size: 1.06rem; font-weight: 800; margin-bottom: 8px; }
     .panel p { color: var(--muted); font-size: 0.92rem; }
 
-    /* Shorts Strip */
-    .shorts-strip {
+    .shorts-row {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
       gap: 16px;
     }
-    .short-card {
+    .short-item {
       background: var(--card);
-      border: 1px solid var(--card-border);
+      border: 1px solid var(--border);
       border-radius: var(--radius);
       overflow: hidden;
       cursor: pointer;
       transition: transform 0.2s ease, border-color 0.2s ease;
     }
-    .short-card:hover { transform: translateY(-4px); border-color: var(--accent); }
-    .short-thumb {
+    .short-item:hover { transform: translateY(-4px); border-color: var(--accent); }
+    .short-poster {
       aspect-ratio: 9 / 16;
-      max-height: 320px;
+      max-height: 310px;
       width: 100%;
       position: relative;
-      background: #05080f;
+      background: #050811;
     }
-    .short-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .short-poster img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
-    /* FAQ */
-    .faq-list { display: flex; flex-direction: column; gap: 12px; }
-    .faq-item {
+    .faq-list { display: flex; flex-direction: column; gap: 10px; }
+    .faq-box {
       background: var(--card);
-      border: 1px solid var(--card-border);
+      border: 1px solid var(--border);
       border-radius: 14px;
       overflow: hidden;
     }
-    .faq-q {
+    .faq-btn {
       width: 100%;
-      text-align: left;
       background: transparent;
       border: none;
       color: var(--text);
-      padding: 16px 20px;
-      font-size: 1rem;
+      padding: 15px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
       font-weight: 700;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+      font-size: 0.98rem;
+      text-align: left;
     }
-    .faq-a {
-      display: none;
-      padding: 0 20px 16px;
-      color: var(--muted);
-      font-size: 0.94rem;
-    }
-    .faq-item.open .faq-a { display: block; }
+    .faq-ans { display: none; padding: 0 18px 15px; color: var(--muted); font-size: 0.93rem; }
+    .faq-box.open .faq-ans { display: block; }
 
-    /* Contact & Footer */
-    .contact-box {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
     footer {
-      border-top: 1px solid var(--card-border);
-      padding: 26px 0;
+      border-top: 1px solid var(--border);
+      padding: 24px 0;
       color: var(--muted);
       font-size: 0.88rem;
     }
-    .footer-inner {
+    .foot-inner {
       display: flex;
-      align-items: center;
       justify-content: space-between;
+      align-items: center;
       gap: 12px;
       flex-wrap: wrap;
     }
 
-    /* Modals */
-    .modal-backdrop {
+    .modal-bg {
       position: fixed;
       inset: 0;
       background: rgba(2, 6, 15, 0.78);
@@ -478,219 +384,202 @@
       align-items: center;
       justify-content: center;
       padding: 18px;
-      z-index: 60;
+      z-index: 70;
     }
-    .modal-backdrop.open { display: flex; }
-    .modal-box {
+    .modal-bg.open { display: flex; }
+    .modal-card {
       width: min(720px, 100%);
       background: var(--bg-elev);
-      border: 1px solid var(--card-border);
+      border: 1px solid var(--border);
       border-radius: 20px;
-      padding: 22px;
+      padding: 20px;
       box-shadow: var(--shadow);
-      color: var(--text);
     }
-    .modal-top {
+    .modal-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
-    .close-btn {
-      background: var(--card);
-      border: 1px solid var(--card-border);
-      color: var(--text);
-      width: 36px;
-      height: 36px;
+    .x-btn {
+      width: 34px;
+      height: 34px;
       border-radius: 10px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
       font-size: 1.1rem;
       font-weight: 800;
     }
-    .embed-frame {
+    .yt-frame {
       width: 100%;
       aspect-ratio: 16 / 9;
       border: none;
       border-radius: 12px;
       background: #000;
     }
-    .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
-    .field label { font-size: 0.88rem; font-weight: 700; color: var(--muted); }
-    .field input, .field textarea {
-      width: 100%;
-      background: var(--card);
-      border: 1px solid var(--card-border);
-      color: var(--text);
-      border-radius: 12px;
-      padding: 10px 12px;
-      font-family: inherit;
-      font-size: 0.94rem;
-    }
-    .modal-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
     .toast {
       position: fixed;
-      bottom: 22px;
-      right: 22px;
+      bottom: 20px;
+      right: 20px;
       background: var(--accent);
-      color: #061018;
+      color: #051018;
       font-weight: 800;
       padding: 10px 16px;
       border-radius: 12px;
-      z-index: 80;
       display: none;
+      z-index: 85;
       box-shadow: var(--shadow);
     }
 
-    @media (max-width: 960px) {
-      .hero-grid { grid-template-columns: 1fr; }
-      .grid-4 { grid-template-columns: repeat(2, 1fr); }
-      .grid-3 { grid-template-columns: 1fr; }
-    }
-    @media (max-width: 600px) {
-      .stats-grid, .grid-4 { grid-template-columns: 1fr; }
+    @media (max-width: 920px) {
+      .hero-grid, .grid-3 { grid-template-columns: 1fr; }
+      .stats-row { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
-  <canvas id="particleCanvas"></canvas>
-  <div class="page-wrap">
+  <!-- KalimeroTR Vector Logo Template -->
+  <svg id="kalimeroLogoDef" width="44" height="44" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" style="display:none;" aria-hidden="true">
+    <rect x="3" y="3" width="58" height="58" rx="16" fill="#0d1528" stroke="#00e5ff" stroke-width="2.5" />
+    <path d="M16 26c0-4.4 3.6-8 8-8h16c4.4 0 8 3.6 8 8v9c0 5.5-4.5 9.5-9.8 8.4l-4.7-2.4H29.5l-4.7 2.4C19.5 44.5 16 40.5 16 35v-9z" stroke="#00e5ff" stroke-width="2.5" />
+    <path d="M22 28h6M25 25v6" stroke="#a78bfa" stroke-width="2.4" stroke-linecap="round" />
+    <circle cx="40" cy="27" r="2.2" fill="#ff2a55" />
+    <circle cx="36" cy="31" r="2.2" fill="#00e5ff" />
+    <rect x="20" y="47" width="24" height="11" rx="4" fill="#ff2a55" />
+    <text x="32" y="55" text-anchor="middle" fill="#ffffff" font-family="system-ui,sans-serif" font-size="8.5" font-weight="900">TR</text>
+  </svg>
+
+  <div class="intro-curtain" id="introCurtain">
+    <div id="introLogoSlot"></div>
+    <div style="font-weight:900;font-size:1.3rem;">Kalimero<span class="tr-pill">TR</span></div>
+  </div>
+
+  <canvas id="particles"></canvas>
+
+  <div class="wrap">
     <header class="navbar">
       <div class="container nav-inner">
-        <a href="#ust" class="brand">
-          <img src="logo.webp" alt="KalimeroTR Logo" class="brand-logo" onerror="this.style.display='none'" />
-          <span>Kalimero<span class="brand-accent">TR</span></span>
+        <a href="#top" class="brand">
+          <span id="navLogoSlot"></span>
+          <span>Kalimero<span class="tr-pill">TR</span></span>
         </a>
 
-        <nav class="nav-links" aria-label="Bölümler">
-          <a href="#son-videolar">Son Videolar</a>
+        <nav class="nav-links" aria-label="Menü">
+          <a href="#videolar">Videolar</a>
           <a href="#shorts">Shorts</a>
-          <a href="#kanal-icerigi">Kanal İçeriği</a>
+          <a href="#evren">Kanal Evreni</a>
           <a href="#hakkimda">Hakkımda &amp; Ekipmanlar</a>
           <a href="#sss">SSS</a>
           <a href="#iletisim">İletişim</a>
         </nav>
 
-        <div class="theme-controls">
-          <select id="themeSelect" class="theme-select" aria-label="Tema Seç">
+        <div class="controls">
+          <select id="themeSelect" class="theme-select" aria-label="Tema">
             <option value="cyber-neon">Cyber Neon</option>
             <option value="arena-gold">Arena Gold</option>
             <option value="synthwave">Synthwave</option>
             <option value="matrix-pro">Matrix Pro</option>
-            <option value="light">Aydınlık</option>
+            <option value="light">Aydınlık Mod</option>
           </select>
-          <button type="button" id="toggleParticlesBtn" class="btn" style="padding:7px 11px;font-size:0.84rem;">Parçacık: Açık</button>
+          <button type="button" id="particleToggle" class="btn" style="padding:7px 11px;font-size:0.84rem;">Parçacık: Açık</button>
         </div>
       </div>
     </header>
 
-    <main id="ust">
-      <section class="hero" style="padding-bottom:24px;">
-        <div class="container">
-          <div class="hero-banner glow-box">
-            <img src="banner.webp" alt="KalimeroTR Banner" onerror="this.style.display='none'" />
-            <div class="hero-banner-overlay">
-              <span class="banner-pill">KalimeroTR • Oyun • Eğlence • Rekabet</span>
+    <main id="top">
+      <section class="hero">
+        <div class="container hero-grid">
+          <div>
+            <div class="hero-head-row">
+              <div id="heroLogoSlot"></div>
+              <div>
+                <span class="kicker">Resmî YouTube Kanal Tanıtımı</span>
+                <h1>Kalimero<span class="tr-pill">TR</span></h1>
+              </div>
+            </div>
+            <p>Oyun içi rekabet maçları, eğlenceli anlar, kurgulu klipler ve dikey YouTube Shorts içerikleriyle kanalın öne çıkan dünyası.</p>
+            <div class="hero-actions">
+              <a href="https://www.youtube.com/@kalimerotr" target="_blank" rel="noopener noreferrer" class="btn btn-primary">YouTube Kanalına Git</a>
+              <a href="#videolar" class="btn">Videoları Keşfet</a>
+            </div>
+            <div class="stats-row">
+              <div class="stat-box tilt glow">
+                <div class="stat-val">1080p 60 FPS</div>
+                <div class="stat-lbl">Kayıt &amp; Kurgu</div>
+              </div>
+              <div class="stat-box tilt glow">
+                <div class="stat-val">Videolar &amp; Shorts</div>
+                <div class="stat-lbl">İçerik Formatları</div>
+              </div>
+              <div class="stat-box tilt glow">
+                <div class="stat-val">Çoklu Oyun</div>
+                <div class="stat-lbl">Futbol, Yarış &amp; Rekabet</div>
+              </div>
             </div>
           </div>
 
-          <div class="hero-grid">
-            <div>
-              <h1>Kalimero<span class="brand-accent">TR</span> YouTube Kanalı</h1>
-              <p>Akıcı oynanış kayıtları, bol sohbetli rekabet maçları ve ritimli kısa kliplerle düzenli YouTube içerikleri üretiyorum.</p>
-              <div class="hero-actions">
-                <a href="https://www.youtube.com/@kalimerotr" target="_blank" rel="noopener noreferrer" class="btn btn-primary">YouTube Kanalına Git</a>
-                <a href="#son-videolar" class="btn">Son Videoları Gör</a>
-              </div>
-
-              <div class="stats-grid">
-                <div class="stat-card tilt-card glow-box">
-                  <div class="stat-title"><span class="live-dot"></span> Canlı Abone Sayacı</div>
-                  <div class="sub-number" data-sub-counter id="liveSubCount">0</div>
-                  <div class="stat-sub">Güncel kanal abone sayısı</div>
-                </div>
-                <div class="stat-card tilt-card glow-box">
-                  <div class="stat-title">1080p 60 FPS</div>
-                  <div class="stat-sub">Net görüntü ve dengeli ses kurgusu</div>
-                </div>
-                <div class="stat-card tilt-card glow-box">
-                  <div class="stat-title">Maçlar &amp; Editler</div>
-                  <div class="stat-sub">Uzun karşılaşmalar ve hızlı Shorts klipleri</div>
-                </div>
-                <div class="stat-card tilt-card glow-box">
-                  <div class="stat-title">Sıfır Tekdüzelik</div>
-                  <div class="stat-sub">Her bölümde farklı oyun anları ve rekabet</div>
-                </div>
-              </div>
-            </div>
-
-            <div class="latest-card tilt-card glow-box" id="heroLatestCard"></div>
-          </div>
+          <div class="showcase-card tilt glow" id="featuredShowcase"></div>
         </div>
       </section>
 
-      <section id="son-videolar">
+      <section id="videolar">
         <div class="container">
-          <div class="section-head">
+          <div class="sec-head">
             <div>
-              <span class="tag">YouTube Arşivi</span>
-              <h2>Son Videolar</h2>
+              <span class="kicker">Kanal Arşivi</span>
+              <h2>Öne Çıkan Videolar</h2>
             </div>
-            <p>Kanaldaki tam uzunluktaki oynanış videoları en yeniden eskiye doğru sıralanır.</p>
+            <p>Kanaldaki uzun oynanış ve eğlence videolarını kategoriye göre filtreleyip izleyebilirsin.</p>
           </div>
-          <div class="grid-3" id="videosGrid"></div>
+
+          <div class="filter-bar" id="videoFilters">
+            <button type="button" class="filter-btn active" data-cat="Tümü">Tümü</button>
+            <button type="button" class="filter-btn" data-cat="Futbol">Futbol</button>
+            <button type="button" class="filter-btn" data-cat="MOBA">MOBA</button>
+          </div>
+
+          <div class="grid-3" id="videosList"></div>
         </div>
       </section>
 
       <section id="shorts">
         <div class="container">
-          <div class="section-head">
+          <div class="sec-head">
             <div>
-              <span class="tag">Dikey Klipler</span>
+              <span class="kicker">Dikey Format</span>
               <h2>YouTube Shorts</h2>
             </div>
-            <p>Hızlı anlar, editler ve kısa oynanış kesitleri.</p>
+            <p>Kısa süreli editler, paket açılımları ve hızlı aksiyon klipleri.</p>
           </div>
-          <div class="shorts-strip" id="shortsGrid"></div>
+          <div class="shorts-row" id="shortsList"></div>
         </div>
       </section>
 
-      <section id="kanal-icerigi">
+      <section id="evren">
         <div class="container">
-          <div class="section-head">
+          <div class="sec-head">
             <div>
-              <span class="tag">4 Ana Oyun Türü</span>
-              <h2>Kanal İçeriği</h2>
+              <span class="kicker">İçerik Yapısı</span>
+              <h2>Kanal Evreni</h2>
             </div>
-            <p>Kanaldaki içerikler dört ana tür altında toplanır.</p>
+            <p>Kanaldaki videoların temel odak noktaları.</p>
           </div>
-
-          <div class="cat-badge-bar">
-            <span class="cat-pill">FPS</span>
-            <span class="cat-pill">Simülasyon</span>
-            <span class="cat-pill">Yarış</span>
-            <span class="cat-pill">MOBA</span>
-          </div>
-
-          <div class="grid-4">
-            <div class="panel tilt-card glow-box">
-              <span class="tag">Kategori 01</span>
-              <h3>FPS</h3>
-              <p>Valorant ve Counter-Strike 2 odaklı refleks, vuruş ve kurgu ağırlıklı klipler.</p>
+          <div class="grid-3">
+            <div class="panel tilt glow">
+              <span class="kicker">01 • Rekabet &amp; Maçlar</span>
+              <h3>Uzun Oynanış Bölümleri</h3>
+              <p>Rakip atışmalarının, son dakika anlarının ve doğal tepkilerin öne çıktığı tam maç videoları.</p>
             </div>
-            <div class="panel tilt-card glow-box">
-              <span class="tag">Kategori 02</span>
-              <h3>Simülasyon</h3>
-              <p>EA FC 26 ve eFootball karşılaşmaları, paket açılımları ve saha içi mücadeleler.</p>
+            <div class="panel tilt glow">
+              <span class="kicker">02 • Ritim &amp; Kurgu</span>
+              <h3>Müzikli &amp; Hızlı Shorts</h3>
+              <p>Kısa sürede yüksek tempo sunan vuruş, çalım ve paket açılımı kesitleri.</p>
             </div>
-            <div class="panel tilt-card glow-box">
-              <span class="tag">Kategori 03</span>
-              <h3>Yarış</h3>
-              <p>Forza Horizon ve Rocket League ile yüksek tempolu hız, drift ve aksiyon anları.</p>
-            </div>
-            <div class="panel tilt-card glow-box">
-              <span class="tag">Kategori 04</span>
-              <h3>MOBA</h3>
-              <p>League of Legends orman oyunları, baskınlar ve bol aksiyonlu maç kesitleri.</p>
+            <div class="panel tilt glow">
+              <span class="kicker">03 • Topluluk &amp; Süreklilik</span>
+              <h3>Yeni Bölümler</h3>
+              <p>Farklı oyun modlarından çıkan keyifli anların düzenli olarak kanala aktarılması.</p>
             </div>
           </div>
         </div>
@@ -698,26 +587,25 @@
 
       <section id="hakkimda">
         <div class="container">
-          <div class="section-head">
+          <div class="sec-head">
             <div>
-              <span class="tag">Kurulum &amp; Tarz</span>
-              <h2>Hakkımda &amp; Ekipmanlarım</h2>
+              <span class="kicker">Kurulum</span>
+              <h2>Hakkımda &amp; Ekipmanlar</h2>
             </div>
-            <p>Kayıt, kurgu ve oynanış kalitesini besleyen donanım ve üretim yaklaşımı.</p>
+            <p>İzmir'den Yiğitcan tarafından yönetilen KalimeroTR kanalının kurgu ve donanım altyapısı.</p>
           </div>
-
           <div class="grid-3">
-            <div class="panel tilt-card glow-box">
-              <h3>İçerik Yaklaşımı</h3>
-              <p>Kurguda tempoyu diri tutan, doğal tepkileri öne çıkaran ve izleyicinin vaktini boşa harcamayan videolar hazırlıyorum.</p>
+            <div class="panel tilt glow">
+              <h3>Kanal Hikâyesi</h3>
+              <p>Oyun oynarken yakalanan samimi anları, esprileri ve heyecanı sade ve akıcı bir kurguyla izleyicilere ulaştırmaya odaklanıyor.</p>
             </div>
-            <div class="panel tilt-card glow-box">
-              <h3>PC &amp; Ekran</h3>
-              <p>AMD Ryzen 5 7500F, NVIDIA GeForce RTX 4060, 16 GB DDR5 RAM, 1 TB NVMe SSD ve 240 Hz monitör ile akıcı oynanış.</p>
+            <div class="panel tilt glow">
+              <h3>Sistem Donanımı</h3>
+              <p>AMD Ryzen 5 7500F, NVIDIA GeForce RTX 4060, 16 GB DDR5 RAM, 1 TB NVMe SSD ve 240 Hz monitör ile akıcı kayıt ve düzenleme.</p>
             </div>
-            <div class="panel tilt-card glow-box">
-              <h3>Kayıt, Ses &amp; Kontrol</h3>
-              <p>OBS Studio kayıtları, Razer BlackShark V2 X kulaklık, Gamepower Ogre klavye ve kablosuz kontrolcü düzeni.</p>
+            <div class="panel tilt glow">
+              <h3>Çevre Birimleri</h3>
+              <p>OBS Studio kayıt altyapısı, Razer BlackShark V2 X kulaklık, Gamepower Ogre klavye ve kablosuz oyun kontrolcüsü.</p>
             </div>
           </div>
         </div>
@@ -725,40 +613,24 @@
 
       <section id="sss">
         <div class="container">
-          <div class="section-head">
+          <div class="sec-head">
             <div>
-              <span class="tag">Merak Edilenler</span>
+              <span class="kicker">Bilgi</span>
               <h2>Sıkça Sorulan Sorular</h2>
             </div>
           </div>
-
           <div class="faq-list">
-            <div class="faq-item">
-              <button type="button" class="faq-q">
-                <span>Canlı yayın açıyor musun?</span>
-                <span>+</span>
-              </button>
-              <div class="faq-a">
-                Şu an düzenli canlı yayın açmıyorum; tüm odağım YouTube videoları ve Shorts içeriklerinde. Kanalı takip ederek destek vermek için abone olabilirsin.
-              </div>
+            <div class="faq-box">
+              <button type="button" class="faq-btn"><span>Videoları nereden izleyebilirim?</span><span>+</span></button>
+              <div class="faq-ans">Sayfadaki video ve Shorts kartlarına tıklayarak doğrudan oynatabilir veya YouTube kanalına geçebilirsin.</div>
             </div>
-            <div class="faq-item">
-              <button type="button" class="faq-q">
-                <span>Kanalda hangi oyunlar yer alıyor?</span>
-                <span>+</span>
-              </button>
-              <div class="faq-a">
-                FPS, Simülasyon, Yarış ve MOBA kategorilerinde EA FC 26, eFootball, Rocket League, League of Legends, Valorant ve CS2 gibi oyunlardan içerikler paylaşılıyor.
-              </div>
+            <div class="faq-box">
+              <button type="button" class="faq-btn"><span>Yeni videolar nasıl ekleniyor?</span><span>+</span></button>
+              <div class="faq-ans">Kodun başındaki CHANNEL_VIDEOS ve CHANNEL_SHORTS dizilerine yeni YouTube video ID'leri eklendiğinde site otomatik güncellenir.</div>
             </div>
-            <div class="faq-item">
-              <button type="button" class="faq-q">
-                <span>Yeni videolar nereye ekleniyor?</span>
-                <span>+</span>
-              </button>
-              <div class="faq-a">
-                Tüm uzun videolar ve Shorts içerikleri YouTube kanalında yayınlanıyor; sitedeki listeler de kanal akışına göre güncelleniyor.
-              </div>
+            <div class="faq-box">
+              <button type="button" class="faq-btn"><span>İş birliği için nasıl ulaşabilirim?</span><span>+</span></button>
+              <div class="faq-ans">Aşağıdaki İletişim bölümünden e-posta adresini tek tıkla kopyalayabilirsin.</div>
             </div>
           </div>
         </div>
@@ -766,15 +638,15 @@
 
       <section id="iletisim">
         <div class="container">
-          <div class="panel glow-box contact-box">
+          <div class="panel glow" style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;">
             <div>
-              <span class="tag">İletişim</span>
-              <h3>İş Birliği &amp; Mesaj</h3>
-              <p>E-posta adresi: <strong id="contactEmailText">yigitcanbicer.reklam@gmail.com</strong></p>
+              <span class="kicker">İletişim</span>
+              <h3>Kanal &amp; İş Birliği E-postası</h3>
+              <p>Doğrudan iletişim: <strong id="mailAddr">yigitcanbicer.reklam@gmail.com</strong></p>
             </div>
             <div style="display:flex;gap:10px;flex-wrap:wrap;">
-              <button type="button" id="copyEmailBtn" class="btn">E-postayı Kopyala</button>
-              <button type="button" id="openMailModalBtn" class="btn btn-primary">Mail Gönder</button>
+              <button type="button" id="copyMailBtn" class="btn btn-primary">E-postayı Kopyala</button>
+              <a href="https://www.youtube.com/@kalimerotr" target="_blank" rel="noopener noreferrer" class="btn">YouTube</a>
             </div>
           </div>
         </div>
@@ -782,314 +654,238 @@
     </main>
 
     <footer>
-      <div class="container footer-inner">
+      <div class="container foot-inner">
         <div style="display:flex;align-items:center;gap:10px;">
-          <img src="logo.webp" alt="KalimeroTR" style="width:26px;height:26px;border-radius:6px;object-fit:cover;" onerror="this.style.display='none'" />
-          <span>KalimeroTR • YouTube Kanal Tanıtım Sitesi</span>
+          <span id="footLogoSlot"></span>
+          <span>KalimeroTR YouTube Kanal Tanıtım Sitesi</span>
         </div>
         <span>Tüm hakları saklıdır.</span>
       </div>
     </footer>
   </div>
 
-  <!-- Video Modal -->
-  <div class="modal-backdrop" id="videoModal" aria-hidden="true">
-    <div class="modal-box">
-      <div class="modal-top">
-        <h3 id="videoModalTitle" style="font-size:1.05rem;font-weight:800;">Video Oynatıcı</h3>
-        <button type="button" class="close-btn" id="closeVideoModal" aria-label="Kapat">×</button>
+  <div class="modal-bg" id="playerModal" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="playerTitle" style="font-size:1.05rem;font-weight:800;">Video</h3>
+        <button type="button" class="x-btn" id="closePlayer" aria-label="Kapat">×</button>
       </div>
-      <iframe id="videoIframe" class="embed-frame" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+      <iframe id="playerFrame" class="yt-frame" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
     </div>
   </div>
 
-  <!-- Mail Modal -->
-  <div class="modal-backdrop" id="mailModal" aria-hidden="true">
-    <div class="modal-box">
-      <div class="modal-top">
-        <h3 style="font-size:1.1rem;font-weight:800;">Mail Gönder</h3>
-        <button type="button" class="close-btn" id="closeMailModal" aria-label="Kapat">×</button>
-      </div>
-      <div class="field">
-        <label for="mailSubject">Konu</label>
-        <input type="text" id="mailSubject" placeholder="İçerik / İş Birliği" />
-      </div>
-      <div class="field">
-        <label for="mailBody">Mesajın</label>
-        <textarea id="mailBody" rows="4" placeholder="Mesajını buraya yaz..."></textarea>
-      </div>
-      <div class="modal-actions">
-        <button type="button" id="sendGmailWebBtn" class="btn btn-primary">Gmail Web ile Gönder</button>
-        <button type="button" id="sendMailtoBtn" class="btn">Mail Uygulamasında Aç</button>
-        <button type="button" id="copyMailPayloadBtn" class="btn">Mesajı &amp; Adresi Kopyala</button>
-      </div>
-    </div>
-  </div>
+  <div class="toast" id="toast"></div>
 
-  <div class="toast" id="toastBox"></div>
-
-  <script src="subscriber-counter.js"></script>
   <script>
+    // Inject shared vector logo into slots
+    (function mountLogos() {
+      const srcSvg = document.getElementById("kalimeroLogoDef");
+      ["introLogoSlot", "navLogoSlot", "heroLogoSlot", "footLogoSlot"].forEach((id) => {
+        const slot = document.getElementById(id);
+        if (!slot || !srcSvg) return;
+        const clone = srcSvg.cloneNode(true);
+        clone.removeAttribute("id");
+        clone.style.display = "block";
+        if (id === "introLogoSlot") { clone.setAttribute("width", "76"); clone.setAttribute("height", "76"); }
+        if (id === "navLogoSlot") { clone.setAttribute("width", "36"); clone.setAttribute("height", "36"); }
+        if (id === "heroLogoSlot") { clone.setAttribute("width", "58"); clone.setAttribute("height", "58"); }
+        if (id === "footLogoSlot") { clone.setAttribute("width", "26"); clone.setAttribute("height", "26"); }
+        slot.appendChild(clone);
+      });
+      setTimeout(() => {
+        document.getElementById("introCurtain")?.classList.add("hide");
+      }, 450);
+    })();
+
     const CHANNEL_VIDEOS = [
       {
-        id: "eFootball-2027",
-        ytId: "VIDcn2JoJmA",
-        title: "BU KADAR BOŞ YAPILAN MAÇ GÖRMEDİNİZ!! | eFootball",
-        category: "Simülasyon",
-        date: "Güncel Video"
-      },
-      {
-        id: "fifa-dayim",
         ytId: "NFhEYIq7qW8",
         title: "17 YILLIK FİFACI DAYIM İÇİMDEN GEÇTİ !!",
-        category: "Simülasyon",
-        date: "12 Eylül 2026"
+        category: "Futbol",
+        meta: "12 Eylül 2026"
       },
       {
-        id: "lol-jungle",
         ytId: "zElRIHZXH40",
         title: "JUNGLE OYNAMAZ OLAYDIM! - LEAGUE OF LEGENDS",
         category: "MOBA",
-        date: "20 Ekim 2024"
+        meta: "20 Ekim 2024"
       }
     ];
 
     const CHANNEL_SHORTS = [
-      {
-        ytId: "NOh1LwD9hss",
-        title: "ROCKET LEAGUE BEST MOMENTS #1"
-      },
-      {
-        ytId: "yOZMKp3YekI",
-        title: "Ankara Rüzgarı Valorant Edit"
-      }
+      { ytId: "NOh1LwD9hss", title: "ROCKET LEAGUE BEST MOMENTS #1" },
+      { ytId: "yOZMKp3YekI", title: "Ankara Rüzgarı Valorant Edit" },
+      { ytId: "VIDcn2JoJmA", title: "OPENED 99 REYTİNGS PLAYER PACK! - FC 26" }
     ];
 
-    const CONTACT_EMAIL = "yigitcanbicer.reklam@gmail.com";
+    let activeCategory = "Tümü";
 
-    function showToast(msg) {
-      const box = document.getElementById("toastBox");
-      box.textContent = msg;
-      box.style.display = "block";
-      clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => { box.style.display = "none"; }, 2400);
+    function toast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.style.display = "block";
+      clearTimeout(window._tt);
+      window._tt = setTimeout(() => { el.style.display = "none"; }, 2200);
     }
 
-    function openVideoModal(ytId, title) {
-      document.getElementById("videoModalTitle").textContent = title;
-      document.getElementById("videoIframe").src = `https://www.youtube.com/embed/${ytId}?autoplay=1`;
-      document.getElementById("videoModal").classList.add("open");
+    function openVideo(ytId, title) {
+      document.getElementById("playerTitle").textContent = title;
+      document.getElementById("playerFrame").src = `https://www.youtube.com/embed/${ytId}?autoplay=1`;
+      document.getElementById("playerModal").classList.add("open");
     }
 
-    function closeVideoModal() {
-      document.getElementById("videoModal").classList.remove("open");
-      document.getElementById("videoIframe").src = "";
+    function closeVideo() {
+      document.getElementById("playerModal").classList.remove("open");
+      document.getElementById("playerFrame").src = "";
     }
 
-    function renderVideos() {
-      const latest = CHANNEL_VIDEOS[0];
-      const heroCard = document.getElementById("heroLatestCard");
-      if (latest && heroCard) {
-        const thumb = `https://img.youtube.com/vi/${latest.ytId}/hqdefault.jpg`;
-        heroCard.innerHTML = `
-          <div class="thumb-wrap" data-yt="${latest.ytId}" data-title="${latest.title.replace(/"/g, '&quot;')}">
-            <img src="${thumb}" alt="${latest.title}" />
-            <div class="play-badge"><span class="play-circle">▶</span></div>
+    function renderAll() {
+      const first = CHANNEL_VIDEOS[0];
+      if (first) {
+        document.getElementById("featuredShowcase").innerHTML = `
+          <div class="thumb" data-yt="${first.ytId}" data-title="${first.title.replace(/"/g, "&quot;")}">
+            <img src="https://img.youtube.com/vi/${first.ytId}/hqdefault.jpg" alt="${first.title}" />
+            <div class="play-overlay"><span class="play-btn">▶</span></div>
           </div>
-          <div class="card-body">
-            <span class="tag">SON VİDEO • ${latest.category}</span>
-            <div class="card-title">${latest.title}</div>
-            <button type="button" class="btn btn-primary" style="width:100%;" data-yt="${latest.ytId}" data-title="${latest.title.replace(/"/g, '&quot;')}">Videoyu Aç</button>
+          <div class="card-pad">
+            <span class="kicker">ÖNE ÇIKAN VİDEO • ${first.category}</span>
+            <div style="font-weight:800;font-size:1.08rem;margin-bottom:12px;">${first.title}</div>
+            <button type="button" class="btn btn-primary" style="width:100%;" data-yt="${first.ytId}" data-title="${first.title.replace(/"/g, "&quot;")}">Videoyu Oynat</button>
           </div>
         `;
       }
 
-      const grid = document.getElementById("videosGrid");
-      if (grid) {
-        grid.innerHTML = CHANNEL_VIDEOS.map((v, idx) => `
-          <article class="panel tilt-card glow-box" style="padding:0;overflow:hidden;">
-            <div class="thumb-wrap" data-yt="${v.ytId}" data-title="${v.title.replace(/"/g, '&quot;')}">
-              <img src="https://img.youtube.com/vi/${v.ytId}/hqdefault.jpg" alt="${v.title}" />
-              <div class="play-badge"><span class="play-circle">▶</span></div>
-            </div>
-            <div class="card-body">
-              <span class="tag">${idx === 0 ? "EN SON VİDEO" : v.category} • ${v.date}</span>
-              <h3 style="margin-bottom:10px;">${v.title}</h3>
-              <button type="button" class="btn" style="width:100%;" data-yt="${v.ytId}" data-title="${v.title.replace(/"/g, '&quot;')}">İzle</button>
-            </div>
-          </article>
-        `).join("");
-      }
+      const filtered = activeCategory === "Tümü"
+        ? CHANNEL_VIDEOS
+        : CHANNEL_VIDEOS.filter((v) => v.category === activeCategory);
 
-      const shortsGrid = document.getElementById("shortsGrid");
-      if (shortsGrid) {
-        shortsGrid.innerHTML = CHANNEL_SHORTS.map((s) => `
-          <article class="short-card" data-yt="${s.ytId}" data-title="${s.title.replace(/"/g, '&quot;')}">
-            <div class="short-thumb">
-              <img src="https://img.youtube.com/vi/${s.ytId}/hqdefault.jpg" alt="${s.title}" />
-              <div class="play-badge"><span class="play-circle">▶</span></div>
-            </div>
-            <div class="card-body" style="padding:14px;">
-              <span class="tag">SHORTS</span>
-              <div style="font-weight:800;font-size:0.96rem;">${s.title}</div>
-            </div>
-          </article>
-        `).join("");
-      }
+      document.getElementById("videosList").innerHTML = filtered.map((v) => `
+        <article class="panel tilt glow" style="padding:0;overflow:hidden;">
+          <div class="thumb" data-yt="${v.ytId}" data-title="${v.title.replace(/"/g, "&quot;")}">
+            <img src="https://img.youtube.com/vi/${v.ytId}/hqdefault.jpg" alt="${v.title}" />
+            <div class="play-overlay"><span class="play-btn">▶</span></div>
+          </div>
+          <div class="card-pad">
+            <span class="kicker">${v.category} • ${v.meta}</span>
+            <h3 style="margin-bottom:12px;">${v.title}</h3>
+            <button type="button" class="btn" style="width:100%;" data-yt="${v.ytId}" data-title="${v.title.replace(/"/g, "&quot;")}">İzle</button>
+          </div>
+        </article>
+      `).join("");
 
-      document.querySelectorAll("[data-yt]").forEach((el) => {
-        el.addEventListener("click", () => {
-          openVideoModal(el.getAttribute("data-yt"), el.getAttribute("data-title"));
-        });
+      document.getElementById("shortsList").innerHTML = CHANNEL_SHORTS.map((s) => `
+        <article class="short-item" data-yt="${s.ytId}" data-title="${s.title.replace(/"/g, "&quot;")}">
+          <div class="short-poster">
+            <img src="https://img.youtube.com/vi/${s.ytId}/hqdefault.jpg" alt="${s.title}" />
+            <div class="play-overlay"><span class="play-btn">▶</span></div>
+          </div>
+          <div class="card-pad" style="padding:13px;">
+            <span class="kicker">SHORTS</span>
+            <div style="font-weight:800;font-size:0.94rem;">${s.title}</div>
+          </div>
+        </article>
+      `).join("");
+
+      document.querySelectorAll("[data-yt]").forEach((node) => {
+        node.addEventListener("click", () => openVideo(node.getAttribute("data-yt"), node.getAttribute("data-title")));
       });
     }
 
-    // Theme selector
-    const themeSelect = document.getElementById("themeSelect");
-    const savedTheme = localStorage.getItem("kalimero_theme") || "cyber-neon";
-    themeSelect.value = savedTheme;
-    themeSelect.addEventListener("change", (e) => {
-      const val = e.target.value;
-      document.documentElement.setAttribute("data-theme", val);
-      localStorage.setItem("kalimero_theme", val);
-    });
-
-    // FAQ accordion
-    document.querySelectorAll(".faq-q").forEach((btn) => {
+    document.querySelectorAll(".filter-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
-        const item = btn.parentElement;
-        item.classList.toggle("open");
-        const icon = btn.querySelector("span:last-child");
-        if (icon) icon.textContent = item.classList.contains("open") ? "−" : "+";
+        document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeCategory = btn.getAttribute("data-cat");
+        renderAll();
       });
     });
 
-    // Modals & Mail actions
-    const mailModal = document.getElementById("mailModal");
-    document.getElementById("openMailModalBtn").addEventListener("click", () => mailModal.classList.add("open"));
-    document.getElementById("closeMailModal").addEventListener("click", () => mailModal.classList.remove("open"));
-    document.getElementById("closeVideoModal").addEventListener("click", closeVideoModal);
-    document.getElementById("videoModal").addEventListener("click", (e) => {
-      if (e.target.id === "videoModal") closeVideoModal();
-    });
-    mailModal.addEventListener("click", (e) => {
-      if (e.target.id === "mailModal") mailModal.classList.remove("open");
+    const themeSelect = document.getElementById("themeSelect");
+    themeSelect.value = localStorage.getItem("kalimero_theme") || "cyber-neon";
+    themeSelect.addEventListener("change", (e) => {
+      document.documentElement.setAttribute("data-theme", e.target.value);
+      localStorage.setItem("kalimero_theme", e.target.value);
     });
 
-    document.getElementById("copyEmailBtn").addEventListener("click", () => {
-      navigator.clipboard?.writeText(CONTACT_EMAIL);
-      showToast("E-posta adresi kopyalandı!");
+    document.querySelectorAll(".faq-btn").forEach((b) => {
+      b.addEventListener("click", () => {
+        const box = b.parentElement;
+        box.classList.toggle("open");
+        const sign = b.querySelector("span:last-child");
+        if (sign) sign.textContent = box.classList.contains("open") ? "−" : "+";
+      });
     });
 
-    document.getElementById("sendGmailWebBtn").addEventListener("click", () => {
-      const sub = encodeURIComponent(document.getElementById("mailSubject").value || "KalimeroTR İletişim");
-      const body = encodeURIComponent(document.getElementById("mailBody").value || "");
-      window.open(`https://mail.google.com/mail/?view=cm&fs=1&to=${CONTACT_EMAIL}&su=${sub}&body=${body}`, "_blank", "noopener");
+    document.getElementById("copyMailBtn").addEventListener("click", () => {
+      navigator.clipboard?.writeText("yigitcanbicer.reklam@gmail.com");
+      toast("E-posta kopyalandı!");
     });
 
-    document.getElementById("sendMailtoBtn").addEventListener("click", () => {
-      const sub = encodeURIComponent(document.getElementById("mailSubject").value || "KalimeroTR İletişim");
-      const body = encodeURIComponent(document.getElementById("mailBody").value || "");
-      window.location.href = `mailto:${CONTACT_EMAIL}?subject=${sub}&body=${body}`;
+    document.getElementById("closePlayer").addEventListener("click", closeVideo);
+    document.getElementById("playerModal").addEventListener("click", (e) => {
+      if (e.target.id === "playerModal") closeVideo();
     });
 
-    document.getElementById("copyMailPayloadBtn").addEventListener("click", () => {
-      const sub = document.getElementById("mailSubject").value || "KalimeroTR İletişim";
-      const body = document.getElementById("mailBody").value || "";
-      navigator.clipboard?.writeText(`Alıcı: ${CONTACT_EMAIL}
-Konu: ${sub}
-
-${body}`);
-      showToast("Adres ve mesaj kopyalandı!");
-    });
-
-    // Subtle 3D tilt
-    document.querySelectorAll(".tilt-card").forEach((card) => {
+    document.querySelectorAll(".tilt").forEach((card) => {
       card.addEventListener("mousemove", (e) => {
         if (document.documentElement.getAttribute("data-animations") === "off") return;
         const r = card.getBoundingClientRect();
-        const x = (e.clientX - r.left) / r.width - 0.5;
-        const y = (e.clientY - r.top) / r.height - 0.5;
-        card.style.transform = `perspective(700px) rotateX(${(-y * 6).toFixed(2)}deg) rotateY(${(x * 6).toFixed(2)}deg)`;
+        const rx = (((e.clientY - r.top) / r.height) - 0.5) * -7;
+        const ry = (((e.clientX - r.left) / r.width) - 0.5) * 7;
+        card.style.transform = `perspective(700px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
       });
-      card.addEventListener("mouseleave", () => {
-        card.style.transform = "";
-      });
+      card.addEventListener("mouseleave", () => { card.style.transform = ""; });
     });
 
-    // Particle network
-    const canvas = document.getElementById("particleCanvas");
+    const canvas = document.getElementById("particles");
     const ctx = canvas.getContext("2d");
-    let particlesEnabled = true;
-    let particles = [];
+    let pOn = true;
+    let pts = [];
 
-    function resizeCanvas() {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-    }
-
-    function initParticles() {
-      const count = Math.min(55, Math.floor((window.innerWidth * window.innerHeight) / 26000));
-      particles = Array.from({ length: count }, () => ({
+    function resizeP() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+    function initP() {
+      const n = Math.min(50, Math.floor((window.innerWidth * window.innerHeight) / 28000));
+      pts = Array.from({ length: n }, () => ({
         x: Math.random() * canvas.width,
         y: Math.random() * canvas.height,
         vx: (Math.random() - 0.5) * 0.45,
         vy: (Math.random() - 0.5) * 0.45,
-        r: 1.5 + Math.random() * 1.5
+        r: 1.5 + Math.random() * 1.4
       }));
     }
-
-    function animateParticles() {
+    function loopP() {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      if (particlesEnabled) {
-        const accent = getComputedStyle(document.documentElement).getPropertyValue("--accent").trim() || "#00e5ff";
-        for (let i = 0; i < particles.length; i++) {
-          const p = particles[i];
-          p.x += p.vx;
-          p.y += p.vy;
-          if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
-          if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
-
-          ctx.fillStyle = accent;
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-          ctx.fill();
-
-          for (let j = i + 1; j < particles.length; j++) {
-            const q = particles[j];
-            const dx = p.x - q.x;
-            const dy = p.y - q.y;
-            const dist = Math.hypot(dx, dy);
-            if (dist < 120) {
-              ctx.strokeStyle = accent;
-              ctx.globalAlpha = (1 - dist / 120) * 0.22;
-              ctx.lineWidth = 1;
-              ctx.beginPath();
-              ctx.moveTo(p.x, p.y);
-              ctx.lineTo(q.x, q.y);
-              ctx.stroke();
+      if (pOn) {
+        const col = getComputedStyle(document.documentElement).getPropertyValue("--accent").trim() || "#00e5ff";
+        for (let i = 0; i < pts.length; i++) {
+          const a = pts[i];
+          a.x += a.vx; a.y += a.vy;
+          if (a.x < 0 || a.x > canvas.width) a.vx *= -1;
+          if (a.y < 0 || a.y > canvas.height) a.vy *= -1;
+          ctx.fillStyle = col;
+          ctx.beginPath(); ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2); ctx.fill();
+          for (let j = i + 1; j < pts.length; j++) {
+            const b = pts[j];
+            const d = Math.hypot(a.x - b.x, a.y - b.y);
+            if (d < 115) {
+              ctx.strokeStyle = col;
+              ctx.globalAlpha = (1 - d / 115) * 0.2;
+              ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
               ctx.globalAlpha = 1;
             }
           }
         }
       }
-      requestAnimationFrame(animateParticles);
+      requestAnimationFrame(loopP);
     }
 
-    document.getElementById("toggleParticlesBtn").addEventListener("click", (e) => {
-      particlesEnabled = !particlesEnabled;
-      e.target.textContent = `Parçacık: ${particlesEnabled ? "Açık" : "Kapalı"}`;
+    document.getElementById("particleToggle").addEventListener("click", (e) => {
+      pOn = !pOn;
+      e.target.textContent = `Parçacık: ${pOn ? "Açık" : "Kapalı"}`;
     });
 
-    window.addEventListener("resize", () => {
-      resizeCanvas();
-      initParticles();
-    });
-
-    resizeCanvas();
-    initParticles();
-    animateParticles();
-    renderVideos();
+    window.addEventListener("resize", () => { resizeP(); initP(); });
+    resizeP(); initP(); loopP(); renderAll();
   </script>
 </body>
 </html>
