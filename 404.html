@@ -34,7 +34,35 @@
   })();
 </script>
 
-<link rel="stylesheet" href="css/style.css" />
+<style id="critical-theme-guard">
+:root,[data-theme="cyber"]{--bg:#0B0E14;--surface:#131824;--surface-2:#1A2132;--surface-glass:rgba(11,14,20,.88);--cyan:#00E5FF;--cyan-rgb:0,229,255;--cyan-ink:#04131A;--cyan-soft:rgba(0,229,255,.14);--violet:#9D4EDD;--violet-rgb:157,78,221;--violet-soft:rgba(157,78,221,.16);--red:#FF2A54;--red-soft:rgba(255,42,84,.16);--ink:#F4F7FB;--muted:#9BA6B8;--badge-violet-ink:#D0A2F7;--border:rgba(255,255,255,.09);--border-strong:rgba(255,255,255,.18);--grid-line:rgba(255,255,255,.035);--shadow:0 18px 44px rgba(0,0,0,.48);--shadow-sm:0 8px 24px rgba(0,0,0,.32)}
+[data-theme="light"]{--bg:#F4F7FA;--surface:#FFFFFF;--surface-2:#EAEFF5;--surface-glass:rgba(244,247,250,.9);--cyan:#0088A9;--cyan-rgb:0,136,169;--cyan-ink:#FFFFFF;--cyan-soft:rgba(0,136,169,.12);--violet:#7C3AED;--violet-rgb:124,58,237;--violet-soft:rgba(124,58,237,.12);--red:#E11D48;--red-soft:rgba(225,29,72,.11);--ink:#0F172A;--muted:#475569;--badge-violet-ink:#6D28D9;--border:rgba(15,23,42,.10);--border-strong:rgba(15,23,42,.18);--grid-line:rgba(15,23,42,.04);--shadow:0 16px 38px rgba(15,23,42,.09);--shadow-sm:0 6px 18px rgba(15,23,42,.06)}
+[data-theme="crimson"]{--bg:#110A0D;--surface:#1B1015;--surface-2:#26161D;--surface-glass:rgba(17,10,13,.88);--cyan:#FBBF24;--cyan-rgb:251,191,36;--cyan-ink:#1C1102;--cyan-soft:rgba(251,191,36,.15);--violet:#F43F5E;--violet-rgb:244,63,94;--violet-soft:rgba(244,63,94,.16);--red:#FF2A54;--red-soft:rgba(255,42,84,.18);--ink:#FDF8F6;--muted:#BBA8AE;--badge-violet-ink:#FDA4AF;--border:rgba(255,235,238,.10);--border-strong:rgba(251,191,36,.24);--grid-line:rgba(251,191,36,.04);--shadow:0 18px 44px rgba(0,0,0,.55);--shadow-sm:0 8px 24px rgba(0,0,0,.36)}
+[data-theme="emerald"]{--bg:#07110D;--surface:#0E1D17;--surface-2:#142921;--surface-glass:rgba(7,17,13,.88);--cyan:#10B981;--cyan-rgb:16,185,129;--cyan-ink:#031911;--cyan-soft:rgba(16,185,129,.16);--violet:#84CC16;--violet-rgb:132,204,22;--violet-soft:rgba(132,204,22,.15);--red:#F43F5E;--red-soft:rgba(244,63,94,.16);--ink:#ECFDF5;--muted:#94B8A8;--badge-violet-ink:#BEF264;--border:rgba(236,253,245,.09);--border-strong:rgba(16,185,129,.24);--grid-line:rgba(16,185,129,.04);--shadow:0 18px 44px rgba(0,0,0,.52);--shadow-sm:0 8px 24px rgba(0,0,0,.34)}
+[data-theme="synthwave"]{--bg:#10091D;--surface:#19102C;--surface-2:#24173E;--surface-glass:rgba(16,9,29,.88);--cyan:#EC4899;--cyan-rgb:236,72,153;--cyan-ink:#FFFFFF;--cyan-soft:rgba(236,72,153,.17);--violet:#F97316;--violet-rgb:249,115,22;--violet-soft:rgba(249,115,22,.17);--red:#F43F5E;--red-soft:rgba(244,63,94,.18);--ink:#FAF5FF;--muted:#B9A7D1;--badge-violet-ink:#FDBA74;--border:rgba(250,245,255,.10);--border-strong:rgba(236,72,153,.26);--grid-line:rgba(236,72,153,.045);--shadow:0 18px 44px rgba(0,0,0,.56);--shadow-sm:0 8px 24px rgba(0,0,0,.38)}
+html,body{background:var(--bg);color:var(--ink)}
+.header__controls{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.theme-picker{position:relative}
+.theme-toggle{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:38px;padding:0 12px;border-radius:999px;border:1px solid var(--border-strong);background:var(--surface);color:var(--ink);font-size:.78rem;font-weight:600;cursor:pointer}
+.theme-toggle__swatch{width:12px;height:12px;border-radius:50%;background:linear-gradient(135deg,var(--cyan) 50%,var(--violet) 50%);flex-shrink:0}
+.theme-toggle__chev{width:14px!important;height:14px!important;flex-shrink:0;transition:transform .22s ease}
+.theme-toggle[aria-expanded="true"] .theme-toggle__chev{transform:rotate(180deg)}
+.theme-menu{position:absolute;top:calc(100% + 10px);right:0;z-index:999;width:248px;padding:8px;border-radius:16px;background:var(--surface);border:1px solid var(--border-strong);box-shadow:var(--shadow)}
+.theme-menu[hidden]{display:none!important}
+.theme-menu__head{margin:2px 8px 6px;font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.theme-option{width:100%;display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid transparent;border-radius:10px;background:transparent;color:var(--ink);text-align:left;cursor:pointer}
+.theme-option:hover{background:var(--surface-2)}
+.theme-option.is-selected{background:var(--cyan-soft);border-color:var(--cyan)}
+.theme-option__dots{display:inline-flex;align-items:center;flex-shrink:0}
+.theme-option__dots i{display:block;width:13px;height:13px;border-radius:50%;border:1.5px solid rgba(255,255,255,.25);margin-left:-4px}
+.theme-option__dots i:first-child{margin-left:0}
+.theme-option__info{display:flex;flex-direction:column;min-width:0}
+.theme-option__info strong{font-size:.85rem;font-weight:700;line-height:1.2}
+.theme-option__info small{font-size:.72rem;color:var(--muted);line-height:1.25}
+.theme-option__check{margin-left:auto;font-size:.85rem;font-weight:700;color:var(--cyan);opacity:0}
+.theme-option.is-selected .theme-option__check{opacity:1}
+</style>
+<link rel="stylesheet" href="css/style.css?v=20261208-3" />
 </head>
 <body>
 <header class="header">
@@ -51,7 +79,7 @@
         <button class="theme-toggle" id="themeToggleBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="themeMenu" aria-label="Tema seçin">
           <span class="theme-toggle__swatch" aria-hidden="true"></span>
           <span class="theme-toggle__label" id="themeActiveName">Cyber Neon</span>
-          <svg class="theme-toggle__chev" viewBox="0 0 24 24" aria-hidden="true">
+          <svg class="theme-toggle__chev" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </button>
@@ -103,6 +131,33 @@
   </div>
 </main>
 
-<script src="js/main.js" defer></script>
+<script>
+(function(){
+  var THEMES={cyber:{name:'Cyber Neon',meta:'#0B0E14'},light:{name:'Aydınlık',meta:'#F4F7FA'},crimson:{name:'Arena Gold',meta:'#110A0D'},emerald:{name:'Matrix Pro',meta:'#07110D'},synthwave:{name:'Synthwave',meta:'#10091D'}};
+  var picker=document.getElementById('themePicker');
+  var btn=document.getElementById('themeToggleBtn');
+  var menu=document.getElementById('themeMenu');
+  var label=document.getElementById('themeActiveName');
+  var meta=document.getElementById('themeColorMeta');
+  var opts=Array.prototype.slice.call(document.querySelectorAll('[data-theme-value]'));
+  if(!picker||!btn||!menu||picker.dataset.bound==='1')return;
+  picker.dataset.bound='1';
+  function setOpen(open){btn.setAttribute('aria-expanded',String(open));menu.hidden=!open;}
+  function apply(k){
+    var key=THEMES[k]?k:'cyber';
+    document.documentElement.setAttribute('data-theme',key);
+    if(meta)meta.setAttribute('content',THEMES[key].meta);
+    if(label)label.textContent=THEMES[key].name;
+    opts.forEach(function(o){var a=o.getAttribute('data-theme-value')===key;o.classList.toggle('is-selected',a);o.setAttribute('aria-checked',String(a));});
+    try{localStorage.setItem('kalimerotr-theme',key);}catch(e){}
+  }
+  apply(document.documentElement.getAttribute('data-theme')||'cyber');
+  btn.addEventListener('click',function(e){e.stopPropagation();setOpen(btn.getAttribute('aria-expanded')!=='true');});
+  opts.forEach(function(o){o.addEventListener('click',function(){apply(o.getAttribute('data-theme-value'));setOpen(false);var t=document.getElementById('toast');if(t){t.textContent='Tema: '+THEMES[o.getAttribute('data-theme-value')].name;t.hidden=false;clearTimeout(window.__tt);window.__tt=setTimeout(function(){t.hidden=true;},2200);}});});
+  document.addEventListener('click',function(e){if(!picker.contains(e.target))setOpen(false);});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')setOpen(false);});
+})();
+</script>
+<script src="js/main.js?v=20261208-3" defer></script>
 </body>
 </html>
