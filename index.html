@@ -1,32 +1,60 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="tr" data-theme="dark">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>KalimeroTR — Oyun, Eğlence, Rekabet</title>
-<meta name="description" content="KalimeroTR (Yiğitcan) resmi site: rekabetçi oyun videoları, Shorts editleri, kanal bilgileri ve iş birlikleri. Hikâyeli oyunlar ikinci planda." />
-<meta name="theme-color" content="#f0f4f1" />
+<meta name="description" content="KalimeroTR (Yiğitcan) resmi tanıtım sitesi: 2024'ten beri futbol, FPS/MOBA, araç-spor videoları, Shorts editleri ve eğlenceli oyun içerikleri." />
+<meta name="theme-color" content="#0B0E14" id="themeColorMeta" />
+<link rel="canonical" href="https://kalimerotr.github.io/" />
+
+<!-- Open Graph / Sosyal Paylaşım -->
 <meta property="og:type" content="website" />
+<meta property="og:site_name" content="KalimeroTR" />
+<meta property="og:url" content="https://kalimerotr.github.io/" />
 <meta property="og:title" content="KalimeroTR — Oyun, Eğlence, Rekabet" />
-<meta property="og:description" content="Rekabetçi oyunlar önceliği, bol kahkaha ve editler. Videolar, Shorts ve kanal hakkında her şey." />
-<meta property="og:image" content="assets/img/banner.webp" />
+<meta property="og:description" content="2024'ten beri tek bir oyuna bağlı kalmadan farklı türlerde maçlar, editler ve eğlenceli içerikler. Videolar, Shorts ve kanal bilgileri." />
+<meta property="og:image" content="https://kalimerotr.github.io/assets/img/banner.webp" />
+<meta property="og:image:alt" content="KalimeroTR — Oyun, Eğlence, Rekabet kanal kapağı" />
+
+<!-- Twitter / X Kartı -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="KalimeroTR — Oyun, Eğlence, Rekabet" />
+<meta name="twitter:description" content="2024'ten beri futbol, FPS/MOBA, araç-spor videoları ve Shorts editleri." />
+<meta name="twitter:image" content="https://kalimerotr.github.io/assets/img/banner.webp" />
+
 <link rel="icon" href="assets/img/logo-192.webp" type="image/webp" />
 <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://api.fontshare.com/v2/css?f[]=clash-display@400,500,600,700&f[]=satoshi@400,500,700,900&display=swap" rel="stylesheet" />
+<link href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&f[]=satoshi@400,500,700,900&display=swap" rel="stylesheet" />
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
-<link rel="preload" href="assets/img/logo.webp" as="image" />
+
+<script>
+  (function () {
+    try {
+      var savedTheme = localStorage.getItem('kalimerotr-theme');
+      var theme = (savedTheme === 'light' || savedTheme === 'dark') ? savedTheme : 'dark';
+      document.documentElement.setAttribute('data-theme', theme);
+      var meta = document.getElementById('themeColorMeta');
+      if (meta) meta.setAttribute('content', theme === 'light' ? '#F4F7FA' : '#0B0E14');
+    } catch (e) {}
+  })();
+</script>
+
 <link rel="stylesheet" href="css/style.css" />
+
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "Person",
   "name": "Yiğitcan",
   "alternateName": "KalimeroTR",
-  "description": "Rekabetçi oyun ve eğlence içerikleri üreten Türkçe YouTube kanalı.",
-  "url": "https://www.youtube.com/@KalimeroTR",
-  "sameAs": ["https://www.youtube.com/@KalimeroTR"],
+  "description": "2024'ten beri futbol, FPS/MOBA, araç-spor ve hikâyeli oyun içerikleri ile Shorts editleri üreten Türkçe YouTube kanalı.",
+  "url": "https://kalimerotr.github.io/",
+  "sameAs": [
+    "https://www.youtube.com/@KalimeroTR"
+  ],
   "email": "yigitcanbicer.reklam@gmail.com"
 }
 </script>
@@ -34,10 +62,25 @@
 <body data-channel-id="UCz7EwgaWNFo_UhhfRgrFXvQ">
 <a class="skip" href="#main">İçeriğe geç</a>
 
+<!-- SAYFA AÇILIŞ ANİMASYONU (INTRO) -->
+<div class="intro" id="introOverlay" role="dialog" aria-modal="true" aria-label="KalimeroTR açılış ekranı" hidden>
+  <div class="intro__glow intro__glow--cyan" aria-hidden="true"></div>
+  <div class="intro__glow intro__glow--violet" aria-hidden="true"></div>
+  <button class="intro__skip" id="introSkip" type="button" aria-label="Açılış animasyonunu geç">Geç</button>
+  <div class="intro__inner">
+    <p class="intro__title">KALİMERO <span>TR</span></p>
+    <p class="intro__sub">OYUN • EĞLENCE • REKABET</p>
+    <div class="intro__bar" aria-hidden="true"><span></span></div>
+  </div>
+</div>
+
+<!-- ÜST MENÜ -->
 <header class="header" id="header">
   <div class="wrap header__inner">
     <a class="brand" href="#anasayfa" aria-label="KalimeroTR ana sayfa">
-      <span class="brand__mark"><img src="assets/img/logo-192.webp" alt="KalimeroTR kanal logosu" width="44" height="44" /></span>
+      <span class="brand__mark">
+        <img src="assets/img/logo-192.webp" alt="KalimeroTR kanal logosu" width="44" height="44" />
+      </span>
       <span class="brand__text">Kalimero<span>TR</span></span>
     </a>
 
@@ -49,9 +92,10 @@
 
     <nav class="nav" id="nav" aria-label="Ana menü">
       <a href="#anasayfa" class="nav__link is-active">Ana Sayfa</a>
+      <a href="#hakkinda" class="nav__link">Hakkımda</a>
       <a href="#videolar" class="nav__link">Videolar</a>
       <a href="#shorts" class="nav__link">Shorts</a>
-      <a href="#hakkinda" class="nav__link">Hakkımda</a>
+      <a href="#sss" class="nav__link">SSS</a>
       <a href="#iletisim" class="nav__link">İletişim</a>
       <a class="btn btn--primary nav__cta" href="https://www.youtube.com/@KalimeroTR?sub_confirmation=1" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 8.5v7l6-3.5-6-3.5Z"/><path d="M3 12c0-2.2.2-3.3.5-4 .2-.5.6-.9 1.1-1.1C5.3 6.5 8 6.4 12 6.4s6.7.1 7.4.5c.5.2.9.6 1.1 1.1.3.7.5 1.8.5 4s-.2 3.3-.5 4c-.2.5-.6.9-1.1 1.1-.7.4-3.4.5-7.4.5s-6.7-.1-7.4-.5c-.5-.2-.9-.6-1.1-1.1-.3-.7-.5-1.8-.5-4Z"/></svg>
@@ -59,15 +103,28 @@
       </a>
     </nav>
 
-    <button class="burger" id="burger" aria-label="Menüyü aç" aria-expanded="false" aria-controls="nav">
-      <span></span><span></span><span></span>
-    </button>
+    <div class="header__controls">
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Açık temaya geç" aria-pressed="false">
+        <svg class="theme-toggle__icon theme-toggle__icon--sun" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/>
+          <path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+        <svg class="theme-toggle__icon theme-toggle__icon--moon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M20.2 14.8A8.5 8.5 0 0 1 9.2 3.8a8.5 8.5 0 1 0 11 11Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+        </svg>
+        <span class="theme-toggle__label" id="themeLabel">Açık</span>
+      </button>
+
+      <button class="burger" id="burger" type="button" aria-label="Menüyü aç" aria-expanded="false" aria-controls="nav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
   </div>
 </header>
 
 <main id="main">
 
-  <!-- HERO -->
+  <!-- 1. HERO -->
   <section class="hero" id="anasayfa">
     <div class="hero__grid" aria-hidden="true"></div>
     <div class="hero__wash hero__wash--cyan" aria-hidden="true"></div>
@@ -75,16 +132,22 @@
 
     <div class="wrap hero__inner">
       <div class="hero__copy">
-        <p class="eyebrow"><span class="dot"></span> OYUN • EĞLENCE • REKABET</p>
+        <div class="hero__badges">
+          <p class="eyebrow"><span class="dot"></span> OYUN • EĞLENCE • REKABET</p>
+          <span class="since-badge">2024'ten beri</span>
+        </div>
+
         <h1 class="hero__title">
           <span>KALİMERO</span><span class="hero__title-accent">TR</span>
         </h1>
+
         <p class="hero__lead">
-          Ben Yiğitcan. Öncelik rekabetçi oyunlarda; ikinci planda hikâyeli oyunlar var.
-          Komik anları, maçları ve editleri tek yerde topluyorum.
+          Ben Yiğitcan. 2024'ten beri tek bir oyuna bağlı kalmadan farklı türlerde maçları,
+          kısa editleri ve bol kahkahalı oyun anlarını tek çatı altında topluyorum.
         </p>
+
         <div class="hero__actions">
-          <button class="btn btn--primary btn--lg" data-video="0a0_Dh5_WI4" data-title="BU KADAR BOŞ YAPILAN MAÇ GÖRMEDİNİZ!! | eFootball 2027">
+          <button class="btn btn--primary btn--lg" type="button" data-video="0a0_Dh5_WI4" data-title="BU KADAR BOŞ YAPILAN MAÇ GÖRMEDİNİZ!! | eFootball 2027">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5L8 5.5Z"/></svg>
             Son Videoyu İzle
           </button>
@@ -95,15 +158,23 @@
         </div>
 
         <dl class="hero__stats">
-          <div><dt>Abone</dt><dd id="statSubs">32</dd></div>
-          <div><dt>Video</dt><dd id="statVideos">9</dd></div>
-          <div><dt>Kategori</dt><dd>3</dd></div>
-          <div><dt>Görüntüleme</dt><dd id="statViews">≈5,6 B</dd></div>
+          <div>
+            <dt>Yayın Geçmişi</dt>
+            <dd>2024'ten beri</dd>
+          </div>
+          <div>
+            <dt>Toplam İçerik</dt>
+            <dd>9 içerik</dd>
+          </div>
+          <div>
+            <dt>Görüntüleme</dt>
+            <dd>5,6 bin</dd>
+          </div>
         </dl>
       </div>
 
       <div class="hero__visual">
-        <button class="hero__card" data-video="0a0_Dh5_WI4" data-title="BU KADAR BOŞ YAPILAN MAÇ GÖRMEDİNİZ!! | eFootball 2027" aria-label="Son videoyu oynat: BU KADAR BOŞ YAPILAN MAÇ GÖRMEDİNİZ">
+        <button class="hero__card" type="button" data-video="0a0_Dh5_WI4" data-title="BU KADAR BOŞ YAPILAN MAÇ GÖRMEDİNİZ!! | eFootball 2027" aria-label="Son videoyu oynat: BU KADAR BOŞ YAPILAN MAÇ GÖRMEDİNİZ">
           <img src="assets/img/efootball.webp" alt="Kanalın son videosunun kapak görseli" width="960" height="540" fetchpriority="high" />
           <span class="hero__card-tag">SON YÜKLEME</span>
           <span class="hero__card-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5L8 5.5Z"/></svg></span>
@@ -114,233 +185,65 @@
 
     <div class="marquee" aria-hidden="true">
       <div class="marquee__track">
-        <span>Rekabetçi oyunlar</span><span>Editler</span><span>Shorts</span><span>Futbol</span><span>FPS &amp; MOBA</span><span>Araç &amp; Spor</span><span>Hikâyeli oyunlar — yakında</span>
-        <span>Rekabetçi oyunlar</span><span>Editler</span><span>Shorts</span><span>Futbol</span><span>FPS &amp; MOBA</span><span>Araç &amp; Spor</span><span>Hikâyeli oyunlar — yakında</span>
+        <span>2024'ten beri</span><span>Maçlar</span><span>Editler</span><span>Shorts</span><span>Futbol</span><span>FPS &amp; MOBA</span><span>Araç &amp; Spor</span><span>Hikâyeli oyunlar — yakında</span>
+        <span>2024'ten beri</span><span>Maçlar</span><span>Editler</span><span>Shorts</span><span>Futbol</span><span>FPS &amp; MOBA</span><span>Araç &amp; Spor</span><span>Hikâyeli oyunlar — yakında</span>
       </div>
     </div>
   </section>
 
-  <!-- KATEGORİ DOCK -->
-  <section class="dock-section" id="kesfet">
+  <!-- 2. SLOGAN ALTINDAKİ TIKLANABİLİR KARTLAR -->
+  <section class="dock-section reveal" id="kesfet" aria-label="İçerik kategorileri">
     <div class="wrap">
       <div class="dock">
-        <a class="dock-card dock-card--cyan" href="#videolar" data-jump-type="competitive" data-jump-cat="all">
+        <a class="dock-card dock-card--cyan" href="#videolar">
           <span class="dock-card__no">01</span>
-          <span class="dock-card__kicker">Öncelik</span>
-          <h2 class="dock-card__title">Rekabetçi</h2>
-          <p class="dock-card__text">Maçlar, ranked serileri ve mekanik odaklı oynanışlar.</p>
+          <span class="dock-card__kicker">Uzun videolar</span>
+          <h2 class="dock-card__title">Maçlar</h2>
+          <p class="dock-card__text">Futbol, FPS/MOBA ve araç-spor oyunlarında heyecanlı maçlar ve eğlenceli anlar.</p>
           <span class="dock-card__foot"><strong>4</strong> video <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
         </a>
+
         <a class="dock-card dock-card--violet" href="#shorts">
           <span class="dock-card__no">02</span>
-          <span class="dock-card__kicker">Kısa kurgu</span>
-          <h2 class="dock-card__title">Edit</h2>
-          <p class="dock-card__text">Ritme uygun kısa kurgular; şarkı eşliğinde net anlar.</p>
+          <span class="dock-card__kicker">Kısa videolar</span>
+          <h2 class="dock-card__title">Editler</h2>
+          <p class="dock-card__text">Ritme ve müziğe oturan tempolu kurgular, paket açılımları ve tek karelik anlar.</p>
           <span class="dock-card__foot"><strong>5</strong> Shorts <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
         </a>
-        <div class="dock-card dock-card--soon">
+
+        <a class="dock-card dock-card--soon" href="#hakkinda">
           <span class="dock-card__no">03</span>
-          <span class="dock-card__kicker">İkinci plan</span>
+          <span class="dock-card__kicker">Yeni seri planı</span>
           <h2 class="dock-card__title">Hikâyeli</h2>
-          <p class="dock-card__text">Hikâye odaklı seriler ileride ayrı bir kategori olacak.</p>
-          <span class="dock-card__foot"><span class="soon">yakında</span></span>
-        </div>
+          <p class="dock-card__text">Atmosferi güçlü, hikâye odaklı oyun serileri de çok yakında kanala ekleniyor.</p>
+          <span class="dock-card__foot"><span class="soon">yakında</span> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </a>
       </div>
     </div>
   </section>
 
-  <!-- VİDEOLAR -->
-  <section class="section section--videos" id="videolar">
-    <div class="wrap">
-      <div class="videos-panel">
-        <div class="videos-head">
-          <div class="videos-head__copy">
-            <p class="eyebrow"><span class="dot dot--violet"></span> KANAL ARŞİVİ</p>
-            <h2 class="section__title">Videolar</h2>
-            <p class="section__sub">Kısa bir şerit: yana kaydır, kategoriye göre daralt.</p>
-          </div>
-          <div class="videos-head__tools">
-            <div class="carousel__nav" aria-label="Video şeridi">
-              <button class="round-btn" id="videoPrev" aria-label="Önceki videolar">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6 8.5 12l6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              </button>
-              <button class="round-btn" id="videoNext" aria-label="Sonraki videolar">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              </button>
-            </div>
-            <button class="btn btn--ghost btn--sm toggle-btn" id="videoToggle" aria-expanded="false" aria-controls="videoPanel">
-              <span id="videoToggleText">Videoları göster (4)</span>
-              <svg class="toggle-btn__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </button>
-          </div>
-        </div>
-
-        <div class="video-panel" id="videoPanel" hidden>
-          <div class="filters">
-            <div class="filter-group" role="group" aria-label="İçerik türüne göre filtrele">
-              <span class="filter-label">Tür</span>
-              <button class="chip is-active" data-type="all" aria-pressed="true">Tümü <span class="chip__count">4</span></button>
-              <button class="chip" data-type="competitive" aria-pressed="false">Rekabetçi <span class="chip__count">4</span></button>
-            </div>
-            <div class="filter-group" role="group" aria-label="Kategoriye göre filtrele">
-              <span class="filter-label">Kategori</span>
-              <button class="chip is-active" data-cat="all" aria-pressed="true">Tümü <span class="chip__count">4</span></button>
-              <button class="chip" data-cat="football" aria-pressed="false">Futbol <span class="chip__count">2</span></button>
-              <button class="chip" data-cat="fps" aria-pressed="false">FPS &amp; MOBA <span class="chip__count">1</span></button>
-              <button class="chip" data-cat="racing" aria-pressed="false">Araç &amp; Spor <span class="chip__count">1</span></button>
-            </div>
-          </div>
-
-          <p class="note-line"><span class="dot dot--violet"></span> Hikâyeli oyunlar ikinci planda — ileride ayrı bir kategori olarak burada olacak.</p>
-
-          <div class="carousel video-carousel" id="videoCarousel" tabindex="0" role="region" aria-label="Video şeridi, ok tuşlarıyla kaydırılabilir">
-        <article class="vcard" data-type="competitive" data-cat="football">
-          <button class="vcard__media" data-video="0a0_Dh5_WI4" data-title="BU KADAR BOŞ YAPILAN MAÇ GÖRMEDİNİZ!!" aria-label="Videoyu oynat: BU KADAR BOŞ YAPILAN MAÇ GÖRMEDİNİZ">
-            <img src="assets/img/efootball.webp" alt="Rekabetçi futbol maçı videosunun kapak görseli" width="960" height="540" loading="lazy" />
-            
-            <span class="vcard__dur">11:56</span>
-            <span class="vcard__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5L8 5.5Z"/></svg></span>
-          </button>
-          <div class="vcard__body">
-            <p class="vcard__tag">Rekabetçi · Futbol</p>
-            <h3 class="vcard__title">BU KADAR BOŞ YAPILAN MAÇ GÖRMEDİNİZ!!</h3>
-            <p class="vcard__meta">250 görüntüleme · 6 Kasım 2026</p>
-          </div>
-        </article>
-
-        <article class="vcard" data-type="competitive" data-cat="racing">
-          <button class="vcard__media" data-video="22vl9MweorM" data-title="BRONZLARIN İÇİNDEN GEÇİYORUZ!" aria-label="Videoyu oynat: Bronzların içinden geçiyoruz">
-            <img src="assets/img/rocket.webp" alt="Araç-spor oyunu ranked maç videosunun kapak görseli" width="960" height="540" loading="lazy" />
-            
-            <span class="vcard__dur">13:33</span>
-            <span class="vcard__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5L8 5.5Z"/></svg></span>
-          </button>
-          <div class="vcard__body">
-            <p class="vcard__tag">Rekabetçi · Araç & Spor</p>
-            <h3 class="vcard__title">BRONZLARIN İÇİNDEN GEÇİYORUZ!</h3>
-            <p class="vcard__meta">164 görüntüleme · 24 Ekim 2026</p>
-          </div>
-        </article>
-
-        <article class="vcard" data-type="competitive" data-cat="football">
-          <button class="vcard__media" data-video="NFhEYIq7qW8" data-title="17 YILLIK FİFACI DAYIM İÇİMDEN GEÇTİ !!" aria-label="Videoyu oynat: 17 yıllık FİFACI dayım içimden geçti">
-            <img src="assets/img/fifa.webp" alt="Futbol oyunu maç videosunun kapak görseli" width="960" height="540" loading="lazy" />
-            
-            <span class="vcard__dur">18:30</span>
-            <span class="vcard__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5L8 5.5Z"/></svg></span>
-          </button>
-          <div class="vcard__body">
-            <p class="vcard__tag">Rekabetçi · Futbol</p>
-            <h3 class="vcard__title">17 YILLIK FİFACI DAYIM İÇİMDEN GEÇTİ !!</h3>
-            <p class="vcard__meta">90 görüntüleme · 12 Eylül 2026</p>
-          </div>
-        </article>
-
-        <article class="vcard" data-type="competitive" data-cat="fps">
-          <button class="vcard__media" data-video="zElRIHZXH40" data-title="JUNGLE OYNAMAZ OLAYDIM!" aria-label="Videoyu oynat: Jungle oynamaz olaydım">
-            <img src="assets/img/lol.webp" alt="MOBA oyunu oynanış videosunun kapak görseli" width="960" height="540" loading="lazy" />
-            
-            <span class="vcard__dur">24:22</span>
-            <span class="vcard__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5L8 5.5Z"/></svg></span>
-          </button>
-          <div class="vcard__body">
-            <p class="vcard__tag">Rekabetçi · FPS & MOBA</p>
-            <h3 class="vcard__title">JUNGLE OYNAMAZ OLAYDIM!</h3>
-            <p class="vcard__meta">53 görüntüleme · 20 Ekim 2024</p>
-          </div>
-        </article>
-          </div>
-          <p class="empty" id="emptyState" hidden>Bu filtrede henüz içerik yok. Yakında.</p>
-        </div>
-
-        <div class="videos-foot">
-          <a class="btn btn--ghost btn--sm" href="https://www.youtube.com/@KalimeroTR/videos" target="_blank" rel="noopener">
-            YouTube'da tümünü gör
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" stroke-width="1.8" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </a>
-          <span class="videos-foot__hint">Shorts ayrı bölümde yayınlanıyor</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- SHORTS -->
-  <section class="section section--shorts" id="shorts">
-    <div class="wrap">
-      <div class="section__head section__head--row">
-        <div>
-          <p class="eyebrow"><span class="dot dot--red"></span> DİKEY İÇERİKLER</p>
-          <h2 class="section__title">Shorts</h2>
-          <p class="section__sub">Ritme uygun editler, tek karelik anlar. Kısa ama etkili.</p>
-        </div>
-        <div class="carousel__nav">
-          <button class="round-btn" id="shortPrev" aria-label="Önceki Shorts">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6 8.5 12l6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </button>
-          <button class="round-btn" id="shortNext" aria-label="Sonraki Shorts">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </button>
-        </div>
-      </div>
-
-      <div class="carousel short-carousel" id="shortCarousel">
-        <button class="short" data-video="UcL_omF4gGY" data-title="Funny Moments">
-          <img src="assets/img/s1.webp" alt="Komik anlar derlemesi" width="480" height="853" loading="lazy" />
-          <span class="short__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5L8 5.5Z"/></svg></span>
-          <span class="short__views">1,2 B</span>
-          <span class="short__title">Funny Moments</span>
-        </button>
-        <button class="short" data-video="NOh1LwD9hss" data-title="Best Moments #1">
-          <img src="assets/img/s2.webp" alt="En iyi anlar derlemesi" width="480" height="853" loading="lazy" />
-          <span class="short__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5L8 5.5Z"/></svg></span>
-          <span class="short__views">1,3 B</span>
-          <span class="short__title">Best Moments #1</span>
-        </button>
-        <button class="short" data-video="YqJLQy_d_Mw" data-title="Bir Sivaslı Uğruna">
-          <img src="assets/img/s3.webp" alt="Bir Sivaslı Uğruna editı" width="480" height="853" loading="lazy" />
-          <span class="short__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5L8 5.5Z"/></svg></span>
-          <span class="short__views">717</span>
-          <span class="short__title">Bir Sivaslı Uğruna</span>
-        </button>
-        <button class="short" data-video="VIDcn2JoJmA" data-title="99 Reytingli Paket Açılımı">
-          <img src="assets/img/s4.webp" alt="99 reytingli paket açılımı" width="480" height="853" loading="lazy" />
-          <span class="short__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5L8 5.5Z"/></svg></span>
-          <span class="short__views">662</span>
-          <span class="short__title">99 Reytingli Paket Açılımı</span>
-        </button>
-        <button class="short" data-video="yOZMKp3YekI" data-title="Ankara Rüzgarı">
-          <img src="assets/img/s5.webp" alt="Ankara Rüzgarı editı" width="480" height="853" loading="lazy" />
-          <span class="short__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5L8 5.5Z"/></svg></span>
-          <span class="short__views">1,2 B</span>
-          <span class="short__title">Ankara Rüzgarı</span>
-        </button>
-      </div>
-    </div>
-  </section>
-
-  <!-- HAKKINDA -->
-  <section class="section" id="hakkinda">
+  <!-- 3. HAKKIMDA -->
+  <section class="section reveal" id="hakkinda">
     <div class="wrap">
       <div class="section__head">
-        <p class="eyebrow"><span class="dot"></span> KANAL HAKKINDA</p>
-        <h2 class="section__title">Bu kanal ne yapıyor?</h2>
+        <p class="eyebrow"><span class="dot"></span> KANAL HAKKINDA · 2024'TEN BERİ</p>
+        <h2 class="section__title">Hakkımda</h2>
       </div>
 
       <div class="about">
         <div class="about__text">
           <blockquote class="about__quote">
             <span class="about__quote-mark" aria-hidden="true">“</span>
-            Herkese merhaba arkadaşlar, ben Yiğitcan. Bu kanal, oyun dünyasında yaşadığım
-            iyi kötü tüm videoların bulunduğu yer.
+            Selam, ben Yiğitcan. 2024'ten beri oyun oynarken yaşadığım en keyifli, en kaotik ve en komik anları bu kanalda paylaşıyorum.
           </blockquote>
           <p>
-            Tek bir oyuna bağlı değilim. Kanalın önceliği rekabetçi oyunlar: futbol, FPS/MOBA ve
-            araç-spor türünde maçlar, ranked serileri ve paket açılımları. İkinci planda hikâyeli
-            oyunlara da yer açacağım; o yüzden burada oyun adı değil, kategori takip ediyorum.
+            Tek bir oyuna takılı kalmayı sevmiyorum. Futbol maçlarından FPS ve MOBA karşılaşmalarına,
+            araç-spor mücadelelerinden paket açılımlarına kadar farklı türlerde içerikler üretiyorum.
+            Önümüzdeki dönemde hikâyeli oyunlara da yer açıp kanalın çeşitliliğini daha da büyütmeyi planlıyorum.
           </p>
           <p>
-            Amaç net: farklı türlerle izlerken keyif alacağın, bol kahkahalı ve eğlenceli içerikler.
-            Oyun bahaneydi, muhabbet ve rekabet gerçek.
+            Buradaki tek kural samimiyet: izlerken sıkılmayacağın, yüzünü güldürecek ve yeri geldiğinde
+            rekabetin dozunu hissettirecek videolar çıkarmak. Kısacası oyun bahane; muhabbet ve rekabet gerçek.
           </p>
 
           <div class="about__points">
@@ -348,25 +251,40 @@
               <span class="point__icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24"><path d="M4 7h16v10H4z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 11h4M10 9v4M16 10.5h.01M18 12.5h.01" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
               </span>
-              <div><h3>Rekabetçi oyunlar</h3><p>Kanalın önceliği. Maçlar, ranked serileri ve mekanik odaklı oynanışlar.</p></div>
+              <div>
+                <h3>Farklı oyun türleri</h3>
+                <p>Futbol, FPS/MOBA ve araç-spor başta olmak üzere maçlar, ranked serileri ve paket açılımları.</p>
+              </div>
             </div>
+
             <div class="point">
               <span class="point__icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 4v16M4 12h16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" transform="rotate(45 12 12)"/></svg>
               </span>
-              <div><h3>Editler</h3><p>Ritme uygun kısa kurgular; şarkı eşliğinde en net anlar.</p></div>
+              <div>
+                <h3>Ritimli editler</h3>
+                <p>Şarkı geçişleriyle uyumlu, temposu hiç düşmeyen kısa Shorts kurguları.</p>
+              </div>
             </div>
+
             <div class="point">
               <span class="point__icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24"><path d="M5 19V9M12 19V5M19 19v-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
               </span>
-              <div><h3>Komik anlar</h3><p>Maçın ortasında çıkan kaos, atışmalar ve “bu kadar boş yapılmaz” dedirten anlar.</p></div>
+              <div>
+                <h3>Bol kahkaha ve muhabbet</h3>
+                <p>Maç ortasında çıkan beklenmedik olaylar, doğal tepkiler ve eğlenceli atışmalar.</p>
+              </div>
             </div>
+
             <div class="point point--soon">
               <span class="point__icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24"><path d="M12 3l2.4 5.2 5.6.7-4.1 3.9 1 5.6L12 15.8 7.1 18.4l1-5.6L4 8.9l5.6-.7L12 3Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
               </span>
-              <div><h3>Hikâyeli oyunlar <span class="soon">yakında</span></h3><p>İkinci planda. Hikâye odaklı seriler ileride ayrı bir kategori olacak.</p></div>
+              <div>
+                <h3>Hikâyeli oyunlar <span class="soon">yakında</span></h3>
+                <p>Sürükleyici senaryolara sahip tek oyunculu seriler de çok yakında aramıza katılıyor.</p>
+              </div>
             </div>
           </div>
         </div>
@@ -378,11 +296,11 @@
             <div><dt>Platform</dt><dd>YouTube</dd></div>
             <div><dt>Dil</dt><dd>Türkçe</dd></div>
             <div><dt>Yayın başlangıcı</dt><dd>2024</dd></div>
-            <div><dt>Odak</dt><dd>Rekabetçi oyunlar</dd></div>
-            <div><dt>İçerik</dt><dd>Rekabetçi · Edit</dd></div>
+            <div><dt>İçerik yelpazesi</dt><dd>Her türlü oyun</dd></div>
+            <div><dt>Formatlar</dt><dd>Maçlar · Editler · Shorts</dd></div>
             <div><dt>Abone</dt><dd id="factSubs">32</dd></div>
-            <div><dt>Video</dt><dd>9 (4 uzun + 5 Shorts)</dd></div>
-            <div><dt>Kategori</dt><dd>Futbol · FPS/MOBA · Araç-Spor</dd></div>
+            <div><dt>Arşiv</dt><dd>9 içerik (4 video + 5 Shorts)</dd></div>
+            <div><dt>Toplam izlenme</dt><dd>5,6 bin</dd></div>
           </dl>
         </aside>
       </div>
@@ -391,64 +309,237 @@
         <img src="assets/img/banner.webp" alt="KalimeroTR YouTube kanal kapağı: neon oyun teması, oyun-eğlence-rekabet sloganı" width="1920" height="318" loading="lazy" />
         <figcaption>Kanal kapağı — “Oyun • Eğlence • Rekabet”</figcaption>
       </figure>
+    </div>
+  </section>
 
-      <div class="about__meta">
-        <div class="timeline">
-          <h3 class="timeline__title">Kronoloji</h3>
-          <ol class="timeline__list">
-            <li><span class="timeline__date">1 Ekim 2024</span><p>İlk Shorts yayında: ritim odaklı bir edit.</p></li>
-            <li><span class="timeline__date">20 Ekim 2024</span><p>İlk uzun video: rekabetçi MOBA oynanışı.</p></li>
-            <li><span class="timeline__date">12 Eylül 2026</span><p>Futbol içerikleri: paket açılımı ve maç videosu.</p></li>
-            <li><span class="timeline__date">6 Kasım 2026</span><p>Kanalın en çok izlenen uzun videosu yayınlandı.</p></li>
-          </ol>
+  <!-- 4. VİDEOLAR (TEK SIRA YATAY KAYDIRMALI ŞERİT) -->
+  <section class="section section--videos reveal" id="videolar">
+    <div class="wrap">
+      <div class="videos-panel">
+        <div class="section__head section__head--row">
+          <div>
+            <p class="eyebrow"><span class="dot dot--cyan"></span> KANAL ARŞİVİ</p>
+            <h2 class="section__title">Videolar</h2>
+            <p class="section__sub">Ok düğmelerini kullanabilir, fareyle sürükleyebilir veya parmağınla yana kaydırabilirsin.</p>
+          </div>
+          <div class="carousel__nav" aria-label="Video şeridi kontrolleri">
+            <button class="round-btn" id="videoPrev" type="button" aria-label="Önceki videolar">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6 8.5 12l6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <button class="round-btn" id="videoNext" type="button" aria-label="Sonraki videolar">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
         </div>
 
-        <div class="faq">
-          <h3 class="faq__title">Sık sorulanlar</h3>
-          <details class="faq__item">
-            <summary>Ne tür oyunlar oynuyorsun?</summary>
-            <p>Önceliğim rekabetçi oyunlar: futbol, FPS/MOBA ve araç-spor türleri. İkinci planda hikâyeli oyunlara da yer açmayı planlıyorum; bu yüzden kanal tek bir oyuna bağlı değil.</p>
-          </details>
-          <details class="faq__item">
-            <summary>Videolar ne sıklıkla geliyor?</summary>
-            <p>Sabit bir takvim yok; uzun videolar ve Shorts dönemsel olarak yükleniyor. Kaçırmamak için kanalda bildirimleri açman yeterli.</p>
-          </details>
-          <details class="faq__item">
-            <summary>İş birliği için nasıl ulaşabilirim?</summary>
-            <p>İş birlikleri için <a href="mailto:yigitcanbicer.reklam@gmail.com">yigitcanbicer.reklam@gmail.com</a> adresine marka, kampanya ve bütçe bilgisiyle yazabilirsin.</p>
-          </details>
-          <details class="faq__item">
-            <summary>Kanala nasıl destek olabilirim?</summary>
-            <p>Abone olmak, videoları beğenmek ve yorum yazmak algoritmada en çok işe yarayan üç şey. Bir de videoyu sevdiğin bir arkadaşına gönderebilirsin.</p>
-          </details>
+        <div class="carousel video-carousel" id="videoCarousel" tabindex="0" role="region" aria-label="Video şeridi">
+          <article class="vcard">
+            <button class="vcard__media" type="button" data-video="0a0_Dh5_WI4" data-title="BU KADAR BOŞ YAPILAN MAÇ GÖRMEDİNİZ!!" aria-label="Videoyu oynat: BU KADAR BOŞ YAPILAN MAÇ GÖRMEDİNİZ">
+              <img src="assets/img/efootball.webp" alt="Futbol maçı videosunun kapak görseli" width="960" height="540" loading="lazy" />
+              <span class="vcard__dur">11:56</span>
+              <span class="vcard__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5L8 5.5Z"/></svg></span>
+            </button>
+            <div class="vcard__body">
+              <p class="vcard__tag">Futbol</p>
+              <h3 class="vcard__title">BU KADAR BOŞ YAPILAN MAÇ GÖRMEDİNİZ!!</h3>
+              <p class="vcard__meta">250 görüntüleme · 6 Kasım 2026</p>
+            </div>
+          </article>
+
+          <article class="vcard">
+            <button class="vcard__media" type="button" data-video="22vl9MweorM" data-title="BRONZLARIN İÇİNDEN GEÇİYORUZ!" aria-label="Videoyu oynat: Bronzların içinden geçiyoruz">
+              <img src="assets/img/rocket.webp" alt="Araç-spor oyunu maç videosunun kapak görseli" width="960" height="540" loading="lazy" />
+              <span class="vcard__dur">13:33</span>
+              <span class="vcard__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5L8 5.5Z"/></svg></span>
+            </button>
+            <div class="vcard__body">
+              <p class="vcard__tag">Araç &amp; Spor</p>
+              <h3 class="vcard__title">BRONZLARIN İÇİNDEN GEÇİYORUZ!</h3>
+              <p class="vcard__meta">164 görüntüleme · 24 Ekim 2026</p>
+            </div>
+          </article>
+
+          <article class="vcard">
+            <button class="vcard__media" type="button" data-video="NFhEYIq7qW8" data-title="17 YILLIK FİFACI DAYIM İÇİMDEN GEÇTİ !!" aria-label="Videoyu oynat: 17 yıllık FİFACI dayım içimden geçti">
+              <img src="assets/img/fifa.webp" alt="Futbol oyunu maç videosunun kapak görseli" width="960" height="540" loading="lazy" />
+              <span class="vcard__dur">18:30</span>
+              <span class="vcard__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5L8 5.5Z"/></svg></span>
+            </button>
+            <div class="vcard__body">
+              <p class="vcard__tag">Futbol</p>
+              <h3 class="vcard__title">17 YILLIK FİFACI DAYIM İÇİMDEN GEÇTİ !!</h3>
+              <p class="vcard__meta">90 görüntüleme · 12 Eylül 2026</p>
+            </div>
+          </article>
+
+          <article class="vcard">
+            <button class="vcard__media" type="button" data-video="zElRIHZXH40" data-title="JUNGLE OYNAMAZ OLAYDIM!" aria-label="Videoyu oynat: Jungle oynamaz olaydım">
+              <img src="assets/img/lol.webp" alt="MOBA oyunu oynanış videosunun kapak görseli" width="960" height="540" loading="lazy" />
+              <span class="vcard__dur">24:22</span>
+              <span class="vcard__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5L8 5.5Z"/></svg></span>
+            </button>
+            <div class="vcard__body">
+              <p class="vcard__tag">FPS &amp; MOBA</p>
+              <h3 class="vcard__title">JUNGLE OYNAMAZ OLAYDIM!</h3>
+              <p class="vcard__meta">53 görüntüleme · 20 Ekim 2024</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="videos-foot">
+          <a class="btn btn--ghost btn--sm" href="https://www.youtube.com/@KalimeroTR/videos" target="_blank" rel="noopener">
+            YouTube'da tümünü gör
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" stroke-width="1.8" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <span class="videos-foot__hint">Dikey editler hemen aşağıdaki Shorts şeridinde</span>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- İLETİŞİM -->
-  <section class="section section--contact" id="iletisim">
-    <div class="wrap contact">
-      <div class="contact__copy">
-        <p class="eyebrow"><span class="dot dot--violet"></span> İLETİŞİM</p>
-        <h2 class="section__title">Bir iş birliği mi var?</h2>
-        <p class="section__sub">Oyun, donanım, sponsorluk veya içerik iş birlikleri için doğrudan yazabilirsin. Mailler tek tek okunuyor.</p>
-        <div class="contact__actions">
-          <a class="btn btn--primary btn--lg" href="mailto:yigitcanbicer.reklam@gmail.com?subject=KalimeroTR%20%C4%B0%C5%9F%20Birli%C4%9Fi">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 6.5h17v11h-17z" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
-            Mail Gönder
-          </a>
-          <button class="btn btn--ghost btn--lg" id="copyMail" data-mail="yigitcanbicer.reklam@gmail.com">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M15 5H6a2 2 0 0 0-2 2v9" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
-            Adresi Kopyala
+  <!-- 5. SHORTS -->
+  <section class="section section--shorts reveal" id="shorts">
+    <div class="wrap">
+      <div class="section__head section__head--row">
+        <div>
+          <p class="eyebrow"><span class="dot dot--red"></span> DİKEY İÇERİKLER</p>
+          <h2 class="section__title">Shorts</h2>
+          <p class="section__sub">Ritme uygun editler, paket açılımları ve tek karelik anlar. Kısa ama etkili.</p>
+        </div>
+        <div class="carousel__nav" aria-label="Shorts şeridi kontrolleri">
+          <button class="round-btn" id="shortPrev" type="button" aria-label="Önceki Shorts">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6 8.5 12l6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <button class="round-btn" id="shortNext" type="button" aria-label="Sonraki Shorts">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </button>
         </div>
-        <p class="contact__mail">yigitcanbicer.reklam@gmail.com</p>
+      </div>
+
+      <div class="carousel short-carousel" id="shortCarousel" tabindex="0" role="region" aria-label="Shorts şeridi">
+        <button class="short" type="button" data-video="UcL_omF4gGY" data-title="Funny Moments" data-aspect="short">
+          <img src="assets/img/s1.webp" alt="Funny Moments Shorts kapağı" width="480" height="853" loading="lazy" />
+          <span class="short__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5L8 5.5Z"/></svg></span>
+          <span class="short__views">1,2 bin</span>
+          <span class="short__title">Funny Moments</span>
+        </button>
+
+        <button class="short" type="button" data-video="NOh1LwD9hss" data-title="Best Moments #1" data-aspect="short">
+          <img src="assets/img/s2.webp" alt="Best Moments #1 Shorts kapağı" width="480" height="853" loading="lazy" />
+          <span class="short__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5L8 5.5Z"/></svg></span>
+          <span class="short__views">1,3 bin</span>
+          <span class="short__title">Best Moments #1</span>
+        </button>
+
+        <button class="short" type="button" data-video="YqJLQy_d_Mw" data-title="Bir Sivaslı Uğruna" data-aspect="short">
+          <img src="assets/img/s3.webp" alt="Bir Sivaslı Uğruna Shorts kapağı" width="480" height="853" loading="lazy" />
+          <span class="short__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5L8 5.5Z"/></svg></span>
+          <span class="short__views">717</span>
+          <span class="short__title">Bir Sivaslı Uğruna</span>
+        </button>
+
+        <button class="short" type="button" data-video="VIDcn2JoJmA" data-title="99 Reytingli Paket Açılımı" data-aspect="short">
+          <img src="assets/img/s4.webp" alt="99 Reytingli Paket Açılımı Shorts kapağı" width="480" height="853" loading="lazy" />
+          <span class="short__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5L8 5.5Z"/></svg></span>
+          <span class="short__views">662</span>
+          <span class="short__title">99 Reytingli Paket Açılımı</span>
+        </button>
+
+        <button class="short" type="button" data-video="yOZMKp3YekI" data-title="Ankara Rüzgarı" data-aspect="short">
+          <img src="assets/img/s5.webp" alt="Ankara Rüzgarı Shorts kapağı" width="480" height="853" loading="lazy" />
+          <span class="short__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5L8 5.5Z"/></svg></span>
+          <span class="short__views">1,2 bin</span>
+          <span class="short__title">Ankara Rüzgarı</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. SIK SORULAN SORULAR -->
+  <section class="section section--faq reveal" id="sss">
+    <div class="wrap">
+      <div class="section__head">
+        <p class="eyebrow"><span class="dot dot--violet"></span> MERAK EDİLENLER</p>
+        <h2 class="section__title">Sık sorulan sorular</h2>
+        <p class="section__sub">Kanal, içerikler ve iletişim hakkında en çok sorulan soruların kısa cevapları.</p>
+      </div>
+
+      <div class="faq-grid">
+        <details class="faq__item" open>
+          <summary>Hangi oyunları oynuyorsun?</summary>
+          <p>Tek bir oyuna bağlı değilim. Futbol, FPS/MOBA ve araç-spor gibi farklı türlerde maçlar, ranked serileri ve paket açılımları çekiyorum; yakında hikâyeli oyunlar da eklenecek.</p>
+        </details>
+
+        <details class="faq__item">
+          <summary>Videolar ne sıklıkla geliyor?</summary>
+          <p>Sabit bir gün zorunluluğu koymadan, içime sinen keyifli maçlar ve kurgular ortaya çıktıkça uzun video ve Shorts paylaşıyorum. Bildirimleri açarsan yeni yüklemeleri kaçırmazsın.</p>
+        </details>
+
+        <details class="faq__item">
+          <summary>Hikâyeli oyunlar ne zaman gelecek?</summary>
+          <p>Çok yakında ayrı bir seri olarak kanala dahil olacak. Atmosferi güçlü ve sohbeti keyifli oyunlarla başlamayı planlıyorum.</p>
+        </details>
+
+        <details class="faq__item">
+          <summary>İş birliği için nasıl ulaşırım?</summary>
+          <p>Sponsorluk, ürün incelemesi veya ortak içerik fikirleri için doğrudan iletişim bölümündeki e-posta adresi üzerinden mesaj gönderebilirsin.</p>
+        </details>
+
+        <details class="faq__item">
+          <summary>Kanala nasıl destek olurum?</summary>
+          <p>Abone olmak, videolara beğeni bırakmak, yorumlarda fikirlerini yazmak ve sevdiğin bir videoyu arkadaşına göndermek kanala verebileceğin en büyük destek.</p>
+        </details>
+
+        <details class="faq__item">
+          <summary>Oyun ya da video önerisi gönderebilir miyim?</summary>
+          <p>Elbette! YouTube yorumlarından veya e-posta üzerinden oynamamı istediğin oyunları ve konsept önerilerini her zaman yazabilirsin.</p>
+        </details>
+
+        <details class="faq__item">
+          <summary>Kanal ne zaman başladı?</summary>
+          <p>KalimeroTR 2024 yılında yayın hayatına başladı ve o günden bu yana farklı oyun türleriyle büyümeye devam ediyor.</p>
+        </details>
+
+        <details class="faq__item">
+          <summary>Videolar nasıl kaydediliyor ve kurgulanıyor?</summary>
+          <p>Kayıtlar yüksek kare hızında alınıyor; uzun videolarda akıcı maç kurgusu, Shorts tarafında ise müziğin ritmine oturan dinamik geçişler hazırlanıyor.</p>
+        </details>
+      </div>
+
+      <p class="faq__outro">
+        Daha fazla bilgi ya da iletişim için e-posta ile ulaşabilirsiniz:
+        <a href="mailto:yigitcanbicer.reklam@gmail.com">yigitcanbicer.reklam@gmail.com</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- 7. İLETİŞİM -->
+  <section class="section section--contact reveal" id="iletisim">
+    <div class="wrap contact">
+      <div class="contact__copy">
+        <p class="eyebrow"><span class="dot dot--cyan"></span> DOĞRUDAN ULAŞIM</p>
+        <h2 class="section__title">İletişim</h2>
+        <p class="section__sub">
+          Oyun, sponsorluk, iş birliği veya kanal önerileri için aşağıdaki e-posta adresinden doğrudan ulaşabilirsin. Gönderilen mesajlar tek tek okunuyor.
+        </p>
+
+        <div class="contact__mail-box">
+          <span class="contact__mail-label">E-posta Adresi</span>
+          <p class="contact__mail" id="mailAddress">yigitcanbicer.reklam@gmail.com</p>
+        </div>
+
+        <div class="contact__actions">
+          <button class="btn btn--primary btn--lg" id="copyMail" type="button" data-mail="yigitcanbicer.reklam@gmail.com">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M15 5H6a2 2 0 0 0-2 2v9" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
+            <span id="copyMailText">Adresi Kopyala</span>
+          </button>
+        </div>
       </div>
 
       <div class="contact__card">
         <h3>Kanala git</h3>
         <p>Yeni videolar ve Shorts burada yayınlanıyor.</p>
+
         <a class="social-row" href="https://www.youtube.com/@KalimeroTR" target="_blank" rel="noopener">
           <span class="social-row__icon" aria-hidden="true">
             <svg viewBox="0 0 24 24"><path d="M10 8.5v7l6-3.5-6-3.5Z"/><path d="M3 12c0-2.2.2-3.3.5-4 .2-.5.6-.9 1.1-1.1C5.3 6.5 8 6.4 12 6.4s6.7.1 7.4.5c.5.2.9.6 1.1 1.1.3.7.5 1.8.5 4s-.2 3.3-.5 4c-.2.5-.6.9-1.1 1.1-.7.4-3.4.5-7.4.5s-6.7-.1-7.4-.5c-.5-.2-.9-.6-1.1-1.1-.3-.7-.5-1.8-.5-4Z"/></svg>
@@ -456,6 +547,7 @@
           <span><strong>@KalimeroTR</strong><small>YouTube kanalı</small></span>
           <svg class="social-row__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </a>
+
         <a class="social-row" href="https://www.youtube.com/@KalimeroTR/shorts" target="_blank" rel="noopener">
           <span class="social-row__icon" aria-hidden="true">
             <svg viewBox="0 0 24 24"><rect x="7" y="4" width="10" height="16" rx="4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 9.5v5l4-2.5-4-2.5Z"/></svg>
@@ -463,6 +555,7 @@
           <span><strong>Shorts akışı</strong><small>Son dikey videolar</small></span>
           <svg class="social-row__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </a>
+
         <a class="social-row" href="https://www.youtube.com/@KalimeroTR?sub_confirmation=1" target="_blank" rel="noopener">
           <span class="social-row__icon" aria-hidden="true">
             <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
@@ -473,38 +566,42 @@
       </div>
     </div>
   </section>
+
 </main>
 
+<!-- 8. ALT BİLGİ -->
 <footer class="footer">
   <div class="wrap footer__inner">
     <div class="footer__brand">
-      <span class="brand__mark brand__mark--sm"><img src="assets/img/logo-192.webp" alt="" width="36" height="36" /></span>
+      <span class="brand__mark brand__mark--sm"><img src="assets/img/logo-192.webp" alt="" width="36" height="36" loading="lazy" /></span>
       <div>
         <p class="footer__name">Kalimero<span>TR</span></p>
-        <p class="footer__tag">Oyun • Eğlence • Rekabet</p>
+        <p class="footer__tag">Oyun • Eğlence • Rekabet · 2024'ten beri</p>
       </div>
     </div>
     <nav class="footer__nav" aria-label="Alt menü">
+      <a href="#anasayfa">Ana Sayfa</a>
+      <a href="#hakkinda">Hakkımda</a>
       <a href="#videolar">Videolar</a>
       <a href="#shorts">Shorts</a>
-      <a href="#hakkinda">Hakkımda</a>
+      <a href="#sss">SSS</a>
       <a href="#iletisim">İletişim</a>
     </nav>
     <p class="footer__legal">© <span id="year">2026</span> KalimeroTR · Bu site bir kanal tanıtım sitesidir, YouTube ile resmî bağı yoktur.</p>
   </div>
 </footer>
 
-<button class="to-top" id="toTop" aria-label="Sayfa başına dön" hidden>
+<button class="to-top" id="toTop" type="button" aria-label="Sayfa başına dön" hidden>
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
 </button>
 
 <!-- VIDEO MODAL -->
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Video oynatıcı" hidden>
   <div class="modal__backdrop" data-close></div>
-  <div class="modal__panel">
+  <div class="modal__panel" id="modalPanel">
     <div class="modal__head">
       <p class="modal__title" id="modalTitle">Video</p>
-      <button class="modal__close" data-close aria-label="Kapat">
+      <button class="modal__close" type="button" data-close aria-label="Pencereyi kapat">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
       </button>
     </div>
