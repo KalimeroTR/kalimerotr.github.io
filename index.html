@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="tr" data-theme="dark">
+<html lang="tr" data-theme="cyber">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -33,11 +33,20 @@
 <script>
   (function () {
     try {
-      var savedTheme = localStorage.getItem('kalimerotr-theme');
-      var theme = (savedTheme === 'light' || savedTheme === 'dark') ? savedTheme : 'dark';
+      var valid = ['cyber', 'light', 'crimson', 'emerald', 'synthwave'];
+      var saved = localStorage.getItem('kalimerotr-theme');
+      if (saved === 'dark') saved = 'cyber';
+      var theme = valid.indexOf(saved) !== -1 ? saved : 'cyber';
       document.documentElement.setAttribute('data-theme', theme);
+      var colors = {
+        cyber: '#0B0E14',
+        light: '#F4F7FA',
+        crimson: '#110A0D',
+        emerald: '#07110D',
+        synthwave: '#10091D'
+      };
       var meta = document.getElementById('themeColorMeta');
-      if (meta) meta.setAttribute('content', theme === 'light' ? '#F4F7FA' : '#0B0E14');
+      if (meta) meta.setAttribute('content', colors[theme] || '#0B0E14');
     } catch (e) {}
   })();
 </script>
@@ -62,12 +71,19 @@
 <body data-channel-id="UCz7EwgaWNFo_UhhfRgrFXvQ">
 <a class="skip" href="#main">İçeriğe geç</a>
 
+<!-- SAYFA KAYDIRMA İLERLEME ÇUBUĞU -->
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
 <!-- SAYFA AÇILIŞ ANİMASYONU (INTRO) -->
-<div class="intro" id="introOverlay" role="dialog" aria-modal="true" aria-label="KalimeroTR açılış ekranı" hidden>
+<div class="intro" id="introOverlay" role="dialog" aria-modal="true" aria-label="KalimeroTR açılış ekranı">
+  <div class="intro__grid" aria-hidden="true"></div>
   <div class="intro__glow intro__glow--cyan" aria-hidden="true"></div>
   <div class="intro__glow intro__glow--violet" aria-hidden="true"></div>
   <button class="intro__skip" id="introSkip" type="button" aria-label="Açılış animasyonunu geç">Geç</button>
   <div class="intro__inner">
+    <div class="intro__logo-wrap">
+      <img src="assets/img/logo-192.webp" alt="" width="76" height="76" />
+    </div>
     <p class="intro__title">KALİMERO <span>TR</span></p>
     <p class="intro__sub">OYUN • EĞLENCE • REKABET</p>
     <div class="intro__bar" aria-hidden="true"><span></span></div>
@@ -104,16 +120,74 @@
     </nav>
 
     <div class="header__controls">
-      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Açık temaya geç" aria-pressed="false">
-        <svg class="theme-toggle__icon theme-toggle__icon--sun" viewBox="0 0 24 24" aria-hidden="true">
-          <circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/>
-          <path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-        </svg>
-        <svg class="theme-toggle__icon theme-toggle__icon--moon" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M20.2 14.8A8.5 8.5 0 0 1 9.2 3.8a8.5 8.5 0 1 0 11 11Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
-        </svg>
-        <span class="theme-toggle__label" id="themeLabel">Açık</span>
-      </button>
+      <!-- ÇOKLU TEMA SEÇİCİ -->
+      <div class="theme-picker" id="themePicker">
+        <button class="theme-toggle" id="themeToggleBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="themeMenu" aria-label="Tema seçin">
+          <span class="theme-toggle__swatch" aria-hidden="true"></span>
+          <span class="theme-toggle__label" id="themeActiveName">Cyber Neon</span>
+          <svg class="theme-toggle__chev" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+
+        <div class="theme-menu" id="themeMenu" role="menu" aria-label="Site temaları" hidden>
+          <p class="theme-menu__head">Tema Seçimi</p>
+          <button class="theme-option is-selected" type="button" role="menuitemradio" aria-checked="true" data-theme-value="cyber">
+            <span class="theme-option__dots">
+              <i style="background:#0B0E14"></i><i style="background:#00E5FF"></i><i style="background:#9D4EDD"></i>
+            </span>
+            <span class="theme-option__info">
+              <strong>Cyber Neon</strong>
+              <small>Koyu · Camgöbeği &amp; Mor</small>
+            </span>
+            <span class="theme-option__check" aria-hidden="true">✓</span>
+          </button>
+
+          <button class="theme-option" type="button" role="menuitemradio" aria-checked="false" data-theme-value="light">
+            <span class="theme-option__dots">
+              <i style="background:#F4F7FA"></i><i style="background:#0088A9"></i><i style="background:#7C3AED"></i>
+            </span>
+            <span class="theme-option__info">
+              <strong>Aydınlık</strong>
+              <small>Açık · Ferah &amp; Net</small>
+            </span>
+            <span class="theme-option__check" aria-hidden="true">✓</span>
+          </button>
+
+          <button class="theme-option" type="button" role="menuitemradio" aria-checked="false" data-theme-value="crimson">
+            <span class="theme-option__dots">
+              <i style="background:#110A0D"></i><i style="background:#FF2A54"></i><i style="background:#FBBF24"></i>
+            </span>
+            <span class="theme-option__info">
+              <strong>Arena Gold</strong>
+              <small>Koyu · Kırmızı &amp; Altın</small>
+            </span>
+            <span class="theme-option__check" aria-hidden="true">✓</span>
+          </button>
+
+          <button class="theme-option" type="button" role="menuitemradio" aria-checked="false" data-theme-value="emerald">
+            <span class="theme-option__dots">
+              <i style="background:#07110D"></i><i style="background:#10B981"></i><i style="background:#84CC16"></i>
+            </span>
+            <span class="theme-option__info">
+              <strong>Matrix Pro</strong>
+              <small>Koyu · Zümrüt &amp; Lime</small>
+            </span>
+            <span class="theme-option__check" aria-hidden="true">✓</span>
+          </button>
+
+          <button class="theme-option" type="button" role="menuitemradio" aria-checked="false" data-theme-value="synthwave">
+            <span class="theme-option__dots">
+              <i style="background:#10091D"></i><i style="background:#EC4899"></i><i style="background:#F97316"></i>
+            </span>
+            <span class="theme-option__info">
+              <strong>Synthwave</strong>
+              <small>Koyu · Magenta &amp; Turuncu</small>
+            </span>
+            <span class="theme-option__check" aria-hidden="true">✓</span>
+          </button>
+        </div>
+      </div>
 
       <button class="burger" id="burger" type="button" aria-label="Menüyü aç" aria-expanded="false" aria-controls="nav">
         <span></span><span></span><span></span>
@@ -126,6 +200,7 @@
 
   <!-- 1. HERO -->
   <section class="hero" id="anasayfa">
+    <canvas class="hero__canvas" id="heroCanvas" aria-hidden="true"></canvas>
     <div class="hero__grid" aria-hidden="true"></div>
     <div class="hero__wash hero__wash--cyan" aria-hidden="true"></div>
     <div class="hero__wash hero__wash--violet" aria-hidden="true"></div>
@@ -141,13 +216,18 @@
           <span>KALİMERO</span><span class="hero__title-accent">TR</span>
         </h1>
 
+        <div class="hero__rotator" aria-live="polite">
+          <span class="hero__rotator-prefix">İçerik odağı:</span>
+          <strong class="hero__rotator-word" id="heroRotator">Futbol Maçları</strong>
+        </div>
+
         <p class="hero__lead">
           Ben Yiğitcan. 2024'ten beri tek bir oyuna bağlı kalmadan farklı türlerde maçları,
           kısa editleri ve bol kahkahalı oyun anlarını tek çatı altında topluyorum.
         </p>
 
         <div class="hero__actions">
-          <button class="btn btn--primary btn--lg" type="button" data-video="0a0_Dh5_WI4" data-title="BU KADAR BOŞ YAPILAN MAÇ GÖRMEDİNİZ!! | eFootball 2027">
+          <button class="btn btn--primary btn--lg btn--pulse" type="button" data-video="0a0_Dh5_WI4" data-title="BU KADAR BOŞ YAPILAN MAÇ GÖRMEDİNİZ!! | eFootball 2027">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5L8 5.5Z"/></svg>
             Son Videoyu İzle
           </button>
@@ -164,17 +244,17 @@
           </div>
           <div>
             <dt>Toplam İçerik</dt>
-            <dd>9 içerik</dd>
+            <dd><span data-count="9">9</span> içerik</dd>
           </div>
           <div>
             <dt>Görüntüleme</dt>
-            <dd>5,6 bin</dd>
+            <dd><span data-count="5.6" data-decimals="1">5,6</span> bin</dd>
           </div>
         </dl>
       </div>
 
       <div class="hero__visual">
-        <button class="hero__card" type="button" data-video="0a0_Dh5_WI4" data-title="BU KADAR BOŞ YAPILAN MAÇ GÖRMEDİNİZ!! | eFootball 2027" aria-label="Son videoyu oynat: BU KADAR BOŞ YAPILAN MAÇ GÖRMEDİNİZ">
+        <button class="hero__card tilt-card" type="button" data-video="0a0_Dh5_WI4" data-title="BU KADAR BOŞ YAPILAN MAÇ GÖRMEDİNİZ!! | eFootball 2027" aria-label="Son videoyu oynat: BU KADAR BOŞ YAPILAN MAÇ GÖRMEDİNİZ">
           <img src="assets/img/efootball.webp" alt="Kanalın son videosunun kapak görseli" width="960" height="540" fetchpriority="high" />
           <span class="hero__card-tag">SON YÜKLEME</span>
           <span class="hero__card-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5L8 5.5Z"/></svg></span>
@@ -195,7 +275,7 @@
   <section class="dock-section reveal" id="kesfet" aria-label="İçerik kategorileri">
     <div class="wrap">
       <div class="dock">
-        <a class="dock-card dock-card--cyan" href="#videolar">
+        <a class="dock-card dock-card--cyan tilt-card" href="#videolar" style="--stagger:0">
           <span class="dock-card__no">01</span>
           <span class="dock-card__kicker">Uzun videolar</span>
           <h2 class="dock-card__title">Maçlar</h2>
@@ -203,7 +283,7 @@
           <span class="dock-card__foot"><strong>4</strong> video <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
         </a>
 
-        <a class="dock-card dock-card--violet" href="#shorts">
+        <a class="dock-card dock-card--violet tilt-card" href="#shorts" style="--stagger:1">
           <span class="dock-card__no">02</span>
           <span class="dock-card__kicker">Kısa videolar</span>
           <h2 class="dock-card__title">Editler</h2>
@@ -211,7 +291,7 @@
           <span class="dock-card__foot"><strong>5</strong> Shorts <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
         </a>
 
-        <a class="dock-card dock-card--soon" href="#hakkinda">
+        <a class="dock-card dock-card--soon tilt-card" href="#hakkinda" style="--stagger:2">
           <span class="dock-card__no">03</span>
           <span class="dock-card__kicker">Yeni seri planı</span>
           <h2 class="dock-card__title">Hikâyeli</h2>
@@ -247,7 +327,7 @@
           </p>
 
           <div class="about__points">
-            <div class="point">
+            <div class="point tilt-card">
               <span class="point__icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24"><path d="M4 7h16v10H4z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 11h4M10 9v4M16 10.5h.01M18 12.5h.01" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
               </span>
@@ -257,7 +337,7 @@
               </div>
             </div>
 
-            <div class="point">
+            <div class="point tilt-card">
               <span class="point__icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 4v16M4 12h16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" transform="rotate(45 12 12)"/></svg>
               </span>
@@ -267,7 +347,7 @@
               </div>
             </div>
 
-            <div class="point">
+            <div class="point tilt-card">
               <span class="point__icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24"><path d="M5 19V9M12 19V5M19 19v-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
               </span>
@@ -277,7 +357,7 @@
               </div>
             </div>
 
-            <div class="point point--soon">
+            <div class="point point--soon tilt-card">
               <span class="point__icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24"><path d="M12 3l2.4 5.2 5.6.7-4.1 3.9 1 5.6L12 15.8 7.1 18.4l1-5.6L4 8.9l5.6-.7L12 3Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
               </span>
@@ -306,7 +386,10 @@
       </div>
 
       <figure class="banner-figure">
-        <img src="assets/img/banner.webp" alt="KalimeroTR YouTube kanal kapağı: neon oyun teması, oyun-eğlence-rekabet sloganı" width="1920" height="318" loading="lazy" />
+        <picture>
+          <source media="(max-width: 640px)" srcset="assets/img/banner-sm.webp" />
+          <img src="assets/img/banner.webp" alt="KalimeroTR YouTube kanal kapağı: neon oyun teması, oyun-eğlence-rekabet sloganı" width="1920" height="318" loading="lazy" />
+        </picture>
         <figcaption>Kanal kapağı — “Oyun • Eğlence • Rekabet”</figcaption>
       </figure>
     </div>
@@ -333,7 +416,7 @@
         </div>
 
         <div class="carousel video-carousel" id="videoCarousel" tabindex="0" role="region" aria-label="Video şeridi">
-          <article class="vcard">
+          <article class="vcard tilt-card">
             <button class="vcard__media" type="button" data-video="0a0_Dh5_WI4" data-title="BU KADAR BOŞ YAPILAN MAÇ GÖRMEDİNİZ!!" aria-label="Videoyu oynat: BU KADAR BOŞ YAPILAN MAÇ GÖRMEDİNİZ">
               <img src="assets/img/efootball.webp" alt="Futbol maçı videosunun kapak görseli" width="960" height="540" loading="lazy" />
               <span class="vcard__dur">11:56</span>
@@ -346,7 +429,7 @@
             </div>
           </article>
 
-          <article class="vcard">
+          <article class="vcard tilt-card">
             <button class="vcard__media" type="button" data-video="22vl9MweorM" data-title="BRONZLARIN İÇİNDEN GEÇİYORUZ!" aria-label="Videoyu oynat: Bronzların içinden geçiyoruz">
               <img src="assets/img/rocket.webp" alt="Araç-spor oyunu maç videosunun kapak görseli" width="960" height="540" loading="lazy" />
               <span class="vcard__dur">13:33</span>
@@ -359,7 +442,7 @@
             </div>
           </article>
 
-          <article class="vcard">
+          <article class="vcard tilt-card">
             <button class="vcard__media" type="button" data-video="NFhEYIq7qW8" data-title="17 YILLIK FİFACI DAYIM İÇİMDEN GEÇTİ !!" aria-label="Videoyu oynat: 17 yıllık FİFACI dayım içimden geçti">
               <img src="assets/img/fifa.webp" alt="Futbol oyunu maç videosunun kapak görseli" width="960" height="540" loading="lazy" />
               <span class="vcard__dur">18:30</span>
@@ -372,7 +455,7 @@
             </div>
           </article>
 
-          <article class="vcard">
+          <article class="vcard tilt-card">
             <button class="vcard__media" type="button" data-video="zElRIHZXH40" data-title="JUNGLE OYNAMAZ OLAYDIM!" aria-label="Videoyu oynat: Jungle oynamaz olaydım">
               <img src="assets/img/lol.webp" alt="MOBA oyunu oynanış videosunun kapak görseli" width="960" height="540" loading="lazy" />
               <span class="vcard__dur">24:22</span>
@@ -417,35 +500,35 @@
       </div>
 
       <div class="carousel short-carousel" id="shortCarousel" tabindex="0" role="region" aria-label="Shorts şeridi">
-        <button class="short" type="button" data-video="UcL_omF4gGY" data-title="Funny Moments" data-aspect="short">
+        <button class="short tilt-card" type="button" data-video="UcL_omF4gGY" data-title="Funny Moments" data-aspect="short">
           <img src="assets/img/s1.webp" alt="Funny Moments Shorts kapağı" width="480" height="853" loading="lazy" />
           <span class="short__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5L8 5.5Z"/></svg></span>
           <span class="short__views">1,2 bin</span>
           <span class="short__title">Funny Moments</span>
         </button>
 
-        <button class="short" type="button" data-video="NOh1LwD9hss" data-title="Best Moments #1" data-aspect="short">
+        <button class="short tilt-card" type="button" data-video="NOh1LwD9hss" data-title="Best Moments #1" data-aspect="short">
           <img src="assets/img/s2.webp" alt="Best Moments #1 Shorts kapağı" width="480" height="853" loading="lazy" />
           <span class="short__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5L8 5.5Z"/></svg></span>
           <span class="short__views">1,3 bin</span>
           <span class="short__title">Best Moments #1</span>
         </button>
 
-        <button class="short" type="button" data-video="YqJLQy_d_Mw" data-title="Bir Sivaslı Uğruna" data-aspect="short">
+        <button class="short tilt-card" type="button" data-video="YqJLQy_d_Mw" data-title="Bir Sivaslı Uğruna" data-aspect="short">
           <img src="assets/img/s3.webp" alt="Bir Sivaslı Uğruna Shorts kapağı" width="480" height="853" loading="lazy" />
           <span class="short__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5L8 5.5Z"/></svg></span>
           <span class="short__views">717</span>
           <span class="short__title">Bir Sivaslı Uğruna</span>
         </button>
 
-        <button class="short" type="button" data-video="VIDcn2JoJmA" data-title="99 Reytingli Paket Açılımı" data-aspect="short">
+        <button class="short tilt-card" type="button" data-video="VIDcn2JoJmA" data-title="99 Reytingli Paket Açılımı" data-aspect="short">
           <img src="assets/img/s4.webp" alt="99 Reytingli Paket Açılımı Shorts kapağı" width="480" height="853" loading="lazy" />
           <span class="short__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5L8 5.5Z"/></svg></span>
           <span class="short__views">662</span>
           <span class="short__title">99 Reytingli Paket Açılımı</span>
         </button>
 
-        <button class="short" type="button" data-video="yOZMKp3YekI" data-title="Ankara Rüzgarı" data-aspect="short">
+        <button class="short tilt-card" type="button" data-video="yOZMKp3YekI" data-title="Ankara Rüzgarı" data-aspect="short">
           <img src="assets/img/s5.webp" alt="Ankara Rüzgarı Shorts kapağı" width="480" height="853" loading="lazy" />
           <span class="short__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5L8 5.5Z"/></svg></span>
           <span class="short__views">1,2 bin</span>
@@ -536,7 +619,7 @@
         </div>
       </div>
 
-      <div class="contact__card">
+      <div class="contact__card tilt-card">
         <h3>Kanala git</h3>
         <p>Yeni videolar ve Shorts burada yayınlanıyor.</p>
 

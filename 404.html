@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="tr" data-theme="dark">
+<html lang="tr" data-theme="cyber">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Sayfa bulunamadı — KalimeroTR</title>
 <meta name="robots" content="noindex" />
 <meta name="theme-color" content="#0B0E14" id="themeColorMeta" />
-<link rel="icon" href="/assets/img/logo-192.webp" type="image/webp" />
+<link rel="icon" href="assets/img/logo-192.webp" type="image/webp" />
 <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -16,38 +16,74 @@
 <script>
   (function () {
     try {
-      var savedTheme = localStorage.getItem('kalimerotr-theme');
-      var theme = (savedTheme === 'light' || savedTheme === 'dark') ? savedTheme : 'dark';
+      var valid = ['cyber', 'light', 'crimson', 'emerald', 'synthwave'];
+      var saved = localStorage.getItem('kalimerotr-theme');
+      if (saved === 'dark') saved = 'cyber';
+      var theme = valid.indexOf(saved) !== -1 ? saved : 'cyber';
       document.documentElement.setAttribute('data-theme', theme);
+      var colors = {
+        cyber: '#0B0E14',
+        light: '#F4F7FA',
+        crimson: '#110A0D',
+        emerald: '#07110D',
+        synthwave: '#10091D'
+      };
       var meta = document.getElementById('themeColorMeta');
-      if (meta) meta.setAttribute('content', theme === 'light' ? '#F4F7FA' : '#0B0E14');
+      if (meta) meta.setAttribute('content', colors[theme] || '#0B0E14');
     } catch (e) {}
   })();
 </script>
 
-<link rel="stylesheet" href="/css/style.css" />
+<link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
 <header class="header">
   <div class="wrap header__inner">
-    <a class="brand" href="/" aria-label="KalimeroTR ana sayfa">
+    <a class="brand" href="index.html" aria-label="KalimeroTR ana sayfa">
       <span class="brand__mark">
-        <img src="/assets/img/logo-192.webp" alt="KalimeroTR logosu" width="44" height="44" />
+        <img src="assets/img/logo-192.webp" alt="KalimeroTR logosu" width="44" height="44" />
       </span>
       <span class="brand__text">Kalimero<span>TR</span></span>
     </a>
 
     <div class="header__controls">
-      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Açık temaya geç" aria-pressed="false">
-        <svg class="theme-toggle__icon theme-toggle__icon--sun" viewBox="0 0 24 24" aria-hidden="true">
-          <circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/>
-          <path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-        </svg>
-        <svg class="theme-toggle__icon theme-toggle__icon--moon" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M20.2 14.8A8.5 8.5 0 0 1 9.2 3.8a8.5 8.5 0 1 0 11 11Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
-        </svg>
-        <span class="theme-toggle__label" id="themeLabel">Açık</span>
-      </button>
+      <div class="theme-picker" id="themePicker">
+        <button class="theme-toggle" id="themeToggleBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="themeMenu" aria-label="Tema seçin">
+          <span class="theme-toggle__swatch" aria-hidden="true"></span>
+          <span class="theme-toggle__label" id="themeActiveName">Cyber Neon</span>
+          <svg class="theme-toggle__chev" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <div class="theme-menu" id="themeMenu" role="menu" aria-label="Site temaları" hidden>
+          <p class="theme-menu__head">Tema Seçimi</p>
+          <button class="theme-option is-selected" type="button" role="menuitemradio" aria-checked="true" data-theme-value="cyber">
+            <span class="theme-option__dots"><i style="background:#0B0E14"></i><i style="background:#00E5FF"></i><i style="background:#9D4EDD"></i></span>
+            <span class="theme-option__info"><strong>Cyber Neon</strong><small>Koyu · Camgöbeği &amp; Mor</small></span>
+            <span class="theme-option__check" aria-hidden="true">✓</span>
+          </button>
+          <button class="theme-option" type="button" role="menuitemradio" aria-checked="false" data-theme-value="light">
+            <span class="theme-option__dots"><i style="background:#F4F7FA"></i><i style="background:#0088A9"></i><i style="background:#7C3AED"></i></span>
+            <span class="theme-option__info"><strong>Aydınlık</strong><small>Açık · Ferah &amp; Net</small></span>
+            <span class="theme-option__check" aria-hidden="true">✓</span>
+          </button>
+          <button class="theme-option" type="button" role="menuitemradio" aria-checked="false" data-theme-value="crimson">
+            <span class="theme-option__dots"><i style="background:#110A0D"></i><i style="background:#FF2A54"></i><i style="background:#FBBF24"></i></span>
+            <span class="theme-option__info"><strong>Arena Gold</strong><small>Koyu · Kırmızı &amp; Altın</small></span>
+            <span class="theme-option__check" aria-hidden="true">✓</span>
+          </button>
+          <button class="theme-option" type="button" role="menuitemradio" aria-checked="false" data-theme-value="emerald">
+            <span class="theme-option__dots"><i style="background:#07110D"></i><i style="background:#10B981"></i><i style="background:#84CC16"></i></span>
+            <span class="theme-option__info"><strong>Matrix Pro</strong><small>Koyu · Zümrüt &amp; Lime</small></span>
+            <span class="theme-option__check" aria-hidden="true">✓</span>
+          </button>
+          <button class="theme-option" type="button" role="menuitemradio" aria-checked="false" data-theme-value="synthwave">
+            <span class="theme-option__dots"><i style="background:#10091D"></i><i style="background:#EC4899"></i><i style="background:#F97316"></i></span>
+            <span class="theme-option__info"><strong>Synthwave</strong><small>Koyu · Magenta &amp; Turuncu</small></span>
+            <span class="theme-option__check" aria-hidden="true">✓</span>
+          </button>
+        </div>
+      </div>
     </div>
   </div>
 </header>
@@ -61,12 +97,12 @@
       Aradığın bağlantı taşınmış, silinmiş ya da hiç var olmamış olabilir. Ana sayfaya dönüp videolara ve Shorts editlerine göz atabilirsin.
     </p>
     <div class="notfound__actions">
-      <a class="btn btn--primary" href="/">Ana sayfaya dön</a>
+      <a class="btn btn--primary" href="index.html">Ana sayfaya dön</a>
       <a class="btn btn--ghost" href="https://www.youtube.com/@KalimeroTR" target="_blank" rel="noopener">YouTube kanalı</a>
     </div>
   </div>
 </main>
 
-<script src="/js/main.js" defer></script>
+<script src="js/main.js" defer></script>
 </body>
 </html>
