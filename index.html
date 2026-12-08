@@ -1,737 +1,331 @@
 <!DOCTYPE html>
-<html lang="tr" data-theme="cyber">
+<html lang="tr" data-theme="cyber-neon" data-animations="on" data-glow="on" data-compact="off">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>KalimeroTR — Oyun, Eğlence, Rekabet</title>
-<meta name="description" content="KalimeroTR (Yiğitcan) resmi tanıtım sitesi: 2024'ten beri futbol, FPS/MOBA, araç-spor videoları, Shorts editleri ve eğlenceli oyun içerikleri." />
-<meta name="theme-color" content="#0B0E14" id="themeColorMeta" />
-<link rel="canonical" href="https://kalimerotr.github.io/" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KalimeroTR | Oyun İçerik Üreticisi &amp; Geliştirici</title>
+  <meta name="description" content="KalimeroTR resmi web sitesi. Gameplay videoları, Valorant ve CS2 Shorts içerikleri, Oto-Tycoon oyun geliştirme süreci ve ekipman detayları." />
+  <meta name="keywords" content="KalimeroTR, oyun videoları, CS2, Valorant, EA FC 26, Forza Horizon 5, Oto-Tycoon, Unity 6" />
+  <meta name="author" content="KalimeroTR" />
+  <meta name="theme-color" content="#090d16" />
+  <link rel="canonical" href="https://kalimerotr.com.tr/" />
 
-<!-- Open Graph / Sosyal Paylaşım -->
-<meta property="og:type" content="website" />
-<meta property="og:site_name" content="KalimeroTR" />
-<meta property="og:url" content="https://kalimerotr.github.io/" />
-<meta property="og:title" content="KalimeroTR — Oyun, Eğlence, Rekabet" />
-<meta property="og:description" content="2024'ten beri tek bir oyuna bağlı kalmadan farklı türlerde maçlar, editler ve eğlenceli içerikler. Videolar, Shorts ve kanal bilgileri." />
-<meta property="og:image" content="https://kalimerotr.github.io/assets/img/banner.webp" />
-<meta property="og:image:alt" content="KalimeroTR — Oyun, Eğlence, Rekabet kanal kapağı" />
+  <!-- Open Graph / Sosyal Medya -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="KalimeroTR | Resmi Web Sitesi" />
+  <meta property="og:description" content="Gameplay videoları, kısa editler, Oto-Tycoon geliştirme günlüğü ve kurulum detayları." />
+  <meta property="og:url" content="https://kalimerotr.com.tr/" />
 
-<!-- Twitter / X Kartı -->
-<meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="KalimeroTR — Oyun, Eğlence, Rekabet" />
-<meta name="twitter:description" content="2024'ten beri futbol, FPS/MOBA, araç-spor videoları ve Shorts editleri." />
-<meta name="twitter:image" content="https://kalimerotr.github.io/assets/img/banner.webp" />
+  <!-- Sayfa yüklenmeden önce kayıtlı tema ve seçenekleri uygula (titremeyi önler) -->
+  <script>
+    (function () {
+      try {
+        var root = document.documentElement;
+        var theme = localStorage.getItem("kalimero_theme") || "cyber-neon";
+        var anim = localStorage.getItem("kalimero_animations") || "on";
+        var glow = localStorage.getItem("kalimero_glow") || "on";
+        var compact = localStorage.getItem("kalimero_compact") || "off";
+        root.setAttribute("data-theme", theme);
+        root.setAttribute("data-animations", anim);
+        root.setAttribute("data-glow", glow);
+        root.setAttribute("data-compact", compact);
+      } catch (e) {}
+    })();
+  </script>
 
-<link rel="icon" href="assets/img/logo-192.webp" type="image/webp" />
-<link rel="preconnect" href="https://api.fontshare.com" crossorigin />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&f[]=satoshi@400,500,700,900&display=swap" rel="stylesheet" />
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
-
-<script>
-  (function () {
-    try {
-      var valid = ['cyber', 'light', 'crimson', 'emerald', 'synthwave'];
-      var saved = localStorage.getItem('kalimerotr-theme');
-      if (saved === 'dark') saved = 'cyber';
-      var theme = valid.indexOf(saved) !== -1 ? saved : 'cyber';
-      document.documentElement.setAttribute('data-theme', theme);
-      var colors = {
-        cyber: '#0B0E14',
-        light: '#F4F7FA',
-        crimson: '#110A0D',
-        emerald: '#07110D',
-        synthwave: '#10091D'
-      };
-      var meta = document.getElementById('themeColorMeta');
-      if (meta) meta.setAttribute('content', colors[theme] || '#0B0E14');
-    } catch (e) {}
-  })();
-</script>
-
-<style id="critical-theme-guard">
-:root,[data-theme="cyber"]{--bg:#0B0E14;--surface:#131824;--surface-2:#1A2132;--surface-glass:rgba(11,14,20,.88);--cyan:#00E5FF;--cyan-rgb:0,229,255;--cyan-ink:#04131A;--cyan-soft:rgba(0,229,255,.14);--violet:#9D4EDD;--violet-rgb:157,78,221;--violet-soft:rgba(157,78,221,.16);--red:#FF2A54;--red-soft:rgba(255,42,84,.16);--ink:#F4F7FB;--muted:#9BA6B8;--badge-violet-ink:#D0A2F7;--border:rgba(255,255,255,.09);--border-strong:rgba(255,255,255,.18);--grid-line:rgba(255,255,255,.035);--shadow:0 18px 44px rgba(0,0,0,.48);--shadow-sm:0 8px 24px rgba(0,0,0,.32)}
-[data-theme="light"]{--bg:#F4F7FA;--surface:#FFFFFF;--surface-2:#EAEFF5;--surface-glass:rgba(244,247,250,.9);--cyan:#0088A9;--cyan-rgb:0,136,169;--cyan-ink:#FFFFFF;--cyan-soft:rgba(0,136,169,.12);--violet:#7C3AED;--violet-rgb:124,58,237;--violet-soft:rgba(124,58,237,.12);--red:#E11D48;--red-soft:rgba(225,29,72,.11);--ink:#0F172A;--muted:#475569;--badge-violet-ink:#6D28D9;--border:rgba(15,23,42,.10);--border-strong:rgba(15,23,42,.18);--grid-line:rgba(15,23,42,.04);--shadow:0 16px 38px rgba(15,23,42,.09);--shadow-sm:0 6px 18px rgba(15,23,42,.06)}
-[data-theme="crimson"]{--bg:#110A0D;--surface:#1B1015;--surface-2:#26161D;--surface-glass:rgba(17,10,13,.88);--cyan:#FBBF24;--cyan-rgb:251,191,36;--cyan-ink:#1C1102;--cyan-soft:rgba(251,191,36,.15);--violet:#F43F5E;--violet-rgb:244,63,94;--violet-soft:rgba(244,63,94,.16);--red:#FF2A54;--red-soft:rgba(255,42,84,.18);--ink:#FDF8F6;--muted:#BBA8AE;--badge-violet-ink:#FDA4AF;--border:rgba(255,235,238,.10);--border-strong:rgba(251,191,36,.24);--grid-line:rgba(251,191,36,.04);--shadow:0 18px 44px rgba(0,0,0,.55);--shadow-sm:0 8px 24px rgba(0,0,0,.36)}
-[data-theme="emerald"]{--bg:#07110D;--surface:#0E1D17;--surface-2:#142921;--surface-glass:rgba(7,17,13,.88);--cyan:#10B981;--cyan-rgb:16,185,129;--cyan-ink:#031911;--cyan-soft:rgba(16,185,129,.16);--violet:#84CC16;--violet-rgb:132,204,22;--violet-soft:rgba(132,204,22,.15);--red:#F43F5E;--red-soft:rgba(244,63,94,.16);--ink:#ECFDF5;--muted:#94B8A8;--badge-violet-ink:#BEF264;--border:rgba(236,253,245,.09);--border-strong:rgba(16,185,129,.24);--grid-line:rgba(16,185,129,.04);--shadow:0 18px 44px rgba(0,0,0,.52);--shadow-sm:0 8px 24px rgba(0,0,0,.34)}
-[data-theme="synthwave"]{--bg:#10091D;--surface:#19102C;--surface-2:#24173E;--surface-glass:rgba(16,9,29,.88);--cyan:#EC4899;--cyan-rgb:236,72,153;--cyan-ink:#FFFFFF;--cyan-soft:rgba(236,72,153,.17);--violet:#F97316;--violet-rgb:249,115,22;--violet-soft:rgba(249,115,22,.17);--red:#F43F5E;--red-soft:rgba(244,63,94,.18);--ink:#FAF5FF;--muted:#B9A7D1;--badge-violet-ink:#FDBA74;--border:rgba(250,245,255,.10);--border-strong:rgba(236,72,153,.26);--grid-line:rgba(236,72,153,.045);--shadow:0 18px 44px rgba(0,0,0,.56);--shadow-sm:0 8px 24px rgba(0,0,0,.38)}
-html,body{background:var(--bg);color:var(--ink)}
-.header__controls{display:flex;align-items:center;gap:8px;flex-shrink:0}
-.theme-picker{position:relative}
-.theme-toggle{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:38px;padding:0 12px;border-radius:999px;border:1px solid var(--border-strong);background:var(--surface);color:var(--ink);font-size:.78rem;font-weight:600;cursor:pointer}
-.theme-toggle__swatch{width:12px;height:12px;border-radius:50%;background:linear-gradient(135deg,var(--cyan) 50%,var(--violet) 50%);flex-shrink:0}
-.theme-toggle__chev{width:14px!important;height:14px!important;flex-shrink:0;transition:transform .22s ease}
-.theme-toggle[aria-expanded="true"] .theme-toggle__chev{transform:rotate(180deg)}
-.theme-menu{position:absolute;top:calc(100% + 10px);right:0;z-index:999;width:248px;padding:8px;border-radius:16px;background:var(--surface);border:1px solid var(--border-strong);box-shadow:var(--shadow)}
-.theme-menu[hidden]{display:none!important}
-.theme-menu__head{margin:2px 8px 6px;font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
-.theme-option{width:100%;display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid transparent;border-radius:10px;background:transparent;color:var(--ink);text-align:left;cursor:pointer}
-.theme-option:hover{background:var(--surface-2)}
-.theme-option.is-selected{background:var(--cyan-soft);border-color:var(--cyan)}
-.theme-option__dots{display:inline-flex;align-items:center;flex-shrink:0}
-.theme-option__dots i{display:block;width:13px;height:13px;border-radius:50%;border:1.5px solid rgba(255,255,255,.25);margin-left:-4px}
-.theme-option__dots i:first-child{margin-left:0}
-.theme-option__info{display:flex;flex-direction:column;min-width:0}
-.theme-option__info strong{font-size:.85rem;font-weight:700;line-height:1.2}
-.theme-option__info small{font-size:.72rem;color:var(--muted);line-height:1.25}
-.theme-option__check{margin-left:auto;font-size:.85rem;font-weight:700;color:var(--cyan);opacity:0}
-.theme-option.is-selected .theme-option__check{opacity:1}
-</style>
-<link rel="stylesheet" href="css/style.css?v=20261208-3" />
-
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Person",
-  "name": "Yiğitcan",
-  "alternateName": "KalimeroTR",
-  "description": "2024'ten beri futbol, FPS/MOBA, araç-spor ve hikâyeli oyun içerikleri ile Shorts editleri üreten Türkçe YouTube kanalı.",
-  "url": "https://kalimerotr.github.io/",
-  "sameAs": [
-    "https://www.youtube.com/@KalimeroTR"
-  ],
-  "email": "yigitcanbicer.reklam@gmail.com"
-}
-</script>
+  <link rel="stylesheet" href="style.css" />
 </head>
-<body data-channel-id="UCz7EwgaWNFo_UhhfRgrFXvQ">
-<a class="skip" href="#main">İçeriğe geç</a>
-
-<!-- SAYFA KAYDIRMA İLERLEME ÇUBUĞU -->
-<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
-
-<!-- ÜST MENÜ -->
-<header class="header" id="header">
-  <div class="wrap header__inner">
-    <a class="brand" href="#anasayfa" aria-label="KalimeroTR ana sayfa">
-      <span class="brand__mark">
-        <img src="assets/img/logo-192.webp" alt="KalimeroTR kanal logosu" width="44" height="44" />
-      </span>
-      <span class="brand__text">Kalimero<span>TR</span></span>
-    </a>
-
-    <a class="sub-pill" id="subPill" href="https://www.youtube.com/@KalimeroTR?sub_confirmation=1" target="_blank" rel="noopener" title="Abone sayısı kanaldan canlı çekilir">
-      <span class="sub-pill__dot" aria-hidden="true"></span>
-      <strong id="subCount">32</strong>
-      <span class="sub-pill__word">abone</span>
-    </a>
-
-    <nav class="nav" id="nav" aria-label="Ana menü">
-      <a href="#anasayfa" class="nav__link is-active">Ana Sayfa</a>
-      <a href="#hakkinda" class="nav__link">Hakkımda</a>
-      <a href="#videolar" class="nav__link">Videolar</a>
-      <a href="#shorts" class="nav__link">Shorts</a>
-      <a href="#sss" class="nav__link">SSS</a>
-      <a href="#iletisim" class="nav__link">İletişim</a>
-      <a class="btn btn--primary nav__cta" href="https://www.youtube.com/@KalimeroTR?sub_confirmation=1" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 8.5v7l6-3.5-6-3.5Z"/><path d="M3 12c0-2.2.2-3.3.5-4 .2-.5.6-.9 1.1-1.1C5.3 6.5 8 6.4 12 6.4s6.7.1 7.4.5c.5.2.9.6 1.1 1.1.3.7.5 1.8.5 4s-.2 3.3-.5 4c-.2.5-.6.9-1.1 1.1-.7.4-3.4.5-7.4.5s-6.7-.1-7.4-.5c-.5-.2-.9-.6-1.1-1.1-.3-.7-.5-1.8-.5-4Z"/></svg>
-        Abone Ol
+<body>
+  <!-- Üst Menü / Navbar -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#ana-sayfa" class="brand" data-tab-link="ana-sayfa">
+        <span class="brand-badge">K</span>
+        <span class="brand-text">Kalimero<span class="brand-accent">TR</span></span>
       </a>
-    </nav>
 
-    <div class="header__controls">
-      <!-- ÇOKLU TEMA SEÇİCİ -->
-      <div class="theme-picker" id="themePicker">
-        <button class="theme-toggle" id="themeToggleBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="themeMenu" aria-label="Tema seçin">
-          <span class="theme-toggle__swatch" aria-hidden="true"></span>
-          <span class="theme-toggle__label" id="themeActiveName">Cyber Neon</span>
-          <svg class="theme-toggle__chev" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
+      <nav class="nav-tabs" aria-label="Ana Menü">
+        <button type="button" class="tab-btn active" data-tab="ana-sayfa">Ana Sayfa</button>
+        <button type="button" class="tab-btn" data-tab="oyunlar">Oyunlar &amp; İçerik</button>
+        <button type="button" class="tab-btn" data-tab="projeler">Oto-Tycoon</button>
+        <button type="button" class="tab-btn" data-tab="ekipman">Ekipman</button>
+        <button type="button" class="tab-btn options-trigger" data-tab="secenekler">
+          <span class="gear-icon" aria-hidden="true">⚙</span> Seçenekler
         </button>
+      </nav>
+    </div>
+  </header>
 
-        <div class="theme-menu" id="themeMenu" role="menu" aria-label="Site temaları" hidden>
-          <p class="theme-menu__head">Tema Seçimi</p>
-          <button class="theme-option is-selected" type="button" role="menuitemradio" aria-checked="true" data-theme-value="cyber">
-            <span class="theme-option__dots">
-              <i style="background:#0B0E14"></i><i style="background:#00E5FF"></i><i style="background:#9D4EDD"></i>
-            </span>
-            <span class="theme-option__info">
+  <!-- Ana İçerik Alanı -->
+  <main class="container main-content">
+    <!-- SEKME 1: ANA SAYFA -->
+    <section id="tab-ana-sayfa" class="tab-panel active">
+      <div class="hero-card">
+        <div class="hero-tag">OYUN • EDİT • OYUN GELİŞTİRME</div>
+        <h1>Merhaba, Ben <span class="accent-text">KalimeroTR</span></h1>
+        <p class="hero-desc">
+          YouTube ve canlı yayın platformlarında rekabetçi FPS, futbol ve yarış simülasyonu içerikleri üretiyor;
+          aynı zamanda Unity 6 ile 2D izometrik otomobil şirketi simülasyonu <strong>Oto-Tycoon</strong>'u geliştiriyorum.
+        </p>
+        <div class="hero-actions">
+          <button type="button" class="btn btn-primary" data-tab-link="oyunlar">İçerikleri İncele</button>
+          <button type="button" class="btn btn-secondary" data-tab-link="secenekler">Tema &amp; Seçenekler</button>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <article class="card">
+          <div class="card-kicker">YOUTUBE &amp; SHORTS</div>
+          <h3>Hızlı Editler &amp; Maç Özetleri</h3>
+          <p>
+            Valorant müzikli highlight Shorts videoları, CS2 maç kesitleri ve EA FC 26 oynanış bölümleri
+            yüksek kare hızı ve çok kanallı ses kurgusuyla hazırlanıyor.
+          </p>
+        </article>
+
+        <article class="card">
+          <div class="card-kicker">BAĞIMSIZ GELİŞTİRİCİ</div>
+          <h3>Oto-Tycoon (Unity 6)</h3>
+          <p>
+            1900 yılından 2100 yılına uzanan otomotiv tarihinde kendi markanı kur, Ar-Ge yatırımları yap,
+            fabrikalarını büyüt ve küresel rakiplerle rekabet et.
+          </p>
+        </article>
+
+        <article class="card">
+          <div class="card-kicker">CANLI &amp; TOPLULUK</div>
+          <h3>Çoklu Platform Varlığı</h3>
+          <p>
+            Tüm yayın ve profil hesaplarına tek merkezden ulaşabilir, aktif temayı sağ üstteki
+            <strong>Seçenekler</strong> sekmesinden zevkine göre değiştirebilirsin.
+          </p>
+        </article>
+      </div>
+
+      <div class="card social-card">
+        <div class="section-head">
+          <h2>Resmi Hesaplar</h2>
+          <span class="pill">@KalimeroTR</span>
+        </div>
+        <div class="social-links">
+          <a href="https://www.youtube.com/@KalimeroTR" target="_blank" rel="noopener noreferrer" class="social-btn">YouTube</a>
+          <a href="https://kick.com/kalimerotr" target="_blank" rel="noopener noreferrer" class="social-btn">Kick</a>
+          <a href="https://www.twitch.tv/kalimerotr" target="_blank" rel="noopener noreferrer" class="social-btn">Twitch</a>
+          <a href="https://www.faceit.com/en/players/KalimeroTR" target="_blank" rel="noopener noreferrer" class="social-btn">FACEIT</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEKME 2: OYUNLAR & İÇERİK -->
+    <section id="tab-oyunlar" class="tab-panel">
+      <div class="section-header">
+        <h2>Oyunlar &amp; Video Serileri</h2>
+        <p>Kanalda ve yayınlarda aktif olarak yer alan ana oyun kategorileri.</p>
+      </div>
+
+      <div class="grid-2">
+        <article class="card">
+          <div class="card-top">
+            <span class="badge">FPS / REKABETÇİ</span>
+            <span class="meta-text">PC • 240Hz</span>
+          </div>
+          <h3>Counter-Strike 2</h3>
+          <p>Rekabetçi dereceli maçlar, FACEIT karşılaşmaları, özel görünüm ayarları ve maç içi kritik anlar.</p>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <span class="badge">SHORTS / EDİT</span>
+            <span class="meta-text">PC • 60 FPS</span>
+          </div>
+          <h3>Valorant Highlight Clips</h3>
+          <p>Ritim senkronlu geçişler, keyframe efektleri ve yüksek tempolu kısa dikey videolar.</p>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <span class="badge">SPOR / FUTBOL</span>
+            <span class="meta-text">PC &amp; Mobil</span>
+          </div>
+          <h3>EA FC 26 &amp; eFootball</h3>
+          <p>Kariyer modu bölümleri, çevrimiçi rekabetçi maçlar ve kadro kurma içerikleri.</p>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <span class="badge">YARIŞ / SİMÜLASYON</span>
+            <span class="meta-text">PC / Xbox</span>
+          </div>
+          <h3>Forza Horizon 4 &amp; 5 / F1</h3>
+          <p>Açık dünya sürüşleri, özel araç ayarları ve pist dereceleri.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- SEKME 3: PROJELER (OTO-TYCOON) -->
+    <section id="tab-projeler" class="tab-panel">
+      <div class="hero-card">
+        <div class="hero-tag">UNITY 6 • 2D İZOMETRİK SİMÜLASYON</div>
+        <h2>Oto-Tycoon Geliştirme Merkezi</h2>
+        <p class="hero-desc">
+          Otomobil endüstrisinin doğuşundan geleceğin elektrikli ve otonom araçlarına kadar uzanan
+          kapsamlı bir yönetim ve üretim simülasyonu.
+        </p>
+
+        <div class="grid-3 mt-1">
+          <div class="sub-box">
+            <h4>1900 – 2100 Dönemleri</h4>
+            <p>Tarihsel dönem geçişleri, değişen yakıt teknolojileri ve küresel ekonomik dalgalanmalar.</p>
+          </div>
+          <div class="sub-box">
+            <h4>Ar-Ge &amp; Mühendislik</h4>
+            <p>Motor, şasi, aerodinami ve güvenlik teknolojilerini geliştirerek rakiplerin önüne geç.</p>
+          </div>
+          <div class="sub-box">
+            <h4>Mobil Odaklı Arayüz</h4>
+            <p>Farklı ekran oranlarına tam uyumlu ölçeklenen 2D izometrik fabrika ve showroom ekranları.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEKME 4: EKİPMAN -->
+    <section id="tab-ekipman" class="tab-panel">
+      <div class="section-header">
+        <h2>Sistem &amp; Ekipman</h2>
+        <p>Kayıt, kurgu ve oyun performansı için kullanılan donanım bileşenleri.</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Bilgisayar Bileşenleri</h3>
+          <ul class="spec-list">
+            <li><span>İşlemci</span><strong>AMD Ryzen 5 7500F</strong></li>
+            <li><span>Ekran Kartı</span><strong>NVIDIA GeForce RTX 4060</strong></li>
+            <li><span>Bellek (RAM)</span><strong>16 GB DDR5 (EXPO Aktif)</strong></li>
+            <li><span>Depolama</span><strong>Crucial P3 Plus 1 TB NVMe SSD</strong></li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Çevre Birimleri &amp; Yazılım</h3>
+          <ul class="spec-list">
+            <li><span>Monitör</span><strong>Samsung Odyssey G4 240Hz</strong></li>
+            <li><span>Kulaklık</span><strong>Razer BlackShark V2 X</strong></li>
+            <li><span>Klavye</span><strong>Gamepower Ogre Mekanik</strong></li>
+            <li><span>Kayıt &amp; Kurgu</span><strong>OBS Studio (HEVC) &amp; CapCut</strong></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEKME 5: SEÇENEKLER (TEMALAR & SİTE AYARLARI) -->
+    <section id="tab-secenekler" class="tab-panel">
+      <div class="section-header">
+        <h2>Site Seçenekleri &amp; Temalar</h2>
+        <p>Yaptığın tüm seçimler tarayıcına otomatik kaydedilir ve site genelinde anında aktif olur.</p>
+      </div>
+
+      <div class="card mb-1">
+        <div class="section-head">
+          <h3>Renk Teması Seçimi (5 Tema)</h3>
+          <span id="active-theme-label" class="pill">Aktif: Cyber Neon</span>
+        </div>
+        <div class="theme-grid">
+          <button type="button" class="theme-choice active" data-theme-btn="cyber-neon">
+            <span class="swatch swatch-cyber"></span>
+            <span class="choice-info">
               <strong>Cyber Neon</strong>
-              <small>Koyu · Camgöbeği &amp; Mor</small>
+              <small>Varsayılan camgöbeği &amp; gece mavisi</small>
             </span>
-            <span class="theme-option__check" aria-hidden="true">✓</span>
           </button>
 
-          <button class="theme-option" type="button" role="menuitemradio" aria-checked="false" data-theme-value="light">
-            <span class="theme-option__dots">
-              <i style="background:#F4F7FA"></i><i style="background:#0088A9"></i><i style="background:#7C3AED"></i>
-            </span>
-            <span class="theme-option__info">
+          <button type="button" class="theme-choice" data-theme-btn="aydinlik">
+            <span class="swatch swatch-light"></span>
+            <span class="choice-info">
               <strong>Aydınlık</strong>
-              <small>Açık · Ferah &amp; Net</small>
+              <small>Yüksek okunabilirlikli açık arayüz</small>
             </span>
-            <span class="theme-option__check" aria-hidden="true">✓</span>
           </button>
 
-          <button class="theme-option" type="button" role="menuitemradio" aria-checked="false" data-theme-value="crimson">
-            <span class="theme-option__dots">
-              <i style="background:#110A0D"></i><i style="background:#FF2A54"></i><i style="background:#FBBF24"></i>
-            </span>
-            <span class="theme-option__info">
+          <button type="button" class="theme-choice" data-theme-btn="arena-gold">
+            <span class="swatch swatch-gold"></span>
+            <span class="choice-info">
               <strong>Arena Gold</strong>
-              <small>Koyu · Kırmızı &amp; Altın</small>
+              <small>Şampiyonlar ligi altın &amp; koyu bronz</small>
             </span>
-            <span class="theme-option__check" aria-hidden="true">✓</span>
           </button>
 
-          <button class="theme-option" type="button" role="menuitemradio" aria-checked="false" data-theme-value="emerald">
-            <span class="theme-option__dots">
-              <i style="background:#07110D"></i><i style="background:#10B981"></i><i style="background:#84CC16"></i>
-            </span>
-            <span class="theme-option__info">
+          <button type="button" class="theme-choice" data-theme-btn="matrix-pro">
+            <span class="swatch swatch-matrix"></span>
+            <span class="choice-info">
               <strong>Matrix Pro</strong>
-              <small>Koyu · Zümrüt &amp; Lime</small>
+              <small>Klasik terminal yeşili &amp; siyah</small>
             </span>
-            <span class="theme-option__check" aria-hidden="true">✓</span>
           </button>
 
-          <button class="theme-option" type="button" role="menuitemradio" aria-checked="false" data-theme-value="synthwave">
-            <span class="theme-option__dots">
-              <i style="background:#10091D"></i><i style="background:#EC4899"></i><i style="background:#F97316"></i>
-            </span>
-            <span class="theme-option__info">
+          <button type="button" class="theme-choice" data-theme-btn="synthwave">
+            <span class="swatch swatch-synth"></span>
+            <span class="choice-info">
               <strong>Synthwave</strong>
-              <small>Koyu · Magenta &amp; Turuncu</small>
+              <small>Retro mor &amp; neon pembe vurgular</small>
             </span>
-            <span class="theme-option__check" aria-hidden="true">✓</span>
           </button>
         </div>
       </div>
 
-      <button class="burger" id="burger" type="button" aria-label="Menüyü aç" aria-expanded="false" aria-controls="nav">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
-  </div>
-</header>
-
-<main id="main">
-
-  <!-- 1. HERO -->
-  <section class="hero" id="anasayfa">
-    <canvas class="hero__canvas" id="heroCanvas" aria-hidden="true"></canvas>
-    <div class="hero__grid" aria-hidden="true"></div>
-    <div class="hero__wash hero__wash--cyan" aria-hidden="true"></div>
-    <div class="hero__wash hero__wash--violet" aria-hidden="true"></div>
-
-    <div class="wrap hero__inner">
-      <div class="hero__copy">
-        <div class="hero__badges">
-          <p class="eyebrow"><span class="dot"></span> OYUN • EĞLENCE • REKABET</p>
-          <span class="since-badge">2024'ten beri</span>
+      <div class="card">
+        <div class="section-head">
+          <h3>Görünüm &amp; Performans Seçenekleri</h3>
+          <button type="button" id="reset-options-btn" class="btn-reset">Varsayılana Sıfırla</button>
         </div>
 
-        <h1 class="hero__title">
-          <span>KALİMERO</span><span class="hero__title-accent">TR</span>
-        </h1>
-
-        <p class="hero__lead">
-          Ben Yiğitcan. 2024'ten beri tek bir oyuna bağlı kalmadan farklı türlerde maçları,
-          kısa editleri ve bol kahkahalı oyun anlarını tek çatı altında topluyorum.
-        </p>
-
-        <div class="hero__actions">
-          <button class="btn btn--primary btn--lg btn--pulse" type="button" data-video="0a0_Dh5_WI4" data-title="BU KADAR BOŞ YAPILAN MAÇ GÖRMEDİNİZ!! | eFootball 2027">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5L8 5.5Z"/></svg>
-            Son Videoyu İzle
-          </button>
-          <a class="btn btn--ghost btn--lg" href="https://www.youtube.com/@KalimeroTR?sub_confirmation=1" target="_blank" rel="noopener">
-            Kanalı Aç
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" stroke-width="1.8" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </a>
-        </div>
-
-        <dl class="hero__stats">
-          <div>
-            <dt>Yayın Geçmişi</dt>
-            <dd>2024'ten beri</dd>
-          </div>
-          <div>
-            <dt>Toplam İçerik</dt>
-            <dd><span data-count="9">9</span> içerik</dd>
-          </div>
-          <div>
-            <dt>Görüntüleme</dt>
-            <dd><span data-count="5.6" data-decimals="1">5,6</span> bin</dd>
-          </div>
-        </dl>
-      </div>
-
-      <div class="hero__visual">
-        <button class="hero__card tilt-card" type="button" data-video="0a0_Dh5_WI4" data-title="BU KADAR BOŞ YAPILAN MAÇ GÖRMEDİNİZ!! | eFootball 2027" aria-label="Son videoyu oynat: BU KADAR BOŞ YAPILAN MAÇ GÖRMEDİNİZ">
-          <img src="assets/img/efootball.webp" alt="Kanalın son videosunun kapak görseli" width="960" height="540" fetchpriority="high" />
-          <span class="hero__card-tag">SON YÜKLEME</span>
-          <span class="hero__card-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5L8 5.5Z"/></svg></span>
-        </button>
-        <span class="hero__note">6 Kasım 2026 · 11:56</span>
-      </div>
-    </div>
-
-    <div class="marquee" aria-hidden="true">
-      <div class="marquee__track">
-        <span>2024'ten beri</span><span>Maçlar</span><span>Editler</span><span>Shorts</span><span>Futbol</span><span>FPS &amp; MOBA</span><span>Araç &amp; Spor</span><span>Hikâyeli oyunlar — yakında</span>
-        <span>2024'ten beri</span><span>Maçlar</span><span>Editler</span><span>Shorts</span><span>Futbol</span><span>FPS &amp; MOBA</span><span>Araç &amp; Spor</span><span>Hikâyeli oyunlar — yakında</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- 2. SLOGAN ALTINDAKİ TIKLANABİLİR KARTLAR -->
-  <section class="dock-section reveal" id="kesfet" aria-label="İçerik kategorileri">
-    <div class="wrap">
-      <div class="dock">
-        <a class="dock-card dock-card--cyan tilt-card" href="#videolar" style="--stagger:0">
-          <span class="dock-card__no">01</span>
-          <span class="dock-card__kicker">Uzun videolar</span>
-          <h2 class="dock-card__title">Maçlar</h2>
-          <p class="dock-card__text">Futbol, FPS/MOBA ve araç-spor oyunlarında heyecanlı maçlar ve eğlenceli anlar.</p>
-          <span class="dock-card__foot"><strong>4</strong> video <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        </a>
-
-        <a class="dock-card dock-card--violet tilt-card" href="#shorts" style="--stagger:1">
-          <span class="dock-card__no">02</span>
-          <span class="dock-card__kicker">Kısa videolar</span>
-          <h2 class="dock-card__title">Editler</h2>
-          <p class="dock-card__text">Ritme ve müziğe oturan tempolu kurgular, paket açılımları ve tek karelik anlar.</p>
-          <span class="dock-card__foot"><strong>5</strong> Shorts <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        </a>
-
-        <a class="dock-card dock-card--soon tilt-card" href="#hakkinda" style="--stagger:2">
-          <span class="dock-card__no">03</span>
-          <span class="dock-card__kicker">Yeni seri planı</span>
-          <h2 class="dock-card__title">Hikâyeli</h2>
-          <p class="dock-card__text">Atmosferi güçlü, hikâye odaklı oyun serileri de çok yakında kanala ekleniyor.</p>
-          <span class="dock-card__foot"><span class="soon">yakında</span> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- 3. HAKKIMDA -->
-  <section class="section reveal" id="hakkinda">
-    <div class="wrap">
-      <div class="section__head">
-        <p class="eyebrow"><span class="dot"></span> KANAL HAKKINDA · 2024'TEN BERİ</p>
-        <h2 class="section__title">Hakkımda</h2>
-      </div>
-
-      <div class="about">
-        <div class="about__text">
-          <blockquote class="about__quote">
-            <span class="about__quote-mark" aria-hidden="true">“</span>
-            Selam, ben Yiğitcan. 2024'ten beri oyun oynarken yaşadığım en keyifli, en kaotik ve en komik anları bu kanalda paylaşıyorum.
-          </blockquote>
-          <p>
-            Tek bir oyuna takılı kalmayı sevmiyorum. Futbol maçlarından FPS ve MOBA karşılaşmalarına,
-            araç-spor mücadelelerinden paket açılımlarına kadar farklı türlerde içerikler üretiyorum.
-            Önümüzdeki dönemde hikâyeli oyunlara da yer açıp kanalın çeşitliliğini daha da büyütmeyi planlıyorum.
-          </p>
-          <p>
-            Buradaki tek kural samimiyet: izlerken sıkılmayacağın, yüzünü güldürecek ve yeri geldiğinde
-            rekabetin dozunu hissettirecek videolar çıkarmak. Kısacası oyun bahane; muhabbet ve rekabet gerçek.
-          </p>
-
-          <div class="about__points">
-            <div class="point tilt-card">
-              <span class="point__icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24"><path d="M4 7h16v10H4z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 11h4M10 9v4M16 10.5h.01M18 12.5h.01" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-              </span>
-              <div>
-                <h3>Farklı oyun türleri</h3>
-                <p>Futbol, FPS/MOBA ve araç-spor başta olmak üzere maçlar, ranked serileri ve paket açılımları.</p>
-              </div>
+        <div class="options-list">
+          <div class="option-row">
+            <div>
+              <strong>Arayüz Animasyonları</strong>
+              <p>Geçiş efektlerini ve kart hareketlerini açıp kapatır.</p>
             </div>
-
-            <div class="point tilt-card">
-              <span class="point__icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 4v16M4 12h16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" transform="rotate(45 12 12)"/></svg>
-              </span>
-              <div>
-                <h3>Ritimli editler</h3>
-                <p>Şarkı geçişleriyle uyumlu, temposu hiç düşmeyen kısa Shorts kurguları.</p>
-              </div>
-            </div>
-
-            <div class="point tilt-card">
-              <span class="point__icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24"><path d="M5 19V9M12 19V5M19 19v-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-              </span>
-              <div>
-                <h3>Bol kahkaha ve muhabbet</h3>
-                <p>Maç ortasında çıkan beklenmedik olaylar, doğal tepkiler ve eğlenceli atışmalar.</p>
-              </div>
-            </div>
-
-            <div class="point point--soon tilt-card">
-              <span class="point__icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24"><path d="M12 3l2.4 5.2 5.6.7-4.1 3.9 1 5.6L12 15.8 7.1 18.4l1-5.6L4 8.9l5.6-.7L12 3Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
-              </span>
-              <div>
-                <h3>Hikâyeli oyunlar <span class="soon">yakında</span></h3>
-                <p>Sürükleyici senaryolara sahip tek oyunculu seriler de çok yakında aramıza katılıyor.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <aside class="about__side">
-          <dl class="facts">
-            <div><dt>Kanal</dt><dd>KalimeroTR</dd></div>
-            <div><dt>Kurucu</dt><dd>Yiğitcan</dd></div>
-            <div><dt>Platform</dt><dd>YouTube</dd></div>
-            <div><dt>Dil</dt><dd>Türkçe</dd></div>
-            <div><dt>Yayın başlangıcı</dt><dd>2024</dd></div>
-            <div><dt>İçerik yelpazesi</dt><dd>Her türlü oyun</dd></div>
-            <div><dt>Formatlar</dt><dd>Maçlar · Editler · Shorts</dd></div>
-            <div><dt>Abone</dt><dd id="factSubs">32</dd></div>
-            <div><dt>Arşiv</dt><dd>9 içerik (4 video + 5 Shorts)</dd></div>
-            <div><dt>Toplam izlenme</dt><dd>5,6 bin</dd></div>
-          </dl>
-        </aside>
-      </div>
-
-      <figure class="banner-figure">
-        <picture>
-          <source media="(max-width: 640px)" srcset="assets/img/banner-sm.webp" />
-          <img src="assets/img/banner.webp" alt="KalimeroTR YouTube kanal kapağı: neon oyun teması, oyun-eğlence-rekabet sloganı" width="1920" height="318" loading="lazy" />
-        </picture>
-        <figcaption>Kanal kapağı — “Oyun • Eğlence • Rekabet”</figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <!-- 4. VİDEOLAR (TEK SIRA YATAY KAYDIRMALI ŞERİT) -->
-  <section class="section section--videos reveal" id="videolar">
-    <div class="wrap">
-      <div class="videos-panel">
-        <div class="section__head section__head--row">
-          <div>
-            <p class="eyebrow"><span class="dot dot--cyan"></span> KANAL ARŞİVİ</p>
-            <h2 class="section__title">Videolar</h2>
-            <p class="section__sub">Ok düğmelerini kullanabilir, fareyle sürükleyebilir veya parmağınla yana kaydırabilirsin.</p>
-          </div>
-          <div class="carousel__nav" aria-label="Video şeridi kontrolleri">
-            <button class="round-btn" id="videoPrev" type="button" aria-label="Önceki videolar">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6 8.5 12l6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <button type="button" class="toggle-btn active" data-option-btn="animations" aria-pressed="true">
+              Açık
             </button>
-            <button class="round-btn" id="videoNext" type="button" aria-label="Sonraki videolar">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+
+          <div class="option-row">
+            <div>
+              <strong>Neon Parlama (Glow) Efektleri</strong>
+              <p>Kenarlık ışımalarını ve vurgu gölgelerini kontrol eder.</p>
+            </div>
+            <button type="button" class="toggle-btn active" data-option-btn="glow" aria-pressed="true">
+              Açık
+            </button>
+          </div>
+
+          <div class="option-row">
+            <div>
+              <strong>Kompakt Görünüm Modu</strong>
+              <p>Kart boşluklarını daraltarak ekranda daha fazla içerik gösterir.</p>
+            </div>
+            <button type="button" class="toggle-btn" data-option-btn="compact" aria-pressed="false">
+              Kapalı
             </button>
           </div>
         </div>
-
-        <div class="carousel video-carousel" id="videoCarousel" tabindex="0" role="region" aria-label="Video şeridi">
-          <article class="vcard tilt-card">
-            <button class="vcard__media" type="button" data-video="0a0_Dh5_WI4" data-title="BU KADAR BOŞ YAPILAN MAÇ GÖRMEDİNİZ!!" aria-label="Videoyu oynat: BU KADAR BOŞ YAPILAN MAÇ GÖRMEDİNİZ">
-              <img src="assets/img/efootball.webp" alt="Futbol maçı videosunun kapak görseli" width="960" height="540" loading="lazy" />
-              <span class="vcard__dur">11:56</span>
-              <span class="vcard__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5L8 5.5Z"/></svg></span>
-            </button>
-            <div class="vcard__body">
-              <p class="vcard__tag">Futbol</p>
-              <h3 class="vcard__title">BU KADAR BOŞ YAPILAN MAÇ GÖRMEDİNİZ!!</h3>
-              <p class="vcard__meta">250 görüntüleme · 6 Kasım 2026</p>
-            </div>
-          </article>
-
-          <article class="vcard tilt-card">
-            <button class="vcard__media" type="button" data-video="22vl9MweorM" data-title="BRONZLARIN İÇİNDEN GEÇİYORUZ!" aria-label="Videoyu oynat: Bronzların içinden geçiyoruz">
-              <img src="assets/img/rocket.webp" alt="Araç-spor oyunu maç videosunun kapak görseli" width="960" height="540" loading="lazy" />
-              <span class="vcard__dur">13:33</span>
-              <span class="vcard__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5L8 5.5Z"/></svg></span>
-            </button>
-            <div class="vcard__body">
-              <p class="vcard__tag">Araç &amp; Spor</p>
-              <h3 class="vcard__title">BRONZLARIN İÇİNDEN GEÇİYORUZ!</h3>
-              <p class="vcard__meta">164 görüntüleme · 24 Ekim 2026</p>
-            </div>
-          </article>
-
-          <article class="vcard tilt-card">
-            <button class="vcard__media" type="button" data-video="NFhEYIq7qW8" data-title="17 YILLIK FİFACI DAYIM İÇİMDEN GEÇTİ !!" aria-label="Videoyu oynat: 17 yıllık FİFACI dayım içimden geçti">
-              <img src="assets/img/fifa.webp" alt="Futbol oyunu maç videosunun kapak görseli" width="960" height="540" loading="lazy" />
-              <span class="vcard__dur">18:30</span>
-              <span class="vcard__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5L8 5.5Z"/></svg></span>
-            </button>
-            <div class="vcard__body">
-              <p class="vcard__tag">Futbol</p>
-              <h3 class="vcard__title">17 YILLIK FİFACI DAYIM İÇİMDEN GEÇTİ !!</h3>
-              <p class="vcard__meta">90 görüntüleme · 12 Eylül 2026</p>
-            </div>
-          </article>
-
-          <article class="vcard tilt-card">
-            <button class="vcard__media" type="button" data-video="zElRIHZXH40" data-title="JUNGLE OYNAMAZ OLAYDIM!" aria-label="Videoyu oynat: Jungle oynamaz olaydım">
-              <img src="assets/img/lol.webp" alt="MOBA oyunu oynanış videosunun kapak görseli" width="960" height="540" loading="lazy" />
-              <span class="vcard__dur">24:22</span>
-              <span class="vcard__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5L8 5.5Z"/></svg></span>
-            </button>
-            <div class="vcard__body">
-              <p class="vcard__tag">FPS &amp; MOBA</p>
-              <h3 class="vcard__title">JUNGLE OYNAMAZ OLAYDIM!</h3>
-              <p class="vcard__meta">53 görüntüleme · 20 Ekim 2024</p>
-            </div>
-          </article>
-        </div>
-
-        <div class="videos-foot">
-          <a class="btn btn--ghost btn--sm" href="https://www.youtube.com/@KalimeroTR/videos" target="_blank" rel="noopener">
-            YouTube'da tümünü gör
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" stroke-width="1.8" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </a>
-          <span class="videos-foot__hint">Dikey editler hemen aşağıdaki Shorts şeridinde</span>
-        </div>
       </div>
+    </section>
+  </main>
+
+  <!-- Bildirim Çubuğu (Toast) -->
+  <div id="status-toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Alt Bilgi -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>© 2026 KalimeroTR • Tüm Hakları Saklıdır</span>
+      <span>kalimerotr.com.tr</span>
     </div>
-  </section>
+  </footer>
 
-  <!-- 5. SHORTS -->
-  <section class="section section--shorts reveal" id="shorts">
-    <div class="wrap">
-      <div class="section__head section__head--row">
-        <div>
-          <p class="eyebrow"><span class="dot dot--red"></span> DİKEY İÇERİKLER</p>
-          <h2 class="section__title">Shorts</h2>
-          <p class="section__sub">Ritme uygun editler, paket açılımları ve tek karelik anlar. Kısa ama etkili.</p>
-        </div>
-        <div class="carousel__nav" aria-label="Shorts şeridi kontrolleri">
-          <button class="round-btn" id="shortPrev" type="button" aria-label="Önceki Shorts">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6 8.5 12l6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </button>
-          <button class="round-btn" id="shortNext" type="button" aria-label="Sonraki Shorts">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </button>
-        </div>
-      </div>
-
-      <div class="carousel short-carousel" id="shortCarousel" tabindex="0" role="region" aria-label="Shorts şeridi">
-        <button class="short tilt-card" type="button" data-video="UcL_omF4gGY" data-title="Funny Moments" data-aspect="short">
-          <img src="assets/img/s1.webp" alt="Funny Moments Shorts kapağı" width="480" height="853" loading="lazy" />
-          <span class="short__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5L8 5.5Z"/></svg></span>
-          <span class="short__views">1,2 bin</span>
-          <span class="short__title">Funny Moments</span>
-        </button>
-
-        <button class="short tilt-card" type="button" data-video="NOh1LwD9hss" data-title="Best Moments #1" data-aspect="short">
-          <img src="assets/img/s2.webp" alt="Best Moments #1 Shorts kapağı" width="480" height="853" loading="lazy" />
-          <span class="short__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5L8 5.5Z"/></svg></span>
-          <span class="short__views">1,3 bin</span>
-          <span class="short__title">Best Moments #1</span>
-        </button>
-
-        <button class="short tilt-card" type="button" data-video="YqJLQy_d_Mw" data-title="Bir Sivaslı Uğruna" data-aspect="short">
-          <img src="assets/img/s3.webp" alt="Bir Sivaslı Uğruna Shorts kapağı" width="480" height="853" loading="lazy" />
-          <span class="short__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5L8 5.5Z"/></svg></span>
-          <span class="short__views">717</span>
-          <span class="short__title">Bir Sivaslı Uğruna</span>
-        </button>
-
-        <button class="short tilt-card" type="button" data-video="VIDcn2JoJmA" data-title="99 Reytingli Paket Açılımı" data-aspect="short">
-          <img src="assets/img/s4.webp" alt="99 Reytingli Paket Açılımı Shorts kapağı" width="480" height="853" loading="lazy" />
-          <span class="short__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5L8 5.5Z"/></svg></span>
-          <span class="short__views">662</span>
-          <span class="short__title">99 Reytingli Paket Açılımı</span>
-        </button>
-
-        <button class="short tilt-card" type="button" data-video="yOZMKp3YekI" data-title="Ankara Rüzgarı" data-aspect="short">
-          <img src="assets/img/s5.webp" alt="Ankara Rüzgarı Shorts kapağı" width="480" height="853" loading="lazy" />
-          <span class="short__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5L8 5.5Z"/></svg></span>
-          <span class="short__views">1,2 bin</span>
-          <span class="short__title">Ankara Rüzgarı</span>
-        </button>
-      </div>
-    </div>
-  </section>
-
-  <!-- 6. SIK SORULAN SORULAR -->
-  <section class="section section--faq reveal" id="sss">
-    <div class="wrap">
-      <div class="section__head">
-        <p class="eyebrow"><span class="dot dot--violet"></span> MERAK EDİLENLER</p>
-        <h2 class="section__title">Sık sorulan sorular</h2>
-        <p class="section__sub">Kanal, içerikler ve iletişim hakkında en çok sorulan soruların kısa cevapları.</p>
-      </div>
-
-      <div class="faq-grid">
-        <details class="faq__item" open>
-          <summary>Hangi oyunları oynuyorsun?</summary>
-          <p>Tek bir oyuna bağlı değilim. Futbol, FPS/MOBA ve araç-spor gibi farklı türlerde maçlar, ranked serileri ve paket açılımları çekiyorum; yakında hikâyeli oyunlar da eklenecek.</p>
-        </details>
-
-        <details class="faq__item">
-          <summary>Videolar ne sıklıkla geliyor?</summary>
-          <p>Sabit bir gün zorunluluğu koymadan, içime sinen keyifli maçlar ve kurgular ortaya çıktıkça uzun video ve Shorts paylaşıyorum. Bildirimleri açarsan yeni yüklemeleri kaçırmazsın.</p>
-        </details>
-
-        <details class="faq__item">
-          <summary>Hikâyeli oyunlar ne zaman gelecek?</summary>
-          <p>Çok yakında ayrı bir seri olarak kanala dahil olacak. Atmosferi güçlü ve sohbeti keyifli oyunlarla başlamayı planlıyorum.</p>
-        </details>
-
-        <details class="faq__item">
-          <summary>İş birliği için nasıl ulaşırım?</summary>
-          <p>Sponsorluk, ürün incelemesi veya ortak içerik fikirleri için doğrudan iletişim bölümündeki e-posta adresi üzerinden mesaj gönderebilirsin.</p>
-        </details>
-
-        <details class="faq__item">
-          <summary>Kanala nasıl destek olurum?</summary>
-          <p>Abone olmak, videolara beğeni bırakmak, yorumlarda fikirlerini yazmak ve sevdiğin bir videoyu arkadaşına göndermek kanala verebileceğin en büyük destek.</p>
-        </details>
-
-        <details class="faq__item">
-          <summary>Oyun ya da video önerisi gönderebilir miyim?</summary>
-          <p>Elbette! YouTube yorumlarından veya e-posta üzerinden oynamamı istediğin oyunları ve konsept önerilerini her zaman yazabilirsin.</p>
-        </details>
-
-        <details class="faq__item">
-          <summary>Kanal ne zaman başladı?</summary>
-          <p>KalimeroTR 2024 yılında yayın hayatına başladı ve o günden bu yana farklı oyun türleriyle büyümeye devam ediyor.</p>
-        </details>
-
-        <details class="faq__item">
-          <summary>Videolar nasıl kaydediliyor ve kurgulanıyor?</summary>
-          <p>Kayıtlar yüksek kare hızında alınıyor; uzun videolarda akıcı maç kurgusu, Shorts tarafında ise müziğin ritmine oturan dinamik geçişler hazırlanıyor.</p>
-        </details>
-      </div>
-
-      <p class="faq__outro">
-        Daha fazla bilgi ya da iletişim için e-posta ile ulaşabilirsiniz:
-        <a href="mailto:yigitcanbicer.reklam@gmail.com">yigitcanbicer.reklam@gmail.com</a>
-      </p>
-    </div>
-  </section>
-
-  <!-- 7. İLETİŞİM -->
-  <section class="section section--contact reveal" id="iletisim">
-    <div class="wrap contact">
-      <div class="contact__copy">
-        <p class="eyebrow"><span class="dot dot--cyan"></span> DOĞRUDAN ULAŞIM</p>
-        <h2 class="section__title">İletişim</h2>
-        <p class="section__sub">
-          Oyun, sponsorluk, iş birliği veya kanal önerileri için aşağıdaki e-posta adresinden doğrudan ulaşabilirsin. Gönderilen mesajlar tek tek okunuyor.
-        </p>
-
-        <div class="contact__mail-box">
-          <span class="contact__mail-label">E-posta Adresi</span>
-          <p class="contact__mail" id="mailAddress">yigitcanbicer.reklam@gmail.com</p>
-        </div>
-
-        <div class="contact__actions">
-          <button class="btn btn--primary btn--lg" id="copyMail" type="button" data-mail="yigitcanbicer.reklam@gmail.com">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M15 5H6a2 2 0 0 0-2 2v9" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
-            <span id="copyMailText">Adresi Kopyala</span>
-          </button>
-        </div>
-      </div>
-
-      <div class="contact__card tilt-card">
-        <h3>Kanala git</h3>
-        <p>Yeni videolar ve Shorts burada yayınlanıyor.</p>
-
-        <a class="social-row" href="https://www.youtube.com/@KalimeroTR" target="_blank" rel="noopener">
-          <span class="social-row__icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><path d="M10 8.5v7l6-3.5-6-3.5Z"/><path d="M3 12c0-2.2.2-3.3.5-4 .2-.5.6-.9 1.1-1.1C5.3 6.5 8 6.4 12 6.4s6.7.1 7.4.5c.5.2.9.6 1.1 1.1.3.7.5 1.8.5 4s-.2 3.3-.5 4c-.2.5-.6.9-1.1 1.1-.7.4-3.4.5-7.4.5s-6.7-.1-7.4-.5c-.5-.2-.9-.6-1.1-1.1-.3-.7-.5-1.8-.5-4Z"/></svg>
-          </span>
-          <span><strong>@KalimeroTR</strong><small>YouTube kanalı</small></span>
-          <svg class="social-row__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </a>
-
-        <a class="social-row" href="https://www.youtube.com/@KalimeroTR/shorts" target="_blank" rel="noopener">
-          <span class="social-row__icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><rect x="7" y="4" width="10" height="16" rx="4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 9.5v5l4-2.5-4-2.5Z"/></svg>
-          </span>
-          <span><strong>Shorts akışı</strong><small>Son dikey videolar</small></span>
-          <svg class="social-row__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </a>
-
-        <a class="social-row" href="https://www.youtube.com/@KalimeroTR?sub_confirmation=1" target="_blank" rel="noopener">
-          <span class="social-row__icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-          </span>
-          <span><strong>Abone ol</strong><small>Bildirimleri aç, kaçırma</small></span>
-          <svg class="social-row__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </a>
-      </div>
-    </div>
-  </section>
-
-</main>
-
-<!-- 8. ALT BİLGİ -->
-<footer class="footer">
-  <div class="wrap footer__inner">
-    <div class="footer__brand">
-      <span class="brand__mark brand__mark--sm"><img src="assets/img/logo-192.webp" alt="" width="36" height="36" loading="lazy" /></span>
-      <div>
-        <p class="footer__name">Kalimero<span>TR</span></p>
-        <p class="footer__tag">Oyun • Eğlence • Rekabet · 2024'ten beri</p>
-      </div>
-    </div>
-    <nav class="footer__nav" aria-label="Alt menü">
-      <a href="#anasayfa">Ana Sayfa</a>
-      <a href="#hakkinda">Hakkımda</a>
-      <a href="#videolar">Videolar</a>
-      <a href="#shorts">Shorts</a>
-      <a href="#sss">SSS</a>
-      <a href="#iletisim">İletişim</a>
-    </nav>
-    <p class="footer__legal">© <span id="year">2026</span> KalimeroTR · Bu site bir kanal tanıtım sitesidir, YouTube ile resmî bağı yoktur.</p>
-  </div>
-</footer>
-
-<button class="to-top" id="toTop" type="button" aria-label="Sayfa başına dön" hidden>
-  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
-</button>
-
-<!-- VIDEO MODAL -->
-<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Video oynatıcı" hidden>
-  <div class="modal__backdrop" data-close></div>
-  <div class="modal__panel" id="modalPanel">
-    <div class="modal__head">
-      <p class="modal__title" id="modalTitle">Video</p>
-      <button class="modal__close" type="button" data-close aria-label="Pencereyi kapat">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
-      </button>
-    </div>
-    <div class="modal__player" id="modalPlayer"></div>
-    <div class="modal__foot">
-      <a class="btn btn--ghost btn--sm" id="modalLink" href="#" target="_blank" rel="noopener">YouTube'da aç</a>
-      <button class="btn btn--ghost btn--sm" id="modalShare" type="button">Bağlantıyı kopyala</button>
-    </div>
-  </div>
-</div>
-
-<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
-
-<script>
-(function(){
-  var THEMES={cyber:{name:'Cyber Neon',meta:'#0B0E14'},light:{name:'Aydınlık',meta:'#F4F7FA'},crimson:{name:'Arena Gold',meta:'#110A0D'},emerald:{name:'Matrix Pro',meta:'#07110D'},synthwave:{name:'Synthwave',meta:'#10091D'}};
-  var picker=document.getElementById('themePicker');
-  var btn=document.getElementById('themeToggleBtn');
-  var menu=document.getElementById('themeMenu');
-  var label=document.getElementById('themeActiveName');
-  var meta=document.getElementById('themeColorMeta');
-  var opts=Array.prototype.slice.call(document.querySelectorAll('[data-theme-value]'));
-  if(!picker||!btn||!menu||picker.dataset.bound==='1')return;
-  picker.dataset.bound='1';
-  function setOpen(open){btn.setAttribute('aria-expanded',String(open));menu.hidden=!open;}
-  function apply(k){
-    var key=THEMES[k]?k:'cyber';
-    document.documentElement.setAttribute('data-theme',key);
-    if(meta)meta.setAttribute('content',THEMES[key].meta);
-    if(label)label.textContent=THEMES[key].name;
-    opts.forEach(function(o){var a=o.getAttribute('data-theme-value')===key;o.classList.toggle('is-selected',a);o.setAttribute('aria-checked',String(a));});
-    try{localStorage.setItem('kalimerotr-theme',key);}catch(e){}
-  }
-  apply(document.documentElement.getAttribute('data-theme')||'cyber');
-  btn.addEventListener('click',function(e){e.stopPropagation();setOpen(btn.getAttribute('aria-expanded')!=='true');});
-  opts.forEach(function(o){o.addEventListener('click',function(){apply(o.getAttribute('data-theme-value'));setOpen(false);var t=document.getElementById('toast');if(t){t.textContent='Tema: '+THEMES[o.getAttribute('data-theme-value')].name;t.hidden=false;clearTimeout(window.__tt);window.__tt=setTimeout(function(){t.hidden=true;},2200);}});});
-  document.addEventListener('click',function(e){if(!picker.contains(e.target))setOpen(false);});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape')setOpen(false);});
-})();
-</script>
-<script src="js/main.js?v=20261208-3" defer></script>
+  <script src="main.js"></script>
 </body>
 </html>
