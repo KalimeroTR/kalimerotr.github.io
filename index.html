@@ -739,6 +739,34 @@
       document.getElementById("playerFrame").src = "";
     }
 
+    
+    function initLiveSubCounter() {
+      const els = document.querySelectorAll("[data-sub-counter], #liveSubCount, .live-sub-count");
+      const raw = typeof window.SUBSCRIBER_COUNT === "number" ? window.SUBSCRIBER_COUNT : 0;
+      const formatted = new Intl.NumberFormat("tr-TR").format(raw);
+      els.forEach((el) => {
+        el.textContent = formatted;
+      });
+    }
+
+    function syncHeroLatestVideo() {
+      const first = Array.isArray(CHANNEL_VIDEOS) && CHANNEL_VIDEOS.length > 0 ? CHANNEL_VIDEOS[0] : null;
+      const showcase = document.getElementById("featuredShowcase");
+      if (!first || !showcase) return;
+      const safeTitle = String(first.title || "").replace(/"/g, "&quot;");
+      showcase.innerHTML = `
+        <div class="thumb" data-yt="${first.ytId}" data-title="${safeTitle}">
+          <img src="https://img.youtube.com/vi/${first.ytId}/hqdefault.jpg" alt="${safeTitle}" />
+          <div class="play-overlay"><span class="play-btn">▶</span></div>
+        </div>
+        <div class="card-pad">
+          <span class="kicker">SON VİDEO • ${first.category}</span>
+          <div style="font-weight:800;font-size:1.08rem;margin-bottom:12px;">${first.title}</div>
+          <button type="button" class="btn btn-primary" style="width:100%;" data-yt="${first.ytId}" data-title="${safeTitle}">Videoyu Oynat</button>
+        </div>
+      `;
+    }
+
     function renderAll() {
       const first = CHANNEL_VIDEOS[0];
       if (first) {
@@ -885,7 +913,7 @@
     });
 
     window.addEventListener("resize", () => { resizeP(); initP(); });
-    resizeP(); initP(); loopP(); renderAll();
+    resizeP(); initP(); loopP(); initLiveSubCounter(); renderAll(); syncHeroLatestVideo();
   </script>
 </body>
 </html>
