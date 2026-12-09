@@ -30,6 +30,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
+  <!-- EmailJS E-Posta Doğrulama SDK -->
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
   <!-- Sayfa yüklenmeden önce kayıtlı tema, köşe stili ve yoğunluğu uygula -->
   <script>
     (function () {
@@ -1116,6 +1119,167 @@
     @keyframes liveBadgeBlink {
       0%, 100% { opacity: 1; transform: scale(1); }
       50% { opacity: 0.35; transform: scale(0.8); }
+    }
+
+    /* =====================================================================
+       14. E-POSTA DOĞRULAMA (OTP) MODALI (TÜM TEMALARA UYUMLU)
+       ===================================================================== */
+    .otp-modal__box {
+      position: relative;
+      z-index: 1;
+      width: min(440px, 95vw);
+      border-radius: var(--r-xl);
+      background: var(--bg-card-solid);
+      border: 1px solid var(--border-accent);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.68), 0 0 36px rgba(var(--accent-rgb), 0.18);
+      overflow: hidden;
+    }
+
+    .otp-modal__accent-bar {
+      height: 3.5px;
+      width: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--secondary), var(--tr-red));
+    }
+
+    .otp-modal__body {
+      padding: 1.35rem 1.35rem 1.25rem;
+      text-align: center;
+    }
+
+    .otp-modal__badge {
+      width: 54px;
+      height: 54px;
+      margin: 0 auto 0.75rem;
+      border-radius: var(--r-lg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, rgba(var(--accent-rgb), 0.18), rgba(var(--secondary-rgb), 0.18));
+      border: 1px solid var(--border-accent);
+      color: var(--accent);
+      box-shadow: 0 8px 20px rgba(var(--accent-rgb), 0.15);
+    }
+
+    .otp-modal__email-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      max-width: 100%;
+      padding: 0.34rem 0.82rem;
+      margin: 0.55rem 0 0.2rem;
+      border-radius: var(--r-pill);
+      background: var(--bg-alt);
+      border: 1px solid var(--border-accent);
+      color: var(--accent);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 700;
+      word-break: break-all;
+    }
+
+    .otp-inputs {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 0.48rem;
+      margin: 1.05rem 0 0.8rem;
+    }
+
+    .otp-digit {
+      width: 100%;
+      aspect-ratio: 1 / 1.15;
+      max-height: 58px;
+      text-align: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--text-main);
+      background: var(--bg-alt);
+      border: 1.5px solid var(--border);
+      border-radius: var(--r-md);
+      outline: none;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.14s ease, background 0.18s ease;
+    }
+
+    .otp-digit:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(var(--accent-rgb), 0.22);
+      transform: translateY(-2px);
+    }
+
+    .otp-digit.is-filled {
+      border-color: var(--border-accent);
+      background: rgba(var(--accent-rgb), 0.08);
+    }
+
+    .otp-inputs.is-error {
+      animation: otpShake 0.36s ease;
+    }
+
+    .otp-inputs.is-error .otp-digit {
+      border-color: var(--tr-red);
+      box-shadow: 0 0 0 3px rgba(255, 42, 85, 0.18);
+    }
+
+    @keyframes otpShake {
+      0%, 100% { transform: translateX(0); }
+      22% { transform: translateX(-6px); }
+      45% { transform: translateX(6px); }
+      68% { transform: translateX(-4px); }
+      88% { transform: translateX(4px); }
+    }
+
+    .otp-meta-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.46rem 0.75rem;
+      border-radius: var(--r-md);
+      background: var(--bg-alt);
+      border: 1px solid var(--border);
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-bottom: 0.65rem;
+    }
+
+    .otp-feedback {
+      min-height: 1.25rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--tr-red);
+      margin-bottom: 0.72rem;
+    }
+
+    .otp-feedback.is-info {
+      color: var(--accent);
+    }
+
+    .otp-secondary-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-top: 0.7rem;
+      flex-wrap: wrap;
+    }
+
+    .otp-link-btn {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 0.77rem;
+      font-weight: 700;
+      padding: 0.25rem 0.35rem;
+      transition: color 0.18s ease;
+    }
+
+    .otp-link-btn:hover:not(:disabled) {
+      color: var(--accent);
+    }
+
+    .otp-link-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -2358,7 +2522,7 @@
         <div class="request-grid">
           <div class="tilt-card request-card">
             <div class="device-limit-banner" id="deviceLimitBanner">
-              <span id="deviceLimitText">🛡️ IP &amp; Cihaz Koruması: Her IP adresi ve e-postadan ayda 1 kez öneri gönderilebilir (Gizli sekme korumalı).</span>
+              <span id="deviceLimitText">🛡️ E-Posta Onaylı Koruma: Her tarayıcı, IP ve e-postadan 30 günde 1 kez onaylı öneri gönderilebilir.</span>
             </div>
 
             <form id="suggestionForm" novalidate>
@@ -2394,7 +2558,7 @@
               </div>
 
               <div style="display:flex; gap:0.6rem; flex-wrap:wrap; align-items:center;">
-                <button type="submit" class="btn btn--primary" id="submitSuggestionBtn">Öneri / İstek Gönder</button>
+                <button type="submit" class="btn btn--primary" id="submitSuggestionBtn">Doğrulama Kodu Gönder</button>
                 <button type="button" class="btn btn--ghost" id="sendReqViaGmailBtn">Gmail ile Doğrudan İlet</button>
               </div>
             </form>
@@ -2538,6 +2702,59 @@
         <a href="https://www.youtube.com/@KalimeroTR" target="_blank" rel="noopener noreferrer" class="btn btn--youtube" id="modalExternalLink" style="padding:0.44rem 0.9rem; font-size:0.8rem;">
           YouTube'da İzle ↗
         </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       E-POSTA 6 HANELİ DOĞRULAMA MODALI (TEMA UYUMLU)
+       ===================================================================== -->
+  <div class="modal" id="otpModal" role="dialog" aria-modal="true" aria-labelledby="otpModalTitle" hidden>
+    <div class="modal__backdrop" data-close-otp></div>
+    <div class="otp-modal__box">
+      <div class="otp-modal__accent-bar" aria-hidden="true"></div>
+      <div class="modal__header">
+        <h3 class="modal__title" id="otpModalTitle">E-Posta Doğrulama</h3>
+        <button type="button" class="modal__close" data-close-otp aria-label="Doğrulama Penceresini Kapat">✕</button>
+      </div>
+      <div class="otp-modal__body">
+        <div class="otp-modal__badge" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 10.5V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v12c0 1.1.9 2 2 2h12.5"></path>
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+            <path d="m16 19 2 2 4-4"></path>
+          </svg>
+        </div>
+        <h4 style="font-size:1.12rem; margin-bottom:0.25rem;">6 Haneli Onay Kodunu Gir</h4>
+        <p style="font-size:0.82rem; color:var(--text-muted); line-height:1.45;">
+          Önerini yayınlamak için aşağıdaki adrese gönderdiğimiz tek kullanımlık doğrulama kodunu yaz:
+        </p>
+        <div class="otp-modal__email-pill" id="otpTargetEmailText">ornek@gmail.com</div>
+
+        <div class="otp-inputs" id="otpInputsWrap" role="group" aria-label="6 haneli doğrulama kodu">
+          <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" class="otp-digit" autocomplete="one-time-code" aria-label="1. rakam" />
+          <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" class="otp-digit" aria-label="2. rakam" />
+          <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" class="otp-digit" aria-label="3. rakam" />
+          <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" class="otp-digit" aria-label="4. rakam" />
+          <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" class="otp-digit" aria-label="5. rakam" />
+          <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" class="otp-digit" aria-label="6. rakam" />
+        </div>
+
+        <div class="otp-meta-bar">
+          <span>⏱ Süre: <strong class="font-mono" id="otpCountdownText" style="color:var(--accent);">05:00</strong></span>
+          <span>Deneme Hakkı: <strong class="font-mono" id="otpAttemptsText">3 / 3</strong></span>
+        </div>
+
+        <div class="otp-feedback" id="otpFeedbackText" role="alert"></div>
+
+        <button type="button" class="btn btn--primary" id="verifyOtpSubmitBtn" style="width:100%;">
+          Doğrula ve Öneriyi Yayınla
+        </button>
+
+        <div class="otp-secondary-actions">
+          <button type="button" class="otp-link-btn" id="resendOtpBtn" disabled>Kodu Tekrar Gönder (60s)</button>
+          <button type="button" class="otp-link-btn" data-close-otp>E-Postayı Düzenle</button>
+        </div>
       </div>
     </div>
   </div>
@@ -4068,7 +4285,7 @@
 
         if (state.allowed) {
           limitBanner.classList.remove("is-locked");
-          limitText.textContent = "🛡️ IP & Cihaz Koruması: Her IP adresi ve e-postadan ayda 1 kez öneri gönderilebilir (Hakkınız aktif).";
+          limitText.textContent = "🛡️ E-Posta Onaylı Koruma: Her tarayıcı, IP ve e-postadan 30 günde 1 kez onaylı öneri gönderilebilir (Hakkınız aktif).";
           if (submitBtn) submitBtn.disabled = false;
           if (gmailBtn) gmailBtn.disabled = false;
           if (emailInput) emailInput.disabled = false;
@@ -4232,25 +4449,67 @@
         return { email, name, type, message: normalizedMsg };
       }
 
-      async function claimServerIpAndEmailLock(emailRaw) {
+      /* --- EmailJS 6 Haneli E-Posta Doğrulama & 30 Gün Kilit Sistemi --- */
+      const EMAILJS_PUBLIC_KEY = "1iimG31WwX6SUZYVn";
+      const EMAILJS_SERVICE_ID = "service_qof2vjl";
+      const EMAILJS_TEMPLATE_ID = "template_vlb6jwy";
+      const OTP_EXPIRY_MS = 5 * 60 * 1000;
+      const OTP_RESEND_COOLDOWN_MS = 60 * 1000;
+
+      const otpModal = document.getElementById("otpModal");
+      const otpTargetEmailText = document.getElementById("otpTargetEmailText");
+      const otpInputsWrap = document.getElementById("otpInputsWrap");
+      const otpDigitInputs = otpInputsWrap ? Array.from(otpInputsWrap.querySelectorAll(".otp-digit")) : [];
+      const otpCountdownText = document.getElementById("otpCountdownText");
+      const otpAttemptsText = document.getElementById("otpAttemptsText");
+      const otpFeedbackText = document.getElementById("otpFeedbackText");
+      const verifyOtpSubmitBtn = document.getElementById("verifyOtpSubmitBtn");
+      const resendOtpBtn = document.getElementById("resendOtpBtn");
+
+      let emailJsInitialized = false;
+      let pendingOtpSession = null;
+      let otpTimerInterval = null;
+      let isVerifyingOtp = false;
+
+      function ensureEmailJsReady() {
+        if (!window.emailjs) return false;
+        if (!emailJsInitialized) {
+          window.emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
+          emailJsInitialized = true;
+        }
+        return true;
+      }
+
+      ensureEmailJsReady();
+
+      function generateSixDigitOtp() {
+        try {
+          if (window.crypto && window.crypto.getRandomValues) {
+            const arr = new Uint32Array(1);
+            window.crypto.getRandomValues(arr);
+            return String(100000 + (arr[0] % 900000));
+          }
+        } catch (e) {}
+        return String(Math.floor(100000 + Math.random() * 900000));
+      }
+
+      async function preCheckServerIpAndEmailLock(emailRaw) {
         if (!SHARED_DB_URL) return { ok: true, ipHash: "", emailHash: "" };
-        const base = SHARED_DB_URL.replace(/\/+$/, "");
         const ipHash = await getVisitorIpHash();
         const emailHash = await sha256Hex("kalimerotr_email_v1:" + String(emailRaw || "").trim().toLowerCase());
 
-        /* 1. Önce sunucudan mevcut IP ve E-Posta kilitlerini kontrol et (Gizli sekme dahil) */
         const [lastIpTs, lastEmailTs] = await Promise.all([
           checkServerRateLimitNode(`ips/${ipHash}`),
           checkServerRateLimitNode(`emails/${emailHash}`)
         ]);
 
-        const ipCheck = computeLockFromTimestamp(lastIpTs, "IP adresi (Gizli sekme korumalı)");
+        const ipCheck = computeLockFromTimestamp(lastIpTs, "IP adresi ve tarayıcı");
         if (!ipCheck.allowed) {
           serverIpLockState = ipCheck;
           recordDeviceSubmission(lastIpTs);
           return {
             ok: false,
-            userMessage: `⏳ Bu IP adresinden (Gizli sekme dahil) bu ay zaten öneri gönderilmiş! Yeni hak: ${ipCheck.nextDateLabel}`
+            userMessage: `⏳ Bu tarayıcı/IP adresinden 30 gün içinde zaten öneri gönderilmiş! Yeni hak: ${ipCheck.nextDateLabel}`
           };
         }
 
@@ -4258,30 +4517,38 @@
         if (!emailCheck.allowed) {
           return {
             ok: false,
-            userMessage: `⏳ Bu e-posta adresiyle bu ay zaten öneri gönderilmiş! Yeni hak: ${emailCheck.nextDateLabel}`
+            userMessage: `⏳ Bu e-posta adresiyle 30 gün içinde zaten öneri gönderilmiş! Yeni hak: ${emailCheck.nextDateLabel}`
           };
         }
 
-        /* 2. Sunucu kurallarıyla 30 günlük IP ve E-Posta kilidini kaydet */
+        return { ok: true, ipHash, emailHash };
+      }
+
+      async function commitServerIpAndEmailLock(emailRaw) {
+        if (!SHARED_DB_URL) return { ok: true, ipHash: "", emailHash: "" };
+        const base = SHARED_DB_URL.replace(/\/+$/, "");
+        const preCheck = await preCheckServerIpAndEmailLock(emailRaw);
+        if (!preCheck.ok) return preCheck;
+
         const lockPayload = JSON.stringify({ ts: { ".sv": "timestamp" } });
-        const ipPut = await fetch(`${base}/rate_limits/ips/${ipHash}.json`, {
+        const ipPut = await fetch(`${base}/rate_limits/ips/${preCheck.ipHash}.json`, {
           method: "PUT",
           headers: { "Content-Type": "application/json" },
           body: lockPayload
         });
         if (!ipPut.ok) {
           if (ipPut.status === 401 || ipPut.status === 403) {
-            serverIpLockState = computeLockFromTimestamp(Date.now(), "IP adresi (Gizli sekme korumalı)");
+            serverIpLockState = computeLockFromTimestamp(Date.now(), "IP adresi ve tarayıcı");
             recordDeviceSubmission();
             return {
               ok: false,
-              userMessage: "⏳ IP Koruması: Bu IP adresinden ayda yalnızca 1 kez öneri gönderilebilir."
+              userMessage: "⏳ Bu IP adresinden 30 günde yalnızca 1 kez öneri gönderilebilir."
             };
           }
           throw new Error("HTTP_" + ipPut.status);
         }
 
-        const emailPut = await fetch(`${base}/rate_limits/emails/${emailHash}.json`, {
+        const emailPut = await fetch(`${base}/rate_limits/emails/${preCheck.emailHash}.json`, {
           method: "PUT",
           headers: { "Content-Type": "application/json" },
           body: lockPayload
@@ -4290,20 +4557,107 @@
           if (emailPut.status === 401 || emailPut.status === 403) {
             return {
               ok: false,
-              userMessage: "⏳ Bu e-posta adresiyle ayda yalnızca 1 kez öneri gönderilebilir."
+              userMessage: "⏳ Bu e-posta adresiyle 30 günde yalnızca 1 kez öneri gönderilebilir."
             };
           }
           throw new Error("HTTP_" + emailPut.status);
         }
 
-        return { ok: true, ipHash, emailHash };
+        return { ok: true, ipHash: preCheck.ipHash, emailHash: preCheck.emailHash };
       }
 
-      form.addEventListener("submit", async (e) => {
-        e.preventDefault();
-        const data = validateAndGetPayload();
-        if (!data) return;
+      async function sendOtpEmail(targetEmail, otpCode) {
+        if (!ensureEmailJsReady()) {
+          throw new Error("EMAILJS_NOT_LOADED");
+        }
+        return window.emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
+          to_email: targetEmail,
+          otp_code: otpCode
+        });
+      }
 
+      function setOtpFeedback(message, isInfo = false) {
+        if (!otpFeedbackText) return;
+        otpFeedbackText.textContent = message || "";
+        otpFeedbackText.classList.toggle("is-info", Boolean(isInfo));
+      }
+
+      function clearOtpDigitBoxes(focusFirst = true) {
+        otpDigitInputs.forEach((inp) => {
+          inp.value = "";
+          inp.classList.remove("is-filled");
+        });
+        if (focusFirst && otpDigitInputs[0]) {
+          otpDigitInputs[0].focus();
+        }
+      }
+
+      function getEnteredOtpCode() {
+        return otpDigitInputs.map((inp) => inp.value.replace(/\D/g, "")).join("");
+      }
+
+      function updateOtpTimersUI() {
+        if (!pendingOtpSession) return;
+        const now = Date.now();
+        const remainingMs = Math.max(0, pendingOtpSession.expiresAt - now);
+        const totalSec = Math.ceil(remainingMs / 1000);
+        const mins = String(Math.floor(totalSec / 60)).padStart(2, "0");
+        const secs = String(totalSec % 60).padStart(2, "0");
+
+        if (otpCountdownText) {
+          otpCountdownText.textContent = `${mins}:${secs}`;
+          otpCountdownText.style.color = totalSec <= 30 ? "var(--tr-red)" : "var(--accent)";
+        }
+
+        if (remainingMs <= 0 && !pendingOtpSession.expiredNotified) {
+          pendingOtpSession.expiredNotified = true;
+          setOtpFeedback("Kodun 5 dakikalık süresi doldu. Yeni kod isteyebilirsin.", false);
+        }
+
+        if (resendOtpBtn) {
+          const resendWaitMs = Math.max(0, pendingOtpSession.resendAvailableAt - now);
+          if (resendWaitMs > 0) {
+            resendOtpBtn.disabled = true;
+            resendOtpBtn.textContent = `Kodu Tekrar Gönder (${Math.ceil(resendWaitMs / 1000)}s)`;
+          } else {
+            resendOtpBtn.disabled = false;
+            resendOtpBtn.textContent = "Kodu Tekrar Gönder";
+          }
+        }
+      }
+
+      function openOtpModal(session) {
+        pendingOtpSession = session;
+        if (otpTargetEmailText) otpTargetEmailText.textContent = session.email;
+        if (otpAttemptsText) otpAttemptsText.textContent = `${session.attemptsLeft} / 3`;
+        if (otpInputsWrap) otpInputsWrap.classList.remove("is-error");
+        setOtpFeedback("Doğrulama kodu e-posta kutuna gönderildi (Gereksiz/Spam klasörünü de kontrol et).", true);
+        clearOtpDigitBoxes(false);
+
+        if (otpModal) {
+          otpModal.hidden = false;
+          document.body.style.overflow = "hidden";
+        }
+
+        clearInterval(otpTimerInterval);
+        updateOtpTimersUI();
+        otpTimerInterval = setInterval(updateOtpTimersUI, 1000);
+
+        setTimeout(() => {
+          if (otpDigitInputs[0]) otpDigitInputs[0].focus();
+        }, 60);
+      }
+
+      function closeOtpModal() {
+        clearInterval(otpTimerInterval);
+        otpTimerInterval = null;
+        if (otpModal) {
+          otpModal.hidden = true;
+          document.body.style.overflow = "";
+        }
+      }
+
+      async function finalizeVerifiedSuggestion(data) {
         const newItem = {
           type: data.type,
           author: data.name || "Ziyaretçi",
@@ -4313,56 +4667,28 @@
         };
 
         if (SHARED_DB_URL) {
-          /* Herkese açık akışa IP + E-Posta aylık kilidi doğrulamasıyla gönder */
-          const defaultBtnLabel = submitBtn ? submitBtn.textContent : "Öneri / İstek Gönder";
-          if (submitBtn) {
-            submitBtn.disabled = true;
-            submitBtn.textContent = "IP & Güvenlik Kontrolü...";
+          const lockResult = await commitServerIpAndEmailLock(data.email);
+          if (!lockResult.ok) {
+            closeOtpModal();
+            syncDeviceLimitUI();
+            showToast(lockResult.userMessage);
+            return false;
           }
-          try {
-            const lockResult = await claimServerIpAndEmailLock(data.email);
-            if (!lockResult.ok) {
-              if (submitBtn) {
-                submitBtn.textContent = defaultBtnLabel;
-              }
-              syncDeviceLimitUI();
-              showToast(lockResult.userMessage);
-              return;
-            }
 
-            if (submitBtn) submitBtn.textContent = "Gönderiliyor...";
-            const base = SHARED_DB_URL.replace(/\/+$/, "");
-            const res = await fetch(base + "/suggestions.json", {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify(Object.assign({}, newItem, {
-                ipHash: lockResult.ipHash,
-                emailHash: lockResult.emailHash,
-                ts: { ".sv": "timestamp" }
-              }))
-            });
-            if (!res.ok) throw new Error("HTTP_" + res.status);
-          } catch (err) {
-            if (submitBtn) {
-              submitBtn.disabled = false;
-              submitBtn.textContent = defaultBtnLabel;
-            }
-            const errMsg = String((err && err.message) || "");
-            if (errMsg.includes("HTTP_401") || errMsg.includes("HTTP_403")) {
-              showToast("⚠️ Veritabanı yazma izni kapalı (HTTP 401). Güncel Firebase Rules kodunu yapıştırıp Publish yapın.");
-            } else if (errMsg.includes("HTTP_404")) {
-              showToast("⚠️ Veritabanı adresi bulunamadı (HTTP 404). SHARED_DB_URL bağlantısını kontrol edin.");
-            } else if (errMsg.includes("HTTP_400")) {
-              showToast("⚠️ Mesaj formatı veritabanı kurallarına uymuyor (HTTP 400).");
-            } else {
-              showToast("⚠️ Öneri gönderilemedi. İnternet bağlantınızı kontrol edip tekrar deneyin.");
-            }
-            return;
-          }
-          if (submitBtn) {
-            submitBtn.textContent = defaultBtnLabel;
-          }
-          serverIpLockState = computeLockFromTimestamp(Date.now(), "IP adresi (Gizli sekme korumalı)");
+          const base = SHARED_DB_URL.replace(/\/+$/, "");
+          const res = await fetch(base + "/suggestions.json", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(Object.assign({}, newItem, {
+              ipHash: lockResult.ipHash,
+              emailHash: lockResult.emailHash,
+              verifiedEmail: true,
+              ts: { ".sv": "timestamp" }
+            }))
+          });
+          if (!res.ok) throw new Error("HTTP_" + res.status);
+
+          serverIpLockState = computeLockFromTimestamp(Date.now(), "IP adresi ve tarayıcı");
           sharedItems = [newItem].concat(sharedItems || []);
           refreshSharedSuggestions();
         } else {
@@ -4378,12 +4704,267 @@
         feedList.scrollTop = 0;
 
         const subject = `[KalimeroTR ${data.type}] ${data.name || data.email}`;
-        const body = `Gönderen E-Posta: ${data.email}\nAd / Nick: ${data.name || "-"}\nKategori: ${data.type}\n\nÖneri / İstek:\n${data.message}`;
-        copyTextSafely(`Alıcı: ${CHANNEL_BRANDING.contactEmail}\nKonu: ${subject}\n\n${body}`);
+        const body = `Gönderen E-Posta: ${data.email}
+Ad / Nick: ${data.name || "-"}
+Kategori: ${data.type}
 
-        showToast(SHARED_DB_URL ? "Önerin herkese açık akışta yayınlandı!" : "Önerin kaydedildi ve e-posta metni panoya kopyalandı!");
+Öneri / İstek:
+${data.message}`;
+        copyTextSafely(`Alıcı: ${CHANNEL_BRANDING.contactEmail}
+Konu: ${subject}
+
+${body}`);
+
         msgInput.value = "";
         updateCharCounter();
+        closeOtpModal();
+        showToast("✅ E-posta doğrulandı ve önerin yayınlandı! (30 gün koruma aktif)");
+        return true;
+      }
+
+      async function handleVerifyOtpAttempt() {
+        if (isVerifyingOtp) return;
+        if (!pendingOtpSession) {
+          setOtpFeedback("Aktif bir doğrulama kodu bulunamadı. Lütfen yeni kod isteyin.", false);
+          return;
+        }
+        if (Date.now() > pendingOtpSession.expiresAt) {
+          setOtpFeedback("Kodun süresi doldu. Aşağıdan yeni doğrulama kodu isteyin.", false);
+          return;
+        }
+
+        const entered = getEnteredOtpCode();
+        if (entered.length < 6) {
+          setOtpFeedback("Lütfen e-postana gelen 6 haneli kodun tamamını gir.", false);
+          const firstEmpty = otpDigitInputs.find((inp) => !inp.value);
+          if (firstEmpty) firstEmpty.focus();
+          return;
+        }
+
+        if (entered !== pendingOtpSession.code) {
+          pendingOtpSession.attemptsLeft -= 1;
+          if (otpAttemptsText) {
+            otpAttemptsText.textContent = `${Math.max(0, pendingOtpSession.attemptsLeft)} / 3`;
+          }
+          if (otpInputsWrap) {
+            otpInputsWrap.classList.remove("is-error");
+            void otpInputsWrap.offsetWidth;
+            otpInputsWrap.classList.add("is-error");
+          }
+
+          if (pendingOtpSession.attemptsLeft <= 0) {
+            pendingOtpSession = null;
+            clearOtpDigitBoxes(false);
+            setOtpFeedback("3 kez hatalı kod girildi. Güvenlik nedeniyle kod iptal edildi; yeni kod isteyin.", false);
+            if (resendOtpBtn) {
+              resendOtpBtn.disabled = false;
+              resendOtpBtn.textContent = "Yeni Kod Gönder";
+            }
+          } else {
+            setOtpFeedback(`Hatalı kod girdin! Kalan deneme hakkı: ${pendingOtpSession.attemptsLeft}`, false);
+            clearOtpDigitBoxes(true);
+          }
+          return;
+        }
+
+        isVerifyingOtp = true;
+        const defaultVerifyLabel = verifyOtpSubmitBtn ? verifyOtpSubmitBtn.textContent : "Doğrula ve Öneriyi Yayınla";
+        if (verifyOtpSubmitBtn) {
+          verifyOtpSubmitBtn.disabled = true;
+          verifyOtpSubmitBtn.textContent = "Doğrulanıyor ve Yayınlanıyor...";
+        }
+        setOtpFeedback("Kod onaylandı! Önerin yayınlanıyor...", true);
+
+        try {
+          const verifiedPayload = { ...pendingOtpSession };
+          pendingOtpSession = null;
+          await finalizeVerifiedSuggestion(verifiedPayload);
+        } catch (err) {
+          const errMsg = String((err && err.message) || "");
+          if (errMsg.includes("HTTP_401") || errMsg.includes("HTTP_403")) {
+            setOtpFeedback("⚠️ Veritabanı yazma izni kapalı (HTTP 401).", false);
+          } else {
+            setOtpFeedback("⚠️ Öneri kaydedilirken bağlantı hatası oluştu. Tekrar deneyin.", false);
+          }
+        } finally {
+          isVerifyingOtp = false;
+          if (verifyOtpSubmitBtn) {
+            verifyOtpSubmitBtn.disabled = false;
+            verifyOtpSubmitBtn.textContent = defaultVerifyLabel;
+          }
+        }
+      }
+
+      /* 6 Haneli OTP Kutu Klavye, Yapıştırma ve Otomatik İlerleme Davranışları */
+      otpDigitInputs.forEach((input, idx) => {
+        input.addEventListener("input", (e) => {
+          const digits = e.target.value.replace(/\D/g, "");
+          if (otpInputsWrap) otpInputsWrap.classList.remove("is-error");
+
+          if (digits.length > 1) {
+            for (let i = 0; i < otpDigitInputs.length; i++) {
+              const ch = digits[i] || "";
+              otpDigitInputs[i].value = ch;
+              otpDigitInputs[i].classList.toggle("is-filled", Boolean(ch));
+            }
+            const nextEmpty = otpDigitInputs.findIndex((inp) => !inp.value);
+            if (nextEmpty !== -1) {
+              otpDigitInputs[nextEmpty].focus();
+            } else {
+              otpDigitInputs[otpDigitInputs.length - 1].focus();
+              handleVerifyOtpAttempt();
+            }
+            return;
+          }
+
+          e.target.value = digits;
+          e.target.classList.toggle("is-filled", Boolean(digits));
+          if (digits && idx < otpDigitInputs.length - 1) {
+            otpDigitInputs[idx + 1].focus();
+          } else if (digits && getEnteredOtpCode().length === 6) {
+            handleVerifyOtpAttempt();
+          }
+        });
+
+        input.addEventListener("keydown", (e) => {
+          if (e.key === "Backspace") {
+            if (input.value) {
+              input.value = "";
+              input.classList.remove("is-filled");
+            } else if (idx > 0) {
+              otpDigitInputs[idx - 1].value = "";
+              otpDigitInputs[idx - 1].classList.remove("is-filled");
+              otpDigitInputs[idx - 1].focus();
+            }
+          } else if (e.key === "ArrowLeft" && idx > 0) {
+            e.preventDefault();
+            otpDigitInputs[idx - 1].focus();
+          } else if (e.key === "ArrowRight" && idx < otpDigitInputs.length - 1) {
+            e.preventDefault();
+            otpDigitInputs[idx + 1].focus();
+          } else if (e.key === "Enter") {
+            e.preventDefault();
+            handleVerifyOtpAttempt();
+          }
+        });
+
+        input.addEventListener("paste", (e) => {
+          e.preventDefault();
+          const pasted = (e.clipboardData || window.clipboardData).getData("text").replace(/\D/g, "").slice(0, 6);
+          if (!pasted) return;
+          if (otpInputsWrap) otpInputsWrap.classList.remove("is-error");
+          for (let i = 0; i < otpDigitInputs.length; i++) {
+            const ch = pasted[i] || "";
+            otpDigitInputs[i].value = ch;
+            otpDigitInputs[i].classList.toggle("is-filled", Boolean(ch));
+          }
+          if (pasted.length === 6) {
+            otpDigitInputs[5].focus();
+            handleVerifyOtpAttempt();
+          } else if (otpDigitInputs[pasted.length]) {
+            otpDigitInputs[pasted.length].focus();
+          }
+        });
+      });
+
+      if (verifyOtpSubmitBtn) {
+        verifyOtpSubmitBtn.addEventListener("click", handleVerifyOtpAttempt);
+      }
+
+      if (resendOtpBtn) {
+        resendOtpBtn.addEventListener("click", async () => {
+          const data = validateAndGetPayload();
+          if (!data) {
+            closeOtpModal();
+            return;
+          }
+          resendOtpBtn.disabled = true;
+          resendOtpBtn.textContent = "Gönderiliyor...";
+          try {
+            const newCode = generateSixDigitOtp();
+            await sendOtpEmail(data.email, newCode);
+            openOtpModal({
+              code: newCode,
+              email: data.email,
+              name: data.name,
+              type: data.type,
+              message: data.message,
+              expiresAt: Date.now() + OTP_EXPIRY_MS,
+              resendAvailableAt: Date.now() + OTP_RESEND_COOLDOWN_MS,
+              attemptsLeft: 3,
+              expiredNotified: false
+            });
+            showToast("Yeni 6 haneli doğrulama kodu e-postana gönderildi!");
+          } catch (err) {
+            setOtpFeedback("⚠️ Yeni kod gönderilemedi. Bağlantını kontrol edip tekrar dene.", false);
+            resendOtpBtn.disabled = false;
+            resendOtpBtn.textContent = "Kodu Tekrar Gönder";
+          }
+        });
+      }
+
+      document.addEventListener("click", (e) => {
+        if (e.target.closest("[data-close-otp]")) {
+          closeOtpModal();
+        }
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && otpModal && !otpModal.hidden) {
+          closeOtpModal();
+        }
+      });
+
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const data = validateAndGetPayload();
+        if (!data) return;
+
+        const defaultBtnLabel = submitBtn ? submitBtn.textContent : "Doğrulama Kodu Gönder";
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.textContent = "Kontrol Ediliyor...";
+        }
+
+        try {
+          if (SHARED_DB_URL) {
+            const preCheck = await preCheckServerIpAndEmailLock(data.email);
+            if (!preCheck.ok) {
+              syncDeviceLimitUI();
+              showToast(preCheck.userMessage);
+              return;
+            }
+          }
+
+          if (submitBtn) submitBtn.textContent = "Kod Gönderiliyor...";
+          const otpCode = generateSixDigitOtp();
+          await sendOtpEmail(data.email, otpCode);
+
+          openOtpModal({
+            code: otpCode,
+            email: data.email,
+            name: data.name,
+            type: data.type,
+            message: data.message,
+            expiresAt: Date.now() + OTP_EXPIRY_MS,
+            resendAvailableAt: Date.now() + OTP_RESEND_COOLDOWN_MS,
+            attemptsLeft: 3,
+            expiredNotified: false
+          });
+          showToast("6 haneli onay kodu e-posta adresine gönderildi!");
+        } catch (err) {
+          const errStr = String((err && (err.text || err.message)) || "");
+          if (errStr.includes("EMAILJS_NOT_LOADED")) {
+            showToast("⚠️ Doğrulama servisi yüklenemedi. Reklam engelleyiciyi kapatıp sayfayı yenileyin.");
+          } else {
+            showToast("⚠️ Doğrulama kodu gönderilemedi. E-posta adresini kontrol edip tekrar deneyin.");
+          }
+        } finally {
+          if (submitBtn) {
+            submitBtn.textContent = defaultBtnLabel;
+            syncDeviceLimitUI();
+          }
+        }
       });
 
       if (gmailBtn) {
@@ -4392,18 +4973,21 @@
           if (!data) return;
           if (SHARED_DB_URL) {
             try {
-              const lockResult = await claimServerIpAndEmailLock(data.email);
-              if (!lockResult.ok) {
+              const preCheck = await preCheckServerIpAndEmailLock(data.email);
+              if (!preCheck.ok) {
                 syncDeviceLimitUI();
-                showToast(lockResult.userMessage);
+                showToast(preCheck.userMessage);
                 return;
               }
-              serverIpLockState = computeLockFromTimestamp(Date.now(), "IP adresi (Gizli sekme korumalı)");
             } catch (e) {}
           }
-          recordDeviceSubmission();
           const subject = `[KalimeroTR ${data.type}] ${data.name || data.email}`;
-          const body = `Gönderen E-Posta: ${data.email}\nAd / Nick: ${data.name || "-"}\nKategori: ${data.type}\n\nÖneri / İstek:\n${data.message}`;
+          const body = `Gönderen E-Posta: ${data.email}
+Ad / Nick: ${data.name || "-"}
+Kategori: ${data.type}
+
+Öneri / İstek:
+${data.message}`;
           const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(CHANNEL_BRANDING.contactEmail)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
           window.open(gmailUrl, "_blank", "noopener,noreferrer");
         });
