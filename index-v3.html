@@ -1,0 +1,2102 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="light" data-view="comfortable" data-radius="rounded" data-glow="on" data-anim="on">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KalimeroTR | Resmi Oyun &amp; İçerik Kanalı</title>
+  <meta name="description" content="KalimeroTR resmi web sitesi. 2024 yılında kurulan; eFootball, CS2, Forza Horizon 5 ve League of Legends videoları ile YouTube Shorts içerikleri." />
+  <meta name="keywords" content="KalimeroTR, YouTube, oyun kanalı, eFootball, CS2, Forza Horizon 5, League of Legends, Valorant, Shorts" />
+  <meta name="author" content="KalimeroTR" />
+  <meta property="og:title" content="KalimeroTR | Resmi Oyun Kanalı" />
+  <meta property="og:description" content="FPS, Simülasyon, Yarış ve MOBA videoları, eğlenceli anlar ve YouTube Shorts içerikleri." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://kalimerotr.com.tr" />
+  <meta property="og:image" content="banner.png" />
+  <link rel="canonical" href="https://kalimerotr.com.tr" />
+  <link rel="icon" type="image/png" href="logo.png" />
+
+  <style>
+    :root,
+    [data-theme="light"] {
+      --bg-primary: #f4f7fb;
+      --bg-secondary: #ffffff;
+      --bg-card: #ffffff;
+      --bg-elevated: #eef3f9;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --accent: #0284c7;
+      --accent-secondary: #0ea5e9;
+      --accent-rgb: 2, 132, 199;
+      --border-color: rgba(15, 23, 42, 0.11);
+      --shadow-card: 0 6px 22px rgba(15, 23, 42, 0.06);
+      --shadow-glow: 0 10px 28px rgba(2, 132, 199, 0.16);
+      --btn-text-on-accent: #ffffff;
+      --header-bg: rgba(255, 255, 255, 0.9);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --section-pad: 3rem 0;
+      --card-pad: 1.35rem;
+      --transition: 0.24s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    [data-theme="cyber-neon"] {
+      --bg-primary: #070b14;
+      --bg-secondary: #0d1424;
+      --bg-card: #10182a;
+      --bg-elevated: #162138;
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --accent: #00f5d4;
+      --accent-secondary: #00bbf9;
+      --accent-rgb: 0, 245, 212;
+      --border-color: rgba(0, 245, 212, 0.22);
+      --shadow-card: 0 8px 24px rgba(0, 0, 0, 0.35);
+      --shadow-glow: 0 0 26px rgba(0, 245, 212, 0.25);
+      --btn-text-on-accent: #051018;
+      --header-bg: rgba(7, 11, 20, 0.88);
+    }
+
+    [data-theme="arena-gold"] {
+      --bg-primary: #0c0a09;
+      --bg-secondary: #171412;
+      --bg-card: #1c1917;
+      --bg-elevated: #292524;
+      --text-primary: #fafaf9;
+      --text-secondary: #a8a29e;
+      --text-muted: #78716c;
+      --accent: #f59e0b;
+      --accent-secondary: #fbbf24;
+      --accent-rgb: 245, 158, 11;
+      --border-color: rgba(245, 158, 11, 0.25);
+      --shadow-card: 0 8px 24px rgba(0, 0, 0, 0.35);
+      --shadow-glow: 0 0 26px rgba(245, 158, 11, 0.24);
+      --btn-text-on-accent: #0c0a09;
+      --header-bg: rgba(12, 10, 9, 0.88);
+    }
+
+    [data-theme="synthwave"] {
+      --bg-primary: #0d0618;
+      --bg-secondary: #160b28;
+      --bg-card: #1d0f34;
+      --bg-elevated: #2b164c;
+      --text-primary: #fdf4ff;
+      --text-secondary: #d8b4fe;
+      --text-muted: #a855f7;
+      --accent: #f72585;
+      --accent-secondary: #b5179e;
+      --accent-rgb: 247, 37, 133;
+      --border-color: rgba(247, 37, 133, 0.28);
+      --shadow-card: 0 8px 24px rgba(0, 0, 0, 0.35);
+      --shadow-glow: 0 0 26px rgba(247, 37, 133, 0.28);
+      --btn-text-on-accent: #ffffff;
+      --header-bg: rgba(13, 6, 24, 0.88);
+    }
+
+    [data-theme="matrix-pro"] {
+      --bg-primary: #040d07;
+      --bg-secondary: #091a0f;
+      --bg-card: #0c1f13;
+      --bg-elevated: #122e1c;
+      --text-primary: #ecfdf5;
+      --text-secondary: #6ee7b7;
+      --text-muted: #34d399;
+      --accent: #10b981;
+      --accent-secondary: #34d399;
+      --accent-rgb: 16, 185, 129;
+      --border-color: rgba(16, 185, 129, 0.25);
+      --shadow-card: 0 8px 24px rgba(0, 0, 0, 0.35);
+      --shadow-glow: 0 0 26px rgba(16, 185, 129, 0.24);
+      --btn-text-on-accent: #040d07;
+      --header-bg: rgba(4, 13, 7, 0.88);
+    }
+
+    [data-radius="sharp"] {
+      --radius-lg: 4px;
+      --radius-md: 4px;
+      --radius-sm: 3px;
+    }
+
+    [data-view="compact"] {
+      --section-pad: 1.9rem 0;
+      --card-pad: 0.95rem;
+    }
+
+    [data-glow="off"] {
+      --shadow-glow: none !important;
+    }
+
+    [data-anim="off"] *,
+    [data-anim="off"] *::before,
+    [data-anim="off"] *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.6;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 1.15rem;
+    }
+
+    /* SessionStorage Kontrollü Intro */
+    #intro-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: var(--bg-primary);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.85rem;
+      transition: opacity 0.35s ease, visibility 0.35s ease;
+    }
+
+    #intro-overlay.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .intro-logo-wrap {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      border: 2px solid var(--accent);
+      box-shadow: var(--shadow-glow);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg-secondary);
+      font-weight: 900;
+      font-size: 1.35rem;
+      color: var(--accent);
+    }
+
+    .intro-logo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .intro-title {
+      font-size: 1.55rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+    }
+
+    .intro-title span {
+      color: var(--accent);
+    }
+
+    .intro-bar {
+      width: 165px;
+      height: 4px;
+      background: rgba(var(--accent-rgb), 0.18);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .intro-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-secondary));
+      animation: loadBar 0.85s ease forwards;
+    }
+
+    .intro-skip {
+      margin-top: 0.25rem;
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      padding: 0.32rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-card);
+    }
+
+    @keyframes loadBar {
+      to { width: 100%; }
+    }
+
+    /* Üst Menü */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--header-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 62px;
+      gap: 0.75rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: 0.02em;
+      flex-shrink: 0;
+    }
+
+    .brand-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 2px solid var(--accent);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg-elevated);
+      font-weight: 800;
+      color: var(--accent);
+      font-size: 0.85rem;
+    }
+
+    .brand-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .brand span {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.15rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      height: 36px;
+      padding: 0 0.72rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      font-size: 0.84rem;
+      font-weight: 600;
+      transition: var(--transition);
+    }
+
+    .icon-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .mobile-menu-btn {
+      display: none;
+    }
+
+    /* Özelleştirme Paneli */
+    .customizer-panel {
+      display: none;
+      background: var(--bg-secondary);
+      border-bottom: 1px solid var(--border-color);
+      padding: 0.95rem 0;
+    }
+
+    .customizer-panel.open {
+      display: block;
+    }
+
+    .customizer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 0.9rem;
+    }
+
+    .cust-group {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 0.75rem 0.9rem;
+    }
+
+    .cust-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-secondary);
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+
+    .theme-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .theme-pill {
+      padding: 0.32rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      border: 1px solid var(--border-color);
+      background: var(--bg-secondary);
+      color: var(--text-secondary);
+      transition: var(--transition);
+    }
+
+    .theme-pill.active,
+    .theme-pill:hover {
+      background: var(--accent);
+      color: var(--btn-text-on-accent);
+      border-color: var(--accent);
+      font-weight: 700;
+    }
+
+    .toggle-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .toggle-chip {
+      padding: 0.34rem 0.62rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.78rem;
+      font-weight: 600;
+      border: 1px solid var(--border-color);
+      background: var(--bg-secondary);
+      color: var(--text-primary);
+    }
+
+    .toggle-chip.active {
+      border-color: var(--accent);
+      background: rgba(var(--accent-rgb), 0.14);
+      color: var(--accent);
+    }
+
+    /* Hero & Banner */
+    .hero {
+      padding: 1.35rem 0 2rem;
+    }
+
+    .banner-card {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+      background: var(--bg-card);
+      box-shadow: var(--shadow-card);
+    }
+
+    .banner-media {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 4.2;
+      min-height: 150px;
+      max-height: 245px;
+      background: linear-gradient(125deg, #07192d 0%, #0b395c 52%, #0284c7 100%);
+      overflow: hidden;
+    }
+
+    .banner-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .banner-fallback {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 1rem;
+      background:
+        radial-gradient(circle at 25% 30%, rgba(14, 165, 233, 0.35), transparent 55%),
+        linear-gradient(125deg, #061324, #0d2b49);
+    }
+
+    .banner-fallback h2 {
+      font-size: clamp(1.4rem, 4vw, 2.15rem);
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      color: #ffffff;
+    }
+
+    .banner-fallback p {
+      color: #7dd3fc;
+      font-weight: 600;
+      font-size: 0.88rem;
+      margin-top: 0.25rem;
+    }
+
+    .hero-body {
+      padding: 1.25rem 1.4rem 1.5rem;
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 1.4rem;
+      align-items: center;
+    }
+
+    .channel-header-row {
+      display: flex;
+      align-items: center;
+      gap: 0.95rem;
+    }
+
+    .hero-avatar {
+      width: 74px;
+      height: 74px;
+      border-radius: 50%;
+      border: 3px solid var(--accent);
+      overflow: hidden;
+      background: var(--bg-elevated);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+      font-weight: 900;
+      color: var(--accent);
+      box-shadow: var(--shadow-glow);
+    }
+
+    .hero-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .channel-title-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .channel-title-row h1 {
+      font-size: 1.65rem;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .stat-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.22rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: rgba(var(--accent-rgb), 0.12);
+      border: 1px solid var(--border-color);
+      color: var(--accent);
+    }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      animation: blinkDot 1.4s infinite;
+    }
+
+    @keyframes blinkDot {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.35; }
+    }
+
+    .channel-handle {
+      color: var(--text-secondary);
+      font-size: 0.86rem;
+      margin-top: 0.2rem;
+    }
+
+    .channel-bio {
+      margin-top: 0.85rem;
+      color: var(--text-secondary);
+      font-size: 0.93rem;
+      max-width: 540px;
+    }
+
+    .hero-cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-top: 1rem;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.42rem;
+      padding: 0.62rem 1.15rem;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, var(--accent), var(--accent-secondary));
+      color: var(--btn-text-on-accent);
+      font-weight: 800;
+      font-size: 0.88rem;
+      transition: var(--transition);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-glow);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.42rem;
+      padding: 0.62rem 1.05rem;
+      border-radius: var(--radius-md);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      font-weight: 700;
+      font-size: 0.88rem;
+      transition: var(--transition);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* En Son Video Vitrini (eFootball) */
+    .featured-box {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 0.95rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .featured-tag {
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+    }
+
+    .featured-thumb {
+      position: relative;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      aspect-ratio: 16 / 9;
+      background: linear-gradient(135deg, #092238, #0f4c75);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--border-color);
+      padding: 1rem;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .featured-game-pill {
+      display: inline-block;
+      padding: 0.24rem 0.65rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      margin-bottom: 0.45rem;
+    }
+
+    .featured-thumb h3 {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.35;
+    }
+
+    .featured-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      font-size: 0.83rem;
+      color: var(--text-secondary);
+    }
+
+    /* Bölümler */
+    section {
+      padding: var(--section-pad);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .section-kicker {
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 0.18rem;
+    }
+
+    .section-title {
+      font-size: 1.45rem;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+
+    .strip-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .arrow-btn {
+      width: 35px;
+      height: 35px;
+      border-radius: 50%;
+      border: 1px solid var(--border-color);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.1rem;
+      transition: var(--transition);
+    }
+
+    .arrow-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Yatay Şeritler */
+    .horizontal-strip {
+      display: flex;
+      gap: 1rem;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      padding-bottom: 0.7rem;
+      scrollbar-width: thin;
+      scrollbar-color: var(--accent) transparent;
+    }
+
+    .horizontal-strip::-webkit-scrollbar {
+      height: 6px;
+    }
+
+    .horizontal-strip::-webkit-scrollbar-thumb {
+      background: var(--accent);
+      border-radius: 999px;
+    }
+
+    .video-card {
+      flex: 0 0 285px;
+      scroll-snap-align: start;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-card);
+      transition: var(--transition);
+      cursor: pointer;
+    }
+
+    .video-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+      box-shadow: var(--shadow-glow);
+    }
+
+    .video-thumb {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      background: linear-gradient(135deg, #0f172a, #1e3a5f);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .video-cat-badge {
+      position: absolute;
+      top: 0.55rem;
+      left: 0.55rem;
+      padding: 0.2rem 0.52rem;
+      border-radius: 6px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      background: rgba(15, 23, 42, 0.85);
+      color: #ffffff;
+    }
+
+    .video-play-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: var(--btn-text-on-accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 0.95rem;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+    }
+
+    .video-body {
+      padding: 0.9rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex: 1;
+      gap: 0.55rem;
+    }
+
+    .video-title {
+      font-size: 0.94rem;
+      font-weight: 700;
+      line-height: 1.38;
+    }
+
+    .video-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+    }
+
+    .video-watch-link {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    /* Dikey Shorts Şeridi */
+    .shorts-card {
+      flex: 0 0 198px;
+      scroll-snap-align: start;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+      transition: var(--transition);
+      cursor: pointer;
+    }
+
+    .shorts-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+      box-shadow: var(--shadow-glow);
+    }
+
+    .shorts-thumb {
+      position: relative;
+      aspect-ratio: 9 / 16;
+      background: linear-gradient(160deg, #0b192c 0%, #163252 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 0.8rem;
+    }
+
+    .shorts-pill {
+      align-self: flex-start;
+      padding: 0.2rem 0.52rem;
+      border-radius: 6px;
+      font-size: 0.68rem;
+      font-weight: 800;
+      background: #ef4444;
+      color: #ffffff;
+    }
+
+    .shorts-center-play {
+      align-self: center;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: var(--btn-text-on-accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 0.95rem;
+    }
+
+    .shorts-caption {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.35;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.75);
+    }
+
+    /* Kanal Evreni */
+    .universe-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+    }
+
+    .universe-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: var(--card-pad);
+      box-shadow: var(--shadow-card);
+      transition: var(--transition);
+    }
+
+    .universe-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-3px);
+    }
+
+    .universe-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-sm);
+      background: rgba(var(--accent-rgb), 0.13);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .universe-card h3 {
+      font-size: 1.04rem;
+      font-weight: 800;
+      margin-bottom: 0.35rem;
+    }
+
+    .universe-card p {
+      font-size: 0.87rem;
+      color: var(--text-secondary);
+      margin-bottom: 0.75rem;
+    }
+
+    .game-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+
+    .game-tag {
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 0.2rem 0.52rem;
+      border-radius: 6px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-color);
+    }
+
+    .guest-box {
+      margin-top: 1.15rem;
+      background: var(--bg-card);
+      border: 1px dashed var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.15rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+    }
+
+    .guest-box h4 {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--accent);
+      margin-bottom: 0.15rem;
+    }
+
+    .guest-box p {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    /* Hakkımda */
+    .info-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: var(--card-pad);
+      box-shadow: var(--shadow-card);
+    }
+
+    .info-card h3 {
+      font-size: 1.12rem;
+      font-weight: 800;
+      margin-bottom: 0.7rem;
+      color: var(--accent);
+    }
+
+    .info-card p {
+      color: var(--text-secondary);
+      font-size: 0.93rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .info-card p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* SSS Accordion */
+    .faq-list {
+      display: grid;
+      gap: 0.7rem;
+    }
+
+    .faq-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+    }
+
+    .faq-question {
+      width: 100%;
+      padding: 0.95rem 1.15rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      text-align: left;
+      font-weight: 700;
+      font-size: 0.94rem;
+    }
+
+    .faq-question:hover {
+      color: var(--accent);
+    }
+
+    .faq-icon {
+      color: var(--accent);
+      font-weight: 900;
+      font-size: 1.15rem;
+      transition: transform 0.2s ease;
+    }
+
+    .faq-item.open .faq-icon {
+      transform: rotate(45deg);
+    }
+
+    .faq-answer {
+      display: none;
+      padding: 0.75rem 1.15rem 1rem;
+      color: var(--text-secondary);
+      font-size: 0.89rem;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .faq-item.open .faq-answer {
+      display: block;
+    }
+
+    /* Öneri & İletişim */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.85fr;
+      gap: 1.15rem;
+    }
+
+    .form-group {
+      margin-bottom: 0.8rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 0.32rem;
+      color: var(--text-secondary);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 0.65rem 0.85rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    .form-control:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(var(--accent-rgb), 0.15);
+    }
+
+    textarea.form-control {
+      min-height: 100px;
+      resize: vertical;
+    }
+
+    .email-copy-box {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 0.7rem 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin: 0.85rem 0;
+      word-break: break-all;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    /* Video Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 900;
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 560px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-glow);
+    }
+
+    .modal-header {
+      padding: 0.9rem 1.15rem;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .modal-header h3 {
+      font-size: 1rem;
+      font-weight: 800;
+    }
+
+    .modal-close {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--bg-elevated);
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-body {
+      padding: 1.15rem;
+    }
+
+    .modal-preview {
+      aspect-ratio: 16 / 9;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, #07192d, #0f4c75);
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 1.25rem;
+      gap: 0.65rem;
+      margin-bottom: 1rem;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    /* Toast */
+    #toast {
+      position: fixed;
+      bottom: 1.15rem;
+      right: 1.15rem;
+      z-index: 999;
+      background: var(--bg-card);
+      border: 1px solid var(--accent);
+      color: var(--text-primary);
+      padding: 0.7rem 1.05rem;
+      border-radius: var(--radius-md);
+      font-size: 0.86rem;
+      font-weight: 700;
+      box-shadow: var(--shadow-glow);
+      opacity: 0;
+      transform: translateY(14px);
+      pointer-events: none;
+      transition: 0.25s ease;
+    }
+
+    #toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    footer {
+      border-top: 1px solid var(--border-color);
+      padding: 1.5rem 0;
+      margin-top: 1.5rem;
+      background: var(--bg-secondary);
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    @media (max-width: 860px) {
+      .hero-body,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 62px;
+        left: 0;
+        right: 0;
+        background: var(--bg-secondary);
+        border-bottom: 1px solid var(--border-color);
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 1rem 1.25rem;
+        gap: 0.85rem;
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .icon-btn span.btn-text {
+        display: none;
+      }
+
+      .hero-body {
+        padding: 1rem 1rem 1.25rem;
+      }
+
+      .channel-title-row h1 {
+        font-size: 1.4rem;
+      }
+
+      .video-card {
+        flex: 0 0 255px;
+      }
+
+      .shorts-card {
+        flex: 0 0 176px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- SessionStorage Kontrollü Intro -->
+  <div id="intro-overlay" aria-hidden="true">
+    <div class="intro-logo-wrap">
+      <img data-asset="logo" src="logo.png" alt="KalimeroTR Logo" />
+    </div>
+    <div class="intro-title">Kalimero<span>TR</span></div>
+    <div class="intro-bar"><div class="intro-bar-fill"></div></div>
+    <button type="button" class="intro-skip" onclick="closeIntro()">Geç</button>
+  </div>
+
+  <!-- Üst Menü -->
+  <header>
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <div class="brand-avatar">
+          <img data-asset="logo" src="logo.png" alt="KalimeroTR" />
+        </div>
+        <div>Kalimero<span>TR</span></div>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#videolar" onclick="closeMobileMenu()">Videolar</a>
+        <a href="#shorts" onclick="closeMobileMenu()">Shorts</a>
+        <a href="#evren" onclick="closeMobileMenu()">Kanal Evreni</a>
+        <a href="#hakkimda" onclick="closeMobileMenu()">Hakkımda</a>
+        <a href="#sss" onclick="closeMobileMenu()">SSS</a>
+        <a href="#iletisim" onclick="closeMobileMenu()">İletişim</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn" title="Aydınlık / Koyu Mod" onclick="toggleQuickLightDark()">
+          🌓 <span class="btn-text">Mod</span>
+        </button>
+        <button type="button" class="icon-btn" title="Tema ve Görünüm Ayarları" onclick="toggleCustomizer()">
+          🎨 <span class="btn-text">Tema</span>
+        </button>
+        <button type="button" class="icon-btn mobile-menu-btn" aria-label="Menü" onclick="toggleMobileMenu()">
+          ☰
+        </button>
+      </div>
+    </div>
+
+    <!-- Tema & Görünüm Ayarları -->
+    <div class="customizer-panel" id="customizerPanel">
+      <div class="container customizer-grid">
+        <div class="cust-group">
+          <span class="cust-label">Tema Seçimi (5 Tema)</span>
+          <div class="theme-pills" id="themePills">
+            <button type="button" class="theme-pill active" data-set-theme="light">Aydınlık</button>
+            <button type="button" class="theme-pill" data-set-theme="cyber-neon">Cyber Neon</button>
+            <button type="button" class="theme-pill" data-set-theme="arena-gold">Arena Gold</button>
+            <button type="button" class="theme-pill" data-set-theme="synthwave">Synthwave</button>
+            <button type="button" class="theme-pill" data-set-theme="matrix-pro">Matrix Pro</button>
+          </div>
+        </div>
+
+        <div class="cust-group">
+          <span class="cust-label">Köşe Stili &amp; Görünüm</span>
+          <div class="toggle-row">
+            <button type="button" class="toggle-chip active" id="btnRadiusMode" onclick="toggleRadiusMode()">Köşeler: Yumuşak</button>
+            <button type="button" class="toggle-chip active" id="btnViewMode" onclick="toggleViewMode()">Görünüm: Geniş</button>
+            <button type="button" class="toggle-chip active" id="btnGlowMode" onclick="toggleGlowMode()">Parlama: Açık</button>
+            <button type="button" class="toggle-chip active" id="btnAnimMode" onclick="toggleAnimMode()">Animasyon: Açık</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero & En Son Video (eFootball) -->
+    <section class="hero">
+      <div class="container">
+        <div class="banner-card">
+          <div class="banner-media">
+            <img data-asset="banner" src="banner.png" alt="KalimeroTR Banner" />
+            <div class="banner-fallback" id="bannerFallback" style="display:none;">
+              <h2>KALİMEROTR</h2>
+              <p>Eğlenceli Oynanış • Komik Anlar • YouTube Shorts</p>
+            </div>
+          </div>
+
+          <div class="hero-body">
+            <div>
+              <div class="channel-header-row">
+                <div class="hero-avatar">
+                  <img data-asset="logo" src="logo.png" alt="KalimeroTR Profil" />
+                </div>
+                <div>
+                  <div class="channel-title-row">
+                    <h1>KalimeroTR</h1>
+                    <span class="stat-badge">
+                      <span class="live-dot"></span>
+                      <span id="liveSubCount">32</span> Abone
+                    </span>
+                    <span class="stat-badge">5.600+ İzlenme</span>
+                  </div>
+                  <div class="channel-handle">@KalimeroTR • Kuruluş: 2024 • kalimerotr.com.tr</div>
+                </div>
+              </div>
+
+              <p class="channel-bio">
+                2024 yılında kurulan <strong>KalimeroTR</strong>; simülasyon, FPS, yarış ve MOBA türlerinde keyifli oynanış videoları, komik anlar ve tempolu YouTube Shorts içerikleri sunar.
+              </p>
+
+              <div class="hero-cta-group">
+                <a href="https://youtube.com/@KalimeroTR?sub_confirmation=1" target="_blank" rel="noopener noreferrer" class="btn-primary">
+                  ▶ YouTube'a Abone Ol
+                </a>
+                <a href="#videolar" class="btn-secondary">
+                  🎬 Son Videolar
+                </a>
+                <a href="#iletisim" class="btn-secondary">
+                  💡 Öneri Gönder
+                </a>
+              </div>
+            </div>
+
+            <!-- En Son Video (eFootball) -->
+            <div class="featured-box">
+              <div class="featured-tag">⚡ En Son Yüklenen İçerik</div>
+              <div class="featured-thumb" onclick="openVideoModal(0)">
+                <span class="featured-game-pill">SİMÜLASYON • eFOOTBALL</span>
+                <h3>eFootball Maç Özeti &amp; Kritik Goller | KalimeroTR</h3>
+              </div>
+              <div class="featured-meta">
+                <span>KalimeroTR YouTube Kanalında Yayında</span>
+                <button type="button" class="video-watch-link" onclick="openVideoModal(0)">
+                  İncele &amp; İzle →
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Son Videolar -->
+    <section id="videolar">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">İçerik Vitrini</div>
+            <h2 class="section-title">Son Videolar</h2>
+          </div>
+
+          <div class="strip-controls">
+            <div class="scroll-arrows">
+              <button type="button" class="arrow-btn" aria-label="Sola kaydır" onclick="scrollStrip('videoStrip', -300)">‹</button>
+              <button type="button" class="arrow-btn" aria-label="Sağa kaydır" onclick="scrollStrip('videoStrip', 300)">›</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="horizontal-strip" id="videoStrip"></div>
+      </div>
+    </section>
+
+    <!-- YouTube Shorts -->
+    <section id="shorts">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Kısa &amp; Eğlenceli</div>
+            <h2 class="section-title">YouTube Shorts</h2>
+          </div>
+
+          <div class="strip-controls">
+            <a href="https://youtube.com/@KalimeroTR/shorts" target="_blank" rel="noopener noreferrer" class="btn-secondary">
+              Tüm Shorts'lar →
+            </a>
+            <div class="scroll-arrows">
+              <button type="button" class="arrow-btn" aria-label="Sola kaydır" onclick="scrollStrip('shortsStrip', -220)">‹</button>
+              <button type="button" class="arrow-btn" aria-label="Sağa kaydır" onclick="scrollStrip('shortsStrip', 220)">›</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="horizontal-strip" id="shortsStrip"></div>
+      </div>
+    </section>
+
+    <!-- Kanal Evreni -->
+    <section id="evren">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Oyun Kategorileri</div>
+            <h2 class="section-title">Kanal Evreni</h2>
+          </div>
+        </div>
+
+        <div class="universe-grid">
+          <div class="universe-card">
+            <div class="universe-icon">⚽</div>
+            <h3>Simülasyon &amp; Spor</h3>
+            <p>Rekabetçi online maçlar, kadro kurulumları ve son dakika golleri.</p>
+            <div class="game-tags">
+              <span class="game-tag">eFootball</span>
+              <span class="game-tag">EA FC 26</span>
+              <span class="game-tag">Minecraft</span>
+            </div>
+          </div>
+
+          <div class="universe-card">
+            <div class="universe-icon">🎯</div>
+            <h3>FPS &amp; Rekabetçi</h3>
+            <p>Yüksek tempolu rauntlar, kritik clutch anları ve eğlenceli takım diyalogları.</p>
+            <div class="game-tags">
+              <span class="game-tag">Counter-Strike 2</span>
+              <span class="game-tag">Valorant</span>
+            </div>
+          </div>
+
+          <div class="universe-card">
+            <div class="universe-icon">🏎️</div>
+            <h3>Yarış &amp; Hız</h3>
+            <p>Açık dünya sürüşleri, modifiye denemeleri ve pist mücadeleleri.</p>
+            <div class="game-tags">
+              <span class="game-tag">Forza Horizon 5</span>
+              <span class="game-tag">Forza Horizon 4</span>
+              <span class="game-tag">F1 2020</span>
+              <span class="game-tag">Rocket League</span>
+            </div>
+          </div>
+
+          <div class="universe-card">
+            <div class="universe-icon">⚔️</div>
+            <h3>MOBA &amp; Strateji</h3>
+            <p>Orman rotasyonları, ani baskınlar ve takım savaşlarından öne çıkan kesitler.</p>
+            <div class="game-tags">
+              <span class="game-tag">League of Legends</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="guest-box">
+          <div>
+            <h4>🤝 Konuk Olunan &amp; Ortak İçerikler</h4>
+            <p>KalimeroTR ana kanal videoları dışında ortak oyun oturumlarında yer alınan içerikler ayrı listelenir.</p>
+          </div>
+          <a href="https://youtube.com/@KalimeroTR" target="_blank" rel="noopener noreferrer" class="btn-secondary">
+            YouTube Kanalına Git
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Hakkımda -->
+    <section id="hakkimda">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Kanal Hikâyesi</div>
+            <h2 class="section-title">Hakkımda</h2>
+          </div>
+        </div>
+
+        <div class="info-card">
+          <h3>KalimeroTR Nedir?</h3>
+          <p>
+            <strong>KalimeroTR</strong>, 2024 yılında oyun oynarken yaşanan eğlenceli anları, rekabetçi maç özetlerini ve tempolu kısa kesitleri paylaşmak amacıyla kurulan bir oyun ve eğlence kanalıdır.
+          </p>
+          <p>
+            Başta <strong>eFootball</strong>, <strong>Counter-Strike 2</strong>, <strong>Forza Horizon 5</strong> ve <strong>League of Legends</strong> olmak üzere farklı türlerde içerikler üretilerek izleyenlere samimi, doğal ve keyifli bir seyir deneyimi sunulmaktadır.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sıkça Sorulan Sorular -->
+    <section id="sss">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Merak Edilenler</div>
+            <h2 class="section-title">Sıkça Sorulan Sorular</h2>
+          </div>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item open">
+            <button type="button" class="faq-question" onclick="toggleFaq(this)">
+              <span>Kanalda hangi tür oyun videoları paylaşılıyor?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              Başta eFootball, Counter-Strike 2, Forza Horizon 5 ve League of Legends olmak üzere simülasyon, FPS, yarış ve MOBA türlerinde oynanış videoları, komik anlar ve YouTube Shorts içerikleri paylaşılıyor.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" onclick="toggleFaq(this)">
+              <span>Yeni videolar ve Shorts ne sıklıkla yayınlanıyor?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              Haftalık oyun oturumlarından çıkan en iyi maçlar ve eğlenceli anlar düzenli olarak kurgulanıp hem uzun video hem de Shorts formatında kanala yüklenmektedir.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" onclick="toggleFaq(this)">
+              <span>Hikâyeli oyun serileri gelecek mi?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              Evet, rekabetçi ve spor oyunlarının yanında topluluktan gelen oyun önerilerine göre seçilen hikâyeli oyun serileri de yayın planına dahil edilmektedir.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" onclick="toggleFaq(this)">
+              <span>Oyun önerisi veya iş birliği için nasıl iletişime geçebilirim?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              Aşağıdaki Öneri &amp; İletişim formu üzerinden doğrudan mesaj hazırlayabilir ya da <strong>yigitcanbicer.reklam@gmail.com</strong> adresini tek tıkla kopyalayarak e-posta gönderebilirsiniz.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- E-posta Tabanlı Öneri & İletişim -->
+    <section id="iletisim">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Topluluk &amp; İletişim</div>
+            <h2 class="section-title">Öneri &amp; İletişim</h2>
+          </div>
+        </div>
+
+        <div class="contact-grid">
+          <div class="info-card">
+            <h3>E-posta ile Öneri Gönder</h3>
+            <form id="suggestionForm" onsubmit="handleSuggestionSubmit(event)">
+              <div class="form-group">
+                <label for="senderName">Adınız / Takma Adınız</label>
+                <input type="text" id="senderName" class="form-control" placeholder="Örn: Ahmet / Oyuncu35" required />
+              </div>
+
+              <div class="form-group">
+                <label for="suggestionTopic">Konu</label>
+                <select id="suggestionTopic" class="form-control">
+                  <option value="Oyun Önerisi">Oyun Önerisi</option>
+                  <option value="Video / Shorts Fikri">Video / Shorts Fikri</option>
+                  <option value="İş Birliği & Reklam">İş Birliği &amp; Reklam</option>
+                  <option value="Genel İstek / Görüş">Genel İstek / Görüş</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="suggestionMessage">Öneriniz / Mesajınız</label>
+                <textarea id="suggestionMessage" class="form-control" placeholder="Kanalda görmek istediğiniz oyunu veya video fikrini yazın..." required></textarea>
+              </div>
+
+              <button type="submit" class="btn-primary">
+                ✉️ E-posta Uygulamasında Aç
+              </button>
+            </form>
+          </div>
+
+          <div class="info-card">
+            <h3>Resmi İletişim Adresi</h3>
+            <p>
+              Reklam, iş birliği ve doğrudan mesajlarınız için resmi kanal e-posta adresini tek tıkla kopyalayabilirsiniz:
+            </p>
+
+            <div class="email-copy-box">
+              <span>yigitcanbicer.reklam@gmail.com</span>
+              <button type="button" class="btn-primary" style="padding:0.4rem 0.75rem; font-size:0.8rem;" onclick="copyEmail()">
+                Kopyala
+              </button>
+            </div>
+
+            <div style="margin-top: 1rem;">
+              <a href="https://youtube.com/@KalimeroTR" target="_blank" rel="noopener noreferrer" class="btn-secondary">
+                ▶ YouTube (@KalimeroTR)
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Video & Shorts Önizleme Modalı -->
+  <div class="modal-backdrop" id="videoModal" onclick="if(event.target===this) closeVideoModal()">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="modalTitle">Video Detayı</h3>
+        <button type="button" class="modal-close" aria-label="Kapat" onclick="closeVideoModal()">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-preview">
+          <span class="featured-game-pill" id="modalBadge">KATEGORİ</span>
+          <h4 id="modalHeading" style="font-size:1.1rem; font-weight:800;">Başlık</h4>
+          <p id="modalDesc" style="font-size:0.85rem; opacity:0.88;">KalimeroTR YouTube kanalında yayında.</p>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn-secondary" onclick="closeVideoModal()">Kapat</button>
+          <a id="modalYoutubeBtn" href="https://youtube.com/@KalimeroTR" target="_blank" rel="noopener noreferrer" class="btn-primary">
+            ▶ YouTube'da İzle
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>© 2024–2026 <strong>KalimeroTR</strong> (kalimerotr.com.tr) • Tüm Hakları Saklıdır.</div>
+      <a href="#top" class="video-watch-link">Yukarı Dön ↑</a>
+    </div>
+  </footer>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const CONTACT_EMAIL = "yigitcanbicer.reklam@gmail.com";
+
+    // Akıllı görsel fallback (logo.png / banner.png için farklı uzantı ve büyük-küçük harf desteği)
+    (function setupAssetFallbacks() {
+      const logoCandidates = ["logo.png", "Logo.png", "logo.jpg", "logo.jpeg", "logo.webp", "assets/logo.png", "images/logo.png"];
+      const bannerCandidates = ["banner.png", "Banner.png", "banner.jpg", "banner.jpeg", "banner.webp", "assets/banner.png", "images/banner.png"];
+
+      document.querySelectorAll('img[data-asset="logo"]').forEach(img => {
+        let idx = 0;
+        img.onerror = function() {
+          idx++;
+          if (idx < logoCandidates.length) {
+            this.src = logoCandidates[idx];
+          } else {
+            this.style.display = "none";
+            if (this.parentElement) this.parentElement.textContent = "KTR";
+          }
+        };
+      });
+
+      document.querySelectorAll('img[data-asset="banner"]').forEach(img => {
+        let idx = 0;
+        img.onerror = function() {
+          idx++;
+          if (idx < bannerCandidates.length) {
+            this.src = bannerCandidates[idx];
+          } else {
+            this.style.display = "none";
+            const fb = document.getElementById("bannerFallback");
+            if (fb) fb.style.display = "flex";
+          }
+        };
+      });
+    })();
+
+    const channelVideos = [
+      {
+        title: "eFootball Maç Özeti & Kritik Goller | KalimeroTR",
+        category: "Simülasyon",
+        tag: "eFootball",
+        date: "En Yeni Video",
+        desc: "eFootball maçından öne çıkan goller, kritik pozisyonlar ve maç sonu heyecanı.",
+        url: "https://youtube.com/@KalimeroTR/videos"
+      },
+      {
+        title: "Counter-Strike 2 Rekabetçi Komik Anlar & Clutch Kesitleri",
+        category: "FPS",
+        tag: "CS2",
+        date: "FPS",
+        desc: "CS2 rekabetçi maçlarından eğlenceli takım anları ve kritik rauntlar.",
+        url: "https://youtube.com/@KalimeroTR/videos"
+      },
+      {
+        title: "Forza Horizon 5 Serbest Sürüş & Hız Denemeleri",
+        category: "Yarış",
+        tag: "Forza Horizon 5",
+        date: "Yarış",
+        desc: "Açık dünyada yüksek hız denemeleri ve keyifli sürüş kesitleri.",
+        url: "https://youtube.com/@KalimeroTR/videos"
+      },
+      {
+        title: "League of Legends Orman Baskınları & Takım Savaşları",
+        category: "MOBA",
+        tag: "LoL",
+        date: "MOBA",
+        desc: "Sihirdar Vadisi'nde ani baskınlar ve takım savaşlarından öne çıkan anlar.",
+        url: "https://youtube.com/@KalimeroTR/videos"
+      },
+      {
+        title: "Valorant Dereceli Maç Öne Çıkan Vuruşlar",
+        category: "FPS",
+        tag: "Valorant",
+        date: "FPS",
+        desc: "Dereceli karşılaşmalardan hızlı vuruşlar ve eğlenceli kesitler.",
+        url: "https://youtube.com/@KalimeroTR/videos"
+      },
+      {
+        title: "EA FC 26 Online Maç Heyecanı",
+        category: "Simülasyon",
+        tag: "EA FC 26",
+        date: "Spor",
+        desc: "EA FC 26 sahasında tempolu mücadeleler ve goller.",
+        url: "https://youtube.com/@KalimeroTR/videos"
+      }
+    ];
+
+    const channelShorts = [
+      {
+        title: "eFootball 90+4 Son Saniye Golü!",
+        game: "eFootball",
+        desc: "Uzatma dakikalarında gelen galibiyet golü.",
+        url: "https://youtube.com/@KalimeroTR/shorts"
+      },
+      {
+        title: "CS2 Tek Mermi Flick Vuruşu",
+        game: "Counter-Strike 2",
+        desc: "Refleks vuruşuyla alınan kritik raunt.",
+        url: "https://youtube.com/@KalimeroTR/shorts"
+      },
+      {
+        title: "Forza Horizon 5 Viraj Drift Kontrolü",
+        game: "Forza Horizon 5",
+        desc: "Keskin virajda tam gaz drift geçişi.",
+        url: "https://youtube.com/@KalimeroTR/shorts"
+      },
+      {
+        title: "Valorant Ace Anı & Takım Tepkisi",
+        game: "Valorant",
+        desc: "Tek rauntta beş rakip ve takımın anlık tepkisi.",
+        url: "https://youtube.com/@KalimeroTR/shorts"
+      },
+      {
+        title: "LoL Ejder Çalma Operasyonu",
+        game: "League of Legends",
+        desc: "Son saniyede çarp ile çalınan ejder.",
+        url: "https://youtube.com/@KalimeroTR/shorts"
+      }
+    ];
+
+    // SessionStorage kontrollü giriş animasyonu
+    function closeIntro() {
+      const overlay = document.getElementById("intro-overlay");
+      if (overlay) overlay.classList.add("hidden");
+      try {
+        sessionStorage.setItem("ktr_intro_seen", "1");
+      } catch (e) {}
+    }
+
+    (function initIntro() {
+      try {
+        if (sessionStorage.getItem("ktr_intro_seen") === "1") {
+          const overlay = document.getElementById("intro-overlay");
+          if (overlay) overlay.style.display = "none";
+          return;
+        }
+      } catch (e) {}
+      setTimeout(closeIntro, 1000);
+    })();
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.remove("show");
+      }, 2800);
+    }
+
+    // Varsayılan tema: Aydınlık ("light")
+    const prefs = {
+      theme: localStorage.getItem("ktr_theme") || "light",
+      radius: localStorage.getItem("ktr_radius") || "rounded",
+      view: localStorage.getItem("ktr_view") || "comfortable",
+      glow: localStorage.getItem("ktr_glow") || "on",
+      anim: localStorage.getItem("ktr_anim") || "on"
+    };
+
+    function applyPreferences() {
+      document.documentElement.setAttribute("data-theme", prefs.theme);
+      document.documentElement.setAttribute("data-radius", prefs.radius);
+      document.documentElement.setAttribute("data-view", prefs.view);
+      document.documentElement.setAttribute("data-glow", prefs.glow);
+      document.documentElement.setAttribute("data-anim", prefs.anim);
+
+      document.querySelectorAll("#themePills .theme-pill").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.setTheme === prefs.theme);
+      });
+
+      const btnRadius = document.getElementById("btnRadiusMode");
+      const btnView = document.getElementById("btnViewMode");
+      const btnGlow = document.getElementById("btnGlowMode");
+      const btnAnim = document.getElementById("btnAnimMode");
+
+      if (btnRadius) {
+        btnRadius.textContent = prefs.radius === "sharp" ? "Köşeler: Keskin" : "Köşeler: Yumuşak";
+        btnRadius.classList.toggle("active", prefs.radius === "rounded");
+      }
+      if (btnView) {
+        btnView.textContent = prefs.view === "compact" ? "Görünüm: Kompakt" : "Görünüm: Geniş";
+        btnView.classList.toggle("active", prefs.view === "comfortable");
+      }
+      if (btnGlow) {
+        btnGlow.textContent = prefs.glow === "on" ? "Parlama: Açık" : "Parlama: Kapalı";
+        btnGlow.classList.toggle("active", prefs.glow === "on");
+      }
+      if (btnAnim) {
+        btnAnim.textContent = prefs.anim === "on" ? "Animasyon: Açık" : "Animasyon: Kapalı";
+        btnAnim.classList.toggle("active", prefs.anim === "on");
+      }
+    }
+
+    document.querySelectorAll("#themePills .theme-pill").forEach(btn => {
+      btn.addEventListener("click", () => {
+        prefs.theme = btn.dataset.setTheme;
+        localStorage.setItem("ktr_theme", prefs.theme);
+        applyPreferences();
+      });
+    });
+
+    function toggleQuickLightDark() {
+      prefs.theme = prefs.theme === "light" ? "cyber-neon" : "light";
+      localStorage.setItem("ktr_theme", prefs.theme);
+      applyPreferences();
+      showToast(prefs.theme === "light" ? "Aydınlık tema aktif" : "Koyu tema aktif");
+    }
+
+    function toggleRadiusMode() {
+      prefs.radius = prefs.radius === "rounded" ? "sharp" : "rounded";
+      localStorage.setItem("ktr_radius", prefs.radius);
+      applyPreferences();
+    }
+
+    function toggleViewMode() {
+      prefs.view = prefs.view === "comfortable" ? "compact" : "comfortable";
+      localStorage.setItem("ktr_view", prefs.view);
+      applyPreferences();
+    }
+
+    function toggleGlowMode() {
+      prefs.glow = prefs.glow === "on" ? "off" : "on";
+      localStorage.setItem("ktr_glow", prefs.glow);
+      applyPreferences();
+    }
+
+    function toggleAnimMode() {
+      prefs.anim = prefs.anim === "on" ? "off" : "on";
+      localStorage.setItem("ktr_anim", prefs.anim);
+      applyPreferences();
+    }
+
+    function toggleCustomizer() {
+      document.getElementById("customizerPanel").classList.toggle("open");
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById("navLinks").classList.toggle("open");
+    }
+
+    function closeMobileMenu() {
+      document.getElementById("navLinks").classList.remove("open");
+    }
+
+    function initLiveSubCounter() {
+      const el = document.getElementById("liveSubCount");
+      if (!el) return;
+      const target = 32;
+      let current = 0;
+      const timer = setInterval(() => {
+        current += 2;
+        if (current >= target) {
+          current = target;
+          clearInterval(timer);
+        }
+        el.textContent = current;
+      }, 35);
+    }
+
+    function renderVideos() {
+      const strip = document.getElementById("videoStrip");
+      if (!strip) return;
+      strip.innerHTML = channelVideos.map((video, i) => `
+        <article class="video-card" onclick="openVideoModal(${i})">
+          <div class="video-thumb">
+            <span class="video-cat-badge">${video.category} • ${video.tag}</span>
+            <div class="video-play-icon">▶</div>
+          </div>
+          <div class="video-body">
+            <h3 class="video-title">${video.title}</h3>
+            <div class="video-footer">
+              <span>${video.date}</span>
+              <span class="video-watch-link">İzle →</span>
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function renderShorts() {
+      const strip = document.getElementById("shortsStrip");
+      if (!strip) return;
+      strip.innerHTML = channelShorts.map((item, i) => `
+        <article class="shorts-card" onclick="openShortModal(${i})">
+          <div class="shorts-thumb">
+            <span class="shorts-pill">SHORTS • ${item.game}</span>
+            <div class="shorts-center-play">▶</div>
+            <div class="shorts-caption">${item.title}</div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function openVideoModal(index) {
+      const item = channelVideos[index];
+      if (!item) return;
+      document.getElementById("modalTitle").textContent = "Video Önizleme";
+      document.getElementById("modalBadge").textContent = `${item.category.toUpperCase()} • ${item.tag.toUpperCase()}`;
+      document.getElementById("modalHeading").textContent = item.title;
+      document.getElementById("modalDesc").textContent = item.desc;
+      document.getElementById("modalYoutubeBtn").href = item.url;
+      document.getElementById("videoModal").classList.add("open");
+    }
+
+    function openShortModal(index) {
+      const item = channelShorts[index];
+      if (!item) return;
+      document.getElementById("modalTitle").textContent = "YouTube Shorts Önizleme";
+      document.getElementById("modalBadge").textContent = `SHORTS • ${item.game.toUpperCase()}`;
+      document.getElementById("modalHeading").textContent = item.title;
+      document.getElementById("modalDesc").textContent = item.desc;
+      document.getElementById("modalYoutubeBtn").href = item.url;
+      document.getElementById("videoModal").classList.add("open");
+    }
+
+    function closeVideoModal() {
+      document.getElementById("videoModal").classList.remove("open");
+    }
+
+    function scrollStrip(id, amount) {
+      const el = document.getElementById(id);
+      if (el) el.scrollBy({ left: amount, behavior: "smooth" });
+    }
+
+    function toggleFaq(btn) {
+      const item = btn.closest(".faq-item");
+      if (item) item.classList.toggle("open");
+    }
+
+    function copyEmail() {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(CONTACT_EMAIL).then(() => {
+          showToast("E-posta kopyalandı: " + CONTACT_EMAIL);
+        }).catch(() => fallbackCopyEmail());
+      } else {
+        fallbackCopyEmail();
+      }
+    }
+
+    function fallbackCopyEmail() {
+      const temp = document.createElement("input");
+      temp.value = CONTACT_EMAIL;
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand("copy");
+      document.body.removeChild(temp);
+      showToast("E-posta adresi kopyalandı!");
+    }
+
+    function handleSuggestionSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById("senderName").value.trim();
+      const topic = document.getElementById("suggestionTopic").value;
+      const msg = document.getElementById("suggestionMessage").value.trim();
+
+      const subject = encodeURIComponent(`[KalimeroTR Web - ${topic}] ${name}`);
+      const body = encodeURIComponent(`Gönderen: ${name}
+Konu: ${topic}
+
+Mesaj:
+${msg}`);
+
+      window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
+      showToast("E-posta taslağı hazırlandı!");
+    }
+
+    applyPreferences();
+    initLiveSubCounter();
+    renderVideos();
+    renderShorts();
+  </script>
+</body>
+</html>
