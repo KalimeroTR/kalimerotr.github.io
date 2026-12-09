@@ -290,6 +290,22 @@
       pointer-events: none;
     }
 
+    @keyframes splashFailSafe {
+      0%, 82% {
+        opacity: 1;
+        visibility: visible;
+      }
+      100% {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+      }
+    }
+
+    .splash-screen {
+      animation: splashFailSafe 1.6s ease forwards;
+    }
+
     .splash-logo-box {
       display: flex;
       align-items: center;
@@ -637,14 +653,27 @@
 
     .mobile-toggle {
       display: none;
-      width: 34px;
-      height: 34px;
-      border-radius: var(--r-md);
-      border: 1px solid var(--border);
-      background: var(--bg-card);
+      height: 36px;
+      padding: 0 0.72rem;
+      gap: 0.38rem;
+      border-radius: var(--r-pill);
+      border: 1px solid var(--border-accent);
+      background: rgba(var(--accent-rgb), 0.14);
       color: var(--text-main);
+      font-size: 0.8rem;
+      font-weight: 700;
       align-items: center;
       justify-content: center;
+      white-space: nowrap;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.22);
+      transition: background 0.18s ease, border-color 0.18s ease;
+    }
+
+    .mobile-toggle:hover,
+    .mobile-toggle[aria-expanded="true"] {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: var(--accent);
     }
 
     main {
@@ -1681,9 +1710,16 @@
         right: 0;
         flex-direction: column;
         align-items: stretch;
-        padding: 0.75rem 1.1rem;
+        gap: 0.25rem;
+        padding: 0.85rem 1.1rem 1rem;
         background: var(--bg-card-solid);
-        border-bottom: 1px solid var(--border);
+        border-bottom: 1px solid var(--border-accent);
+        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+      }
+      .nav-links a {
+        padding: 0.62rem 0.85rem;
+        border: 1px solid var(--border);
+        background: rgba(var(--accent-rgb), 0.04);
       }
       .nav-links.is-open {
         display: flex;
@@ -1697,13 +1733,22 @@
       }
     }
 
+    @media (max-width: 768px) {
+      .nav-sub-btn {
+        display: none;
+      }
+      .theme-btn {
+        height: 36px;
+        padding: 0 0.72rem;
+      }
+      .theme-btn__text {
+        display: inline;
+      }
+    }
+
     @media (max-width: 600px) {
       .form-row-2 {
         grid-template-columns: 1fr;
-      }
-      .nav-sub-btn span,
-      .theme-btn__text {
-        display: none;
       }
       .channel-hub__avatar-wrap {
         margin-top: -28px;
@@ -1733,8 +1778,17 @@
     </div>
     <p class="splash-subtitle">OYUN • EĞLENCE • REKABET</p>
     <div class="splash-progress"><div class="splash-progress__fill"></div></div>
-    <button type="button" class="splash-skip" id="splashSkipBtn">Siteye Gir</button>
+    <button type="button" class="splash-skip" id="splashSkipBtn" onclick="var s=document.getElementById('splashScreen');if(s){s.classList.add('is-hidden');s.style.display='none';}">Siteye Gir</button>
   </div>
+  <script>
+    setTimeout(function () {
+      var s = document.getElementById("splashScreen");
+      if (s) {
+        s.classList.add("is-hidden");
+        s.style.display = "none";
+      }
+    }, 900);
+  </script>
 
   <header class="navbar">
     <div class="container navbar__inner">
@@ -1748,6 +1802,7 @@
       <nav class="nav-links" id="navLinks" aria-label="Ana Menü">
         <a href="#anasayfa" class="is-active">Ana Sayfa</a>
         <a href="#videolar">Son Videolar</a>
+        <a href="#konuk-videolar">Konuk Olduklarım</a>
         <a href="#shorts">Shorts</a>
         <a href="#icerik">Kanal İçeriği</a>
         <a href="#oneriler">Öneri &amp; İstek</a>
@@ -1760,7 +1815,7 @@
         <div class="theme-wrapper" id="themeWrapper">
           <button type="button" class="theme-btn" id="themeToggleBtn" aria-haspopup="true" aria-expanded="false" aria-controls="themeDropdown">
             <span class="theme-btn__dot" aria-hidden="true"></span>
-            <span class="theme-btn__text" id="activeThemeLabel">Görünüm</span>
+            <span class="theme-btn__text" id="activeThemeLabel">Tema</span>
           </button>
 
           <div class="theme-dropdown" id="themeDropdown" hidden="">
@@ -1804,7 +1859,10 @@
           <span>Abone Ol</span>
         </a>
 
-        <button type="button" class="mobile-toggle" id="mobileMenuBtn" aria-label="Menüyü Aç/Kapat" aria-expanded="false">☰</button>
+        <button type="button" class="mobile-toggle" id="mobileMenuBtn" aria-label="Menüyü Aç/Kapat" aria-expanded="false">
+          <span aria-hidden="true">☰</span>
+          <span>Menü</span>
+        </button>
       </div>
     </div>
   </header>
@@ -1888,6 +1946,25 @@
       </div>
     </section>
 
+    <section class="section reveal" id="konuk-videolar">
+      <div class="container">
+        <div class="section-head section-head--flex">
+          <div>
+            <p class="eyebrow"><span class="eyebrow__dot"></span> ORTAK YAYIN &amp; ETİKETLENEN İÇERİKLER</p>
+            <h2 class="section-title">Konuk Olduğum Videolar</h2>
+            <p class="section-desc">Başka kanallarda yer aldığım ve başlığında <strong style="color:var(--accent);">@KalimeroTR</strong> olarak etiketlendiğim videolar.</p>
+          </div>
+
+          <div class="carousel-arrows">
+            <button type="button" class="arrow-btn" id="guestPrevBtn" aria-label="Önceki Konuk Videoları">‹</button>
+            <button type="button" class="arrow-btn" id="guestNextBtn" aria-label="Sonraki Konuk Videoları">›</button>
+          </div>
+        </div>
+
+        <div class="videos-track" id="guestVideosTrack"></div>
+      </div>
+    </section>
+
     <section class="section reveal" id="shorts">
       <div class="container">
         <div class="section-head section-head--flex">
@@ -1909,32 +1986,32 @@
     <section class="section reveal" id="icerik">
       <div class="container">
         <div class="section-head">
-          <p class="eyebrow"><span class="eyebrow__dot"></span> 4 ANA OYUN TÜRÜ</p>
+          <p class="eyebrow"><span class="eyebrow__dot"></span> ANA OYUN TÜRLERİ</p>
           <h2 class="section-title">Kanal İçeriği</h2>
         </div>
 
         <div class="universe-grid">
           <article class="tilt-card universe-card">
             <div class="universe-card__icon">🎯</div>
-            <h3>1. FPS</h3>
+            <h3>FPS</h3>
             <div class="universe-card__games">Counter-Strike 2 (CS2), Valorant</div>
             <p>Rekabetçi maçlar, yüksek tempo vuruş anları ve müzikli editler.</p>
           </article>
           <article class="tilt-card universe-card">
             <div class="universe-card__icon">⚽</div>
-            <h3>2. Simülasyon</h3>
+            <h3>Simülasyon</h3>
             <div class="universe-card__games">EA FC 26, eFootball, Minecraft</div>
             <p>Futbol rekabeti, paket açılımları ve eğlenceli simülasyon deneyimleri.</p>
           </article>
           <article class="tilt-card universe-card">
             <div class="universe-card__icon">🏎️</div>
-            <h3>3. Yarış</h3>
+            <h3>Yarış</h3>
             <div class="universe-card__games">Forza Horizon 4/5, F1 2020, Rocket League</div>
             <p>Yüksek hız, pist mücadeleleri ve en iyi oyun anları.</p>
           </article>
           <article class="tilt-card universe-card">
             <div class="universe-card__icon">⚔️</div>
-            <h3>4. MOBA</h3>
+            <h3>MOBA</h3>
             <div class="universe-card__games">League of Legends</div>
             <p>Orman (Jungle) oynanışı, takım savaşları ve kaos dolu maçlar.</p>
           </article>
@@ -2007,13 +2084,15 @@
 
         <div class="about-layout">
           <div class="tilt-card about-bio">
-            <h3>KalimeroTR Kanal Hikâyesi</h3>
+            <h3>Merhaba, Ben Yiğitcan!</h3>
             <p>
-              KalimeroTR, rekabetçi oyun heyecanını samimi sohbet atmosferi ve ritimli video kurgusuyla birleştiren
-              bir YouTube oyun kanalıdır. Amacım izleyen herkese arkadaş ortamında oyun gecesindeymiş gibi doğal bir deneyim sunmak.
+              Herkese merhaba arkadaşlar ben Yiğitcan ve bu kanal benim oyun dünyamda yaşadığım iyi kötü tüm videoların bulunduğu yer!
             </p>
             <p>
-              Her videoda maç içindeki eğlenceli anlara, beklenmedik geri dönüşlere ve müziğe tam oturan dinamik geçişlere odaklanıyorum.
+              Bu kanalda tek bir oyuna bağlı kalmadan; yeri geldiğinde oyunlarda yakaladığım en komik ve eğlenceli anları, detaylı oynanış videolarını, yeri geldiğinde ise tamamen sizler için hazırladığım özel ve planlı içerikleri paylaşıyorum.
+            </p>
+            <p>
+              Amacım, farklı oyun türleriyle izlerken keyif alacağınız, bol kahkahalı ve eğlenceli içerikler sunmak.
             </p>
           </div>
 
@@ -2063,7 +2142,7 @@
           </div>
           <div style="display:flex; gap:0.6rem; flex-wrap:wrap;">
             <button type="button" class="btn btn--primary" id="copyEmailBtn"><span id="copyEmailLabel">E-Postayı Kopyala</span></button>
-            <a href="#oneriler" class="btn btn--ghost">Öneri &amp; İstek Yaz</a>
+            <a href="mailto:yigitcanbicer.reklam@gmail.com?subject=KalimeroTR%20%C4%B0leti%C5%9Fim%20%2F%20%C4%B0%C5%9F%20Birli%C4%9Fi" class="btn btn--ghost" id="sendDirectMailBtn">Mail Gönder ✉</a>
           </div>
         </div>
       </div>
@@ -2082,6 +2161,7 @@
       <div class="footer__links">
         <a href="#anasayfa">Ana Sayfa</a>
         <a href="#videolar">Son Videolar</a>
+        <a href="#konuk-videolar">Konuk Olduklarım</a>
         <a href="#shorts">Shorts</a>
         <a href="#icerik">Kanal İçeriği</a>
         <a href="#oneriler">Öneri &amp; İstek</a>
@@ -2113,6 +2193,11 @@
   <div class="toast" id="toastBox" role="status" aria-live="polite"></div>
 
   <script>
+    setTimeout(function () {
+      var s = document.getElementById("splashScreen");
+      if (s) s.classList.add("is-hidden");
+    }, 1400);
+
     const CHANNEL_BRANDING = {
       handle: '@KalimeroTR',
       channelUrl: 'https://www.youtube.com/@KalimeroTR',
@@ -2122,26 +2207,6 @@
     };
 
     const BASE_CHANNEL_VIDEOS = [
-      {
-        videoInput: "https://www.youtube.com/watch?v=E2ZjepdUZTI",
-        title: "İLK DEFA EDİTÖRÜMLE OYNADIM!! (DOMİNE ETTİK) @KalimeroTR",
-        uploadDate: "2026-12-06",
-        dateLabel: "6 Aralık 2026",
-        duration: "14:18",
-        category: "FPS",
-        isShort: false,
-        description: "Counter-Strike 2 maçında editörle birlikte yüksek tempolu ve eğlenceli rekabet anları."
-      },
-      {
-        videoInput: "https://www.youtube.com/watch?v=90pPdTFWDng",
-        title: "İZLEYİCİMLE BERABER HİLELİ CS2 OYNADIK!",
-        uploadDate: "2026-11-29",
-        dateLabel: "29 Kasım 2026",
-        duration: "12:44",
-        category: "FPS",
-        isShort: false,
-        description: "İzleyiciyle birlikte girilen kaotik ve bol kahkahalı Counter-Strike 2 karşılaşması."
-      },
       {
         videoInput: "https://www.youtube.com/watch?v=0a0_Dh5_WI4",
         title: "BU KADAR BOŞ YAPILAN MAÇ GÖRMEDİNİZ!! | eFootball 2027",
@@ -2181,6 +2246,19 @@
         category: "MOBA",
         isShort: false,
         description: "Yanlış baskınlar, kaos dolu takım savaşları ve kahkaha garantili LoL Orman macerası."
+      }
+    ];
+
+    const GUEST_APPEARANCE_VIDEOS = [
+      {
+        videoInput: "https://www.youtube.com/watch?v=E2ZjepdUZTI",
+        title: "İLK DEFA EDİTÖRÜMLE OYNADIM!! (DOMİNE ETTİK) @KalimeroTR",
+        channelName: "erikdali cek",
+        uploadDate: "2026-12-06",
+        dateLabel: "6 Aralık 2026",
+        duration: "14:18",
+        category: "FPS",
+        description: "erikdali cek kanalında başlığında @KalimeroTR etiketiyle yayınlanan Counter-Strike 2 ortak videosu."
       }
     ];
 
@@ -2278,6 +2356,7 @@
       initLiveSubCounter();
       initDailyVideoAutoSync();
       renderVideos("Tümü");
+      renderGuestVideos();
       renderShorts();
       initVideoFilters();
       initHorizontalCarousels();
@@ -2662,10 +2741,16 @@
     }
 
     function initDailyVideoAutoSync() {
-      const CACHE_KEY = "kalimerotr_daily_videos_v1";
-      const DATE_KEY = "kalimerotr_daily_sync_date";
+      const CACHE_KEY = "kalimerotr_daily_videos_v2";
+      const DATE_KEY = "kalimerotr_daily_sync_date_v2";
       const statusEl = document.getElementById("dailySyncStatus");
       const forceBtn = document.getElementById("forceSyncVideosBtn");
+      const excludedIds = new Set([
+        "90pPdTFWDng",
+        ...GUEST_APPEARANCE_VIDEOS.map((g) => parseYouTubeVideo(g.videoInput).id)
+      ]);
+
+      try { localStorage.removeItem("kalimerotr_daily_videos_v1"); } catch (e) {}
 
       const todayStr = new Date().toISOString().slice(0, 10);
       const todayFormatted = new Date().toLocaleDateString("tr-TR");
@@ -2673,7 +2758,8 @@
       try {
         const cachedVideos = JSON.parse(localStorage.getItem(CACHE_KEY) || "null");
         if (Array.isArray(cachedVideos) && cachedVideos.length > 0) {
-          activeVideosStore = [...cachedVideos, ...BASE_CHANNEL_VIDEOS];
+          const cleanCached = cachedVideos.filter((v) => v && v.id && !excludedIds.has(v.id));
+          activeVideosStore = [...cleanCached, ...BASE_CHANNEL_VIDEOS];
         }
       } catch (e) {}
 
@@ -2739,7 +2825,9 @@
               isShort,
               description: rawDesc ? rawDesc.slice(0, 130) : "KalimeroTR kanalında yayınlanan yeni oynanış videosu."
             };
-          }).filter((item) => item.id && !item.isShort);
+          }).filter((item) => {
+            return item.id && !item.isShort && !excludedIds.has(item.id);
+          });
 
           if (fetchedItems.length > 0) {
             activeVideosStore = [...fetchedItems, ...BASE_CHANNEL_VIDEOS];
@@ -2838,6 +2926,63 @@
       });
     }
 
+    function renderGuestVideos() {
+      const track = document.getElementById("guestVideosTrack");
+      if (!track) return;
+
+      const taggedGuestVideos = GUEST_APPEARANCE_VIDEOS
+        .map((item) => {
+          const parsed = parseYouTubeVideo(item.videoInput || item.id || item.url);
+          return {
+            ...item,
+            id: parsed.id,
+            url: item.url || parsed.watchUrl
+          };
+        })
+        .filter((v) => v.id && /@kalimerotr/i.test(v.title));
+
+      if (!taggedGuestVideos.length) {
+        track.innerHTML = `
+          <div class="tilt-card video-card" style="flex: 1 1 100%; padding: 1.25rem; text-align: center;">
+            <h3 style="font-size:0.98rem; margin-bottom: 0.25rem;">Henüz etiketlenen konuk video bulunmuyor</h3>
+            <p style="color: var(--text-muted); font-size: 0.82rem;">Başlığında @KalimeroTR etiketi yer alan ortak videolar burada listelenir.</p>
+          </div>
+        `;
+        return;
+      }
+
+      track.innerHTML = taggedGuestVideos.map((video) => {
+        const thumbUrl = `https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`;
+        const safeTitle = video.title.replace(/"/g, "&quot;");
+        const channelLabel = video.channelName ? ` • ${video.channelName}` : "";
+
+        return `
+          <article class="tilt-card video-card">
+            <div class="video-card__thumb" data-open-video="${video.id}" data-video-title="${safeTitle}">
+              <img src="${thumbUrl}" alt="${safeTitle}" loading="lazy" />
+              <span class="video-card__dur">${video.duration}</span>
+              <div class="video-card__play" aria-hidden="true">
+                <div class="video-card__play-icon">▶</div>
+              </div>
+            </div>
+            <div class="video-card__body">
+              <span class="video-card__cat">KONUK VİDEO${channelLabel}</span>
+              <h3 class="video-card__title">${video.title}</h3>
+              <p class="video-card__desc">${video.description}</p>
+              <div class="video-card__footer">
+                <button type="button" class="video-card__action" data-open-video="${video.id}" data-video-title="${safeTitle}">
+                  ▶ Sitede İzle
+                </button>
+                <a href="${video.url}" target="_blank" rel="noopener noreferrer" class="video-card__yt">
+                  YouTube ↗
+                </a>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
     function renderShorts() {
       const track = document.getElementById("shortsTrack");
       if (!track) return;
@@ -2876,6 +3021,7 @@
       }
 
       bindTrackControls("videosTrack", "videosPrevBtn", "videosNextBtn", 320);
+      bindTrackControls("guestVideosTrack", "guestPrevBtn", "guestNextBtn", 320);
       bindTrackControls("shortsTrack", "shortsPrevBtn", "shortsNextBtn", 240);
     }
 
