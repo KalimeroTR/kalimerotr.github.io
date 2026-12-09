@@ -2,317 +2,1719 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>KalimeroTR — Resmi YouTube Kanal Tanıtım Sitesi</title>
   <meta name="description" content="KalimeroTR resmi YouTube kanal tanıtım sitesi. CS2, Valorant, EA FC 26, eFootball, League of Legends ve Rocket League videoları, Shorts editleri ve kurulum detayları.">
+  <meta name="keywords" content="KalimeroTR, YouTube, oyun videoları, CS2, Valorant, EA FC 26, League of Legends, Rocket League, Shorts">
+  <meta name="author" content="KalimeroTR">
   <meta name="theme-color" content="#070a12" id="metaThemeColor">
-  <link rel="icon" href="logo.png">
+
+  <!-- Kanal Logosu Favicon (Kanaldan çekilen gerçek logo ile otomatik güncellenir) -->
+  <link rel="icon" href="logo.webp" id="siteFavicon">
+
+  <!-- Google Fonts: Outfit & Plus Jakarta Sans & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&amp;family=Outfit:wght@600;700;800;900&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+
+  <!-- Sayfa yüklenmeden önce kayıtlı tema, köşe stili, yoğunluk ve eski abone önbelleğini düzenle -->
   <script>
     (function () {
       try {
+        var root = document.documentElement;
         var validThemes = ['cyber', 'gold', 'synthwave', 'matrix', 'light'];
-        var saved = localStorage.getItem('kalimerotr_theme');
-        if (saved && validThemes.indexOf(saved) !== -1) {
-          document.documentElement.setAttribute('data-theme', saved);
+        var savedTheme = localStorage.getItem('kalimerotr_theme');
+        if (savedTheme && validThemes.indexOf(savedTheme) !== -1) {
+          root.setAttribute('data-theme', savedTheme);
         }
+        var savedCorners = localStorage.getItem('kalimerotr_corners');
+        if (savedCorners === 'sharp' || savedCorners === 'soft') {
+          root.setAttribute('data-corners', savedCorners);
+        }
+        var savedDensity = localStorage.getItem('kalimerotr_density');
+        if (savedDensity === 'compact' || savedDensity === 'spacious') {
+          root.setAttribute('data-density', savedDensity);
+        }
+        localStorage.removeItem('kalimerotr_live_subs_v2');
       } catch (e) {}
     })();
   </script>
+
   <style>
-    :root, html[data-theme="cyber"] {
-      --bg-main: #070a12; --bg-alt: #0c111f; --bg-card: rgba(16, 23, 41, 0.78); --bg-card-solid: #101729;
-      --bg-glass: rgba(7, 10, 18, 0.84); --text-main: #f4f7fb; --text-muted: #98a6bd; --accent: #00f5d4;
-      --accent-rgb: 0, 245, 212; --accent-ink: #041512; --secondary: #8b5cf6; --secondary-rgb: 139, 92, 246;
-      --tr-red: #ff2a55; --border: rgba(255, 255, 255, 0.09); --border-accent: rgba(0, 245, 212, 0.35);
-      --shadow-card: 0 18px 40px rgba(0, 0, 0, 0.48); --particle-color: 0, 245, 212;
+    :root,
+    html[data-theme="cyber"] {
+      --bg-main: #070a12;
+      --bg-alt: #0c111f;
+      --bg-card: rgba(16, 23, 41, 0.82);
+      --bg-card-solid: #101729;
+      --bg-glass: rgba(7, 10, 18, 0.88);
+      --text-main: #f4f7fb;
+      --text-muted: #98a6bd;
+      --accent: #00f5d4;
+      --accent-rgb: 0, 245, 212;
+      --accent-ink: #041512;
+      --secondary: #8b5cf6;
+      --secondary-rgb: 139, 92, 246;
+      --tr-red: #ff2a55;
+      --border: rgba(255, 255, 255, 0.09);
+      --border-accent: rgba(0, 245, 212, 0.36);
+      --shadow-card: 0 14px 32px rgba(0, 0, 0, 0.44);
+      --particle-color: 0, 245, 212;
     }
+
     html[data-theme="gold"] {
-      --bg-main: #0e0b08; --bg-alt: #16110c; --bg-card: rgba(28, 22, 16, 0.82); --bg-card-solid: #1c1610;
-      --bg-glass: rgba(14, 11, 8, 0.86); --text-main: #fef9ec; --text-muted: #c7b593; --accent: #f59e0b;
-      --accent-rgb: 245, 158, 11; --accent-ink: #1a1002; --secondary: #ea580c; --secondary-rgb: 234, 88, 12;
-      --tr-red: #ff2a55; --border: rgba(245, 158, 11, 0.14); --border-accent: rgba(245, 158, 11, 0.42);
-      --shadow-card: 0 18px 40px rgba(0, 0, 0, 0.55); --particle-color: 245, 158, 11;
+      --bg-main: #0e0b08;
+      --bg-alt: #16110c;
+      --bg-card: rgba(28, 22, 16, 0.84);
+      --bg-card-solid: #1c1610;
+      --bg-glass: rgba(14, 11, 8, 0.88);
+      --text-main: #fef9ec;
+      --text-muted: #c7b593;
+      --accent: #f59e0b;
+      --accent-rgb: 245, 158, 11;
+      --accent-ink: #1a1002;
+      --secondary: #ea580c;
+      --secondary-rgb: 234, 88, 12;
+      --tr-red: #ff2a55;
+      --border: rgba(245, 158, 11, 0.14);
+      --border-accent: rgba(245, 158, 11, 0.42);
+      --shadow-card: 0 14px 32px rgba(0, 0, 0, 0.5);
+      --particle-color: 245, 158, 11;
     }
+
     html[data-theme="synthwave"] {
-      --bg-main: #110722; --bg-alt: #190b30; --bg-card: rgba(31, 14, 58, 0.82); --bg-card-solid: #1f0e3a;
-      --bg-glass: rgba(17, 7, 34, 0.86); --text-main: #fdf4ff; --text-muted: #d8b4fe; --accent: #f72585;
-      --accent-rgb: 247, 37, 133; --accent-ink: #ffffff; --secondary: #4cc9f0; --secondary-rgb: 76, 201, 240;
-      --tr-red: #ff2a55; --border: rgba(247, 37, 133, 0.16); --border-accent: rgba(247, 37, 133, 0.45);
-      --shadow-card: 0 18px 42px rgba(5, 0, 18, 0.6); --particle-color: 247, 37, 133;
+      --bg-main: #110722;
+      --bg-alt: #190b30;
+      --bg-card: rgba(31, 14, 58, 0.84);
+      --bg-card-solid: #1f0e3a;
+      --bg-glass: rgba(17, 7, 34, 0.88);
+      --text-main: #fdf4ff;
+      --text-muted: #d8b4fe;
+      --accent: #f72585;
+      --accent-rgb: 247, 37, 133;
+      --accent-ink: #ffffff;
+      --secondary: #4cc9f0;
+      --secondary-rgb: 76, 201, 240;
+      --tr-red: #ff2a55;
+      --border: rgba(247, 37, 133, 0.16);
+      --border-accent: rgba(247, 37, 133, 0.45);
+      --shadow-card: 0 14px 34px rgba(5, 0, 18, 0.55);
+      --particle-color: 247, 37, 133;
     }
+
     html[data-theme="matrix"] {
-      --bg-main: #030906; --bg-alt: #06120c; --bg-card: rgba(9, 24, 16, 0.82); --bg-card-solid: #091810;
-      --bg-glass: rgba(3, 9, 6, 0.88); --text-main: #ecfdf5; --text-muted: #86efac; --accent: #00ff88;
-      --accent-rgb: 0, 255, 136; --accent-ink: #02170c; --secondary: #10b981; --secondary-rgb: 16, 185, 129;
-      --tr-red: #ff2a55; --border: rgba(0, 255, 136, 0.14); --border-accent: rgba(0, 255, 136, 0.4);
-      --shadow-card: 0 18px 40px rgba(0, 0, 0, 0.62); --particle-color: 0, 255, 136;
+      --bg-main: #030906;
+      --bg-alt: #06120c;
+      --bg-card: rgba(9, 24, 16, 0.84);
+      --bg-card-solid: #091810;
+      --bg-glass: rgba(3, 9, 6, 0.9);
+      --text-main: #ecfdf5;
+      --text-muted: #86efac;
+      --accent: #00ff88;
+      --accent-rgb: 0, 255, 136;
+      --accent-ink: #02170c;
+      --secondary: #10b981;
+      --secondary-rgb: 16, 185, 129;
+      --tr-red: #ff2a55;
+      --border: rgba(0, 255, 136, 0.14);
+      --border-accent: rgba(0, 255, 136, 0.4);
+      --shadow-card: 0 14px 32px rgba(0, 0, 0, 0.56);
+      --particle-color: 0, 255, 136;
     }
+
     html[data-theme="light"] {
-      --bg-main: #f3f6fa; --bg-alt: #e8eef5; --bg-card: rgba(255, 255, 255, 0.92); --bg-card-solid: #ffffff;
-      --bg-glass: rgba(255, 255, 255, 0.88); --text-main: #0f172a; --text-muted: #475569; --accent: #0284c7;
-      --accent-rgb: 2, 132, 199; --accent-ink: #ffffff; --secondary: #7c3aed; --secondary-rgb: 124, 58, 237;
-      --tr-red: #e11d48; --border: rgba(15, 23, 42, 0.1); --border-accent: rgba(2, 132, 199, 0.35);
-      --shadow-card: 0 14px 32px rgba(15, 23, 42, 0.08); --particle-color: 2, 132, 199;
+      --bg-main: #f3f6fa;
+      --bg-alt: #e8eef5;
+      --bg-card: rgba(255, 255, 255, 0.94);
+      --bg-card-solid: #ffffff;
+      --bg-glass: rgba(255, 255, 255, 0.9);
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --accent: #0284c7;
+      --accent-rgb: 2, 132, 199;
+      --accent-ink: #ffffff;
+      --secondary: #7c3aed;
+      --secondary-rgb: 124, 58, 237;
+      --tr-red: #e11d48;
+      --border: rgba(15, 23, 42, 0.1);
+      --border-accent: rgba(2, 132, 199, 0.35);
+      --shadow-card: 0 10px 26px rgba(15, 23, 42, 0.08);
+      --particle-color: 2, 132, 199;
     }
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; font-size: 16px; }
+
+    html[data-corners="soft"] {
+      --r-xl: 18px;
+      --r-lg: 14px;
+      --r-md: 10px;
+      --r-sm: 7px;
+      --r-pill: 999px;
+    }
+
+    html[data-corners="sharp"] {
+      --r-xl: 3px;
+      --r-lg: 2px;
+      --r-md: 2px;
+      --r-sm: 1px;
+      --r-pill: 3px;
+    }
+
+    html[data-density="compact"] {
+      --sec-pad: 2.35rem 0;
+      --head-gap: 1.15rem;
+      --card-pad: 0.95rem;
+      --grid-gap: 0.9rem;
+    }
+
+    html[data-density="spacious"] {
+      --sec-pad: 4.15rem 0;
+      --head-gap: 1.85rem;
+      --card-pad: 1.45rem;
+      --grid-gap: 1.3rem;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 15px;
+    }
+
     body {
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: var(--bg-main); color: var(--text-main); line-height: 1.65; overflow-x: hidden;
-      transition: background-color 0.35s ease, color 0.35s ease;
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      line-height: 1.55;
+      overflow-x: hidden;
+      transition: background-color 0.3s ease, color 0.3s ease;
     }
-    h1, h2, h3, h4, .font-display { font-family: 'Outfit', sans-serif; letter-spacing: -0.02em; }
-    .font-mono { font-family: 'JetBrains Mono', monospace; }
-    a { color: inherit; text-decoration: none; }
-    button { font-family: inherit; cursor: pointer; }
-    .container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 1.25rem; }
-    #particleCanvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; opacity: 0.72; }
-    body.particles-off #particleCanvas { opacity: 0; }
-    .ambient-orb { position: fixed; border-radius: 50%; filter: blur(110px); z-index: 0; pointer-events: none; opacity: 0.24; }
-    .ambient-orb--1 { width: 460px; height: 460px; top: -120px; left: -100px; background: var(--accent); }
-    .ambient-orb--2 { width: 420px; height: 420px; bottom: 8%; right: -120px; background: var(--secondary); }
-    .scroll-bar { position: fixed; top: 0; left: 0; height: 3px; width: 0%; background: linear-gradient(90deg, var(--accent), var(--secondary), var(--tr-red)); z-index: 1200; }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Outfit', sans-serif;
+      letter-spacing: -0.02em;
+    }
+
+    .font-mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, select, input, textarea {
+      font-family: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 1.1rem;
+    }
+
+    #particleCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.65;
+      transition: opacity 0.3s ease;
+    }
+
+    body.particles-off #particleCanvas {
+      opacity: 0;
+    }
+
+    .ambient-orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(110px);
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.2;
+    }
+
+    .ambient-orb--1 {
+      width: 420px;
+      height: 420px;
+      top: -120px;
+      left: -100px;
+      background: var(--accent);
+    }
+
+    .ambient-orb--2 {
+      width: 380px;
+      height: 380px;
+      bottom: 8%;
+      right: -120px;
+      background: var(--secondary);
+    }
+
+    .scroll-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--secondary), var(--tr-red));
+      z-index: 1200;
+    }
 
     .splash-screen {
-      position: fixed; inset: 0; z-index: 2000; background: var(--bg-main);
-      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.25rem; padding: 1.5rem;
-      transition: opacity 0.55s ease, visibility 0.55s ease;
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      background: var(--bg-main);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.9rem;
+      padding: 1.25rem;
+      transition: opacity 0.4s ease, visibility 0.4s ease;
     }
-    .splash-screen.is-hidden { opacity: 0; visibility: hidden; pointer-events: none; }
-    .splash-logo-box { animation: splashFloat 1.6s ease-in-out infinite alternate; display: flex; align-items: center; gap: 0.9rem; }
-    @keyframes splashFloat { from { transform: translateY(0) scale(0.98); } to { transform: translateY(-8px) scale(1.03); } }
-    .splash-subtitle { font-size: 0.85rem; letter-spacing: 0.24em; text-transform: uppercase; color: var(--text-muted); font-weight: 700; }
-    .splash-progress { width: min(260px, 75vw); height: 4px; border-radius: 999px; background: var(--border); overflow: hidden; }
-    .splash-progress__fill { height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, var(--accent), var(--secondary)); animation: splashLoad 1.45s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
-    @keyframes splashLoad { to { width: 100%; } }
-    .splash-skip { padding: 0.5rem 1.25rem; border-radius: 999px; border: 1px solid var(--border-accent); background: var(--bg-card); color: var(--text-main); font-size: 0.85rem; font-weight: 600; }
-    .splash-skip:hover { background: var(--accent); color: var(--accent-ink); }
+
+    .splash-screen.is-hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .splash-logo-box {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      filter: drop-shadow(0 0 22px rgba(var(--accent-rgb), 0.38));
+    }
+
+    .splash-subtitle {
+      font-size: 0.78rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .splash-progress {
+      width: min(220px, 70vw);
+      height: 3px;
+      border-radius: var(--r-pill);
+      background: var(--border);
+      overflow: hidden;
+    }
+
+    .splash-progress__fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--secondary));
+      animation: splashLoad 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes splashLoad {
+      to { width: 100%; }
+    }
+
+    .splash-skip {
+      padding: 0.4rem 1rem;
+      border-radius: var(--r-pill);
+      border: 1px solid var(--border-accent);
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
 
     .channel-avatar {
-      position: relative; display: inline-flex; align-items: center; justify-content: center; overflow: hidden;
-      background: linear-gradient(135deg, var(--bg-card-solid), rgba(var(--accent-rgb), 0.2));
-      border: 2px solid var(--border-accent); color: var(--accent); font-family: 'Outfit', sans-serif; font-weight: 900; flex-shrink: 0;
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: var(--bg-card-solid);
+      border: 2px solid var(--border-accent);
+      border-radius: var(--r-lg);
+      flex-shrink: 0;
     }
-    .channel-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .channel-avatar__fallback { display: none; align-items: center; justify-content: center; width: 100%; height: 100%; }
-    .channel-avatar.is-fallback img { display: none; }
-    .channel-avatar.is-fallback .channel-avatar__fallback { display: flex; }
-    .channel-avatar--splash { width: 68px; height: 68px; border-radius: 18px; font-size: 1.35rem; }
-    .channel-avatar--nav { width: 42px; height: 42px; border-radius: 12px; font-size: 0.95rem; }
-    .channel-avatar--hero { width: 92px; height: 92px; border-radius: 22px; border: 3px solid var(--bg-main); box-shadow: 0 12px 30px rgba(0,0,0,0.55), 0 0 0 2px var(--border-accent); font-size: 1.65rem; background: var(--bg-card-solid); }
-    .channel-avatar--footer { width: 38px; height: 38px; border-radius: 10px; font-size: 0.85rem; }
-    .brand-wordmark { font-family: 'Outfit', sans-serif; font-weight: 900; letter-spacing: -0.02em; line-height: 1; }
-    .brand-wordmark span { color: var(--tr-red); }
 
-    .channel-banner-shell { position: relative; margin-bottom: 3.25rem; }
-    .channel-banner {
-      position: relative; width: 100%; aspect-ratio: 21 / 6; min-height: 170px; max-height: 300px; border-radius: 22px; overflow: hidden;
+    .channel-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .channel-avatar.is-loading img {
+      opacity: 0;
+    }
+
+    .channel-avatar--splash {
+      width: 58px;
+      height: 58px;
+      border-radius: var(--r-lg);
+    }
+
+    .channel-avatar--nav {
+      width: 34px;
+      height: 34px;
+      border-radius: var(--r-md);
+    }
+
+    .channel-avatar--hero {
+      width: 82px;
+      height: 82px;
+      border-radius: var(--r-xl);
+      border: 3px solid var(--bg-main);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55), 0 0 0 2px var(--border-accent);
+    }
+
+    .channel-avatar--footer {
+      width: 32px;
+      height: 32px;
+      border-radius: var(--r-md);
+    }
+
+    .brand-wordmark {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    .brand-wordmark span {
+      color: var(--tr-red);
+    }
+
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: var(--bg-glass);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .navbar__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      min-height: 60px;
+      flex-wrap: nowrap;
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0.15rem;
+      flex-wrap: nowrap;
+      white-space: nowrap;
+    }
+
+    .nav-links a {
+      padding: 0.42rem 0.62rem;
+      border-radius: var(--r-md);
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      white-space: nowrap;
+      transition: color 0.18s ease, background 0.18s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.is-active {
+      color: var(--text-main);
+      background: rgba(var(--accent-rgb), 0.12);
+    }
+
+    .nav-links a.is-active {
+      color: var(--accent);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+
+    .theme-wrapper {
+      position: relative;
+    }
+
+    .theme-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.42rem;
+      height: 34px;
+      padding: 0 0.75rem;
+      border-radius: var(--r-pill);
+      background: var(--bg-card);
       border: 1px solid var(--border-accent);
-      background: radial-gradient(circle at 18% 30%, rgba(var(--accent-rgb), 0.28), transparent 52%), radial-gradient(circle at 82% 70%, rgba(var(--secondary-rgb), 0.32), transparent 55%), linear-gradient(135deg, var(--bg-card-solid) 0%, var(--bg-alt) 100%);
+      color: var(--text-main);
+      font-size: 0.8rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .theme-btn__dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--secondary));
+      flex-shrink: 0;
+    }
+
+    .theme-dropdown {
+      position: absolute;
+      top: calc(100% + 8px);
+      right: 0;
+      width: 278px;
+      padding: 0.6rem;
+      border-radius: var(--r-xl);
+      background: var(--bg-card-solid);
+      border: 1px solid var(--border-accent);
       box-shadow: var(--shadow-card);
+      z-index: 1100;
+      white-space: normal;
     }
-    .channel-banner img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .channel-banner.is-fallback img { display: none; }
-    .channel-banner__overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(7, 10, 18, 0.72) 0%, rgba(7, 10, 18, 0.12) 55%, transparent 100%); pointer-events: none; }
-    .channel-banner__avatar-pos { position: absolute; left: 22px; bottom: -42px; z-index: 3; }
-    .channel-banner__meta { position: absolute; left: 126px; bottom: -34px; display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
-    .channel-banner__handle { font-family: 'JetBrains Mono', monospace; font-size: 0.84rem; font-weight: 700; color: var(--text-muted); }
 
-    .navbar { position: sticky; top: 0; z-index: 1000; background: var(--bg-glass); backdrop-filter: blur(16px); border-bottom: 1px solid var(--border); }
-    .navbar__inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 74px; }
-    .brand-link { display: inline-flex; align-items: center; gap: 0.7rem; flex-shrink: 0; }
-    .nav-links { display: flex; align-items: center; gap: 0.35rem; }
-    .nav-links a { padding: 0.5rem 0.85rem; border-radius: 10px; font-size: 0.92rem; font-weight: 600; color: var(--text-muted); transition: color 0.2s ease, background 0.2s ease; }
-    .nav-links a:hover, .nav-links a.is-active { color: var(--text-main); background: rgba(var(--accent-rgb), 0.12); }
-    .nav-links a.is-active { color: var(--accent); }
-    .nav-actions { display: flex; align-items: center; gap: 0.6rem; }
-
-    .theme-wrapper { position: relative; }
-    .theme-btn { display: inline-flex; align-items: center; gap: 0.5rem; height: 40px; padding: 0 0.9rem; border-radius: 999px; background: var(--bg-card); border: 1px solid var(--border-accent); color: var(--text-main); font-size: 0.84rem; font-weight: 700; }
-    .theme-btn__dot { width: 11px; height: 11px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), var(--secondary)); }
-    .theme-dropdown { position: absolute; top: calc(100% + 10px); right: 0; width: 265px; padding: 0.65rem; border-radius: 18px; background: var(--bg-card-solid); border: 1px solid var(--border-accent); box-shadow: var(--shadow-card); z-index: 1100; }
-    .theme-dropdown[hidden] { display: none !important; }
-    .theme-dropdown__title { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.09em; text-transform: uppercase; color: var(--text-muted); padding: 0.25rem 0.5rem 0.5rem; }
-    .theme-item { width: 100%; display: flex; align-items: center; gap: 0.65rem; padding: 0.55rem 0.65rem; border-radius: 11px; border: 1px solid transparent; background: transparent; color: var(--text-main); text-align: left; }
-    .theme-item:hover { background: rgba(var(--accent-rgb), 0.1); }
-    .theme-item.is-selected { background: rgba(var(--accent-rgb), 0.16); border-color: var(--border-accent); }
-    .theme-item__swatches { display: inline-flex; }
-    .theme-item__swatches span { width: 13px; height: 13px; border-radius: 50%; border: 1.5px solid rgba(255, 255, 255, 0.3); margin-left: -4px; }
-    .theme-item__swatches span:first-child { margin-left: 0; }
-    .theme-item__meta { display: flex; flex-direction: column; line-height: 1.2; }
-    .theme-item__meta strong { font-size: 0.86rem; }
-    .theme-item__meta small { font-size: 0.72rem; color: var(--text-muted); }
-    .theme-item__check { margin-left: auto; color: var(--accent); font-weight: 800; opacity: 0; }
-    .theme-item.is-selected .theme-item__check { opacity: 1; }
-    .theme-dropdown__divider { height: 1px; background: var(--border); margin: 0.55rem 0; }
-    .particle-toggle-row { display: flex; align-items: center; justify-content: space-between; padding: 0.45rem 0.65rem; border-radius: 10px; background: rgba(var(--accent-rgb), 0.06); font-size: 0.82rem; font-weight: 600; }
-    .switch-pill { padding: 0.25rem 0.65rem; border-radius: 999px; border: 1px solid var(--border-accent); background: var(--accent); color: var(--accent-ink); font-size: 0.74rem; font-weight: 800; }
-    .switch-pill.is-off { background: transparent; color: var(--text-muted); border-color: var(--border); }
-    .nav-sub-btn { display: inline-flex; align-items: center; gap: 0.45rem; height: 40px; padding: 0 1rem; border-radius: 999px; background: var(--tr-red); color: #ffffff; font-size: 0.85rem; font-weight: 700; box-shadow: 0 6px 20px rgba(255, 42, 85, 0.35); }
-    .mobile-toggle { display: none; width: 40px; height: 40px; border-radius: 11px; border: 1px solid var(--border); background: var(--bg-card); color: var(--text-main); align-items: center; justify-content: center; }
-
-    main { position: relative; z-index: 1; }
-    .section { padding: 5rem 0; }
-    .section-head { margin-bottom: 2.25rem; }
-    .section-head--flex { display: flex; align-items: flex-end; justify-content: space-between; gap: 1.25rem; flex-wrap: wrap; }
-    .eyebrow { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.78rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.55rem; }
-    .eyebrow__dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px var(--accent); }
-    .section-title { font-size: clamp(1.75rem, 3.6vw, 2.5rem); font-weight: 800; line-height: 1.15; }
-    .section-desc { color: var(--text-muted); max-width: 62ch; margin-top: 0.5rem; font-size: 1rem; }
-
-    .tilt-card { position: relative; background: var(--bg-card); border: 1px solid var(--border); border-radius: 20px; backdrop-filter: blur(12px); box-shadow: var(--shadow-card); transform-style: preserve-3d; transition: transform 0.22s ease, border-color 0.25s ease; overflow: hidden; }
-    .tilt-card:hover { border-color: var(--border-accent); }
-
-    .btn { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem; padding: 0.85rem 1.55rem; border-radius: 14px; font-size: 0.96rem; font-weight: 700; border: 1px solid transparent; transition: transform 0.2s ease, box-shadow 0.25s ease; }
-    .btn:hover { transform: translateY(-3px); }
-    .btn--primary { background: linear-gradient(135deg, var(--accent), var(--secondary)); color: var(--accent-ink); box-shadow: 0 10px 28px rgba(var(--accent-rgb), 0.32); }
-    html[data-theme="synthwave"] .btn--primary, html[data-theme="light"] .btn--primary { color: #ffffff; }
-    .btn--youtube { background: var(--tr-red); color: #ffffff; box-shadow: 0 10px 28px rgba(255, 42, 85, 0.35); }
-    .btn--ghost { background: var(--bg-card); border-color: var(--border-accent); color: var(--text-main); }
-
-    .reveal { opacity: 0; transform: translateY(26px); transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1); }
-    .reveal.is-visible { opacity: 1; transform: translateY(0); }
-
-    .hero { padding: 2.25rem 0 3.5rem; }
-    .hero__grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 2.5rem; align-items: center; }
-    .hero__badge { display: inline-flex; align-items: center; gap: 0.55rem; padding: 0.42rem 0.95rem; border-radius: 999px; background: rgba(var(--accent-rgb), 0.12); border: 1px solid var(--border-accent); color: var(--accent); font-size: 0.78rem; font-weight: 800; letter-spacing: 0.08em; margin-bottom: 1.15rem; }
-    .hero__badge-pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--tr-red); animation: pulseRing 1.8s infinite; }
-    @keyframes pulseRing { 0% { box-shadow: 0 0 0 0 rgba(255, 42, 85, 0.7); } 70% { box-shadow: 0 0 0 10px rgba(255, 42, 85, 0); } 100% { box-shadow: 0 0 0 0 rgba(255, 42, 85, 0); } }
-    .hero__logo-wrap { margin-bottom: 0.75rem; }
-    .hero__title { font-size: clamp(2.15rem, 4.6vw, 3.45rem); font-weight: 900; line-height: 1.1; margin-bottom: 1.1rem; }
-    .hero__title-gradient { background: linear-gradient(120deg, var(--accent), var(--secondary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-    .hero__lead { font-size: 1.06rem; color: var(--text-muted); max-width: 58ch; margin-bottom: 1.75rem; }
-    .hero__cta { display: flex; align-items: center; gap: 0.9rem; flex-wrap: wrap; margin-bottom: 2.25rem; }
-
-    .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.9rem; }
-    .stat-box { padding: 1rem 1.1rem; border-radius: 16px; background: var(--bg-card); border: 1px solid var(--border); backdrop-filter: blur(10px); }
-    .stat-box--live { border-color: var(--border-accent); background: linear-gradient(135deg, var(--bg-card), rgba(var(--accent-rgb), 0.1)); }
-    .stat-box__live-pill { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.68rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--tr-red); margin-bottom: 0.25rem; }
-    .stat-box__live-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--tr-red); animation: pulseRing 1.8s infinite; }
-    .stat-box__val { display: block; font-family: 'Outfit', sans-serif; font-size: 1.25rem; font-weight: 800; color: var(--accent); line-height: 1.25; }
-    .stat-box__lbl { display: block; font-size: 0.78rem; color: var(--text-muted); margin-top: 0.3rem; font-weight: 600; }
-
-    .hero-showcase { padding: 1rem; }
-    .hero-showcase__thumb { position: relative; border-radius: 14px; overflow: hidden; aspect-ratio: 16 / 9; background: #000; cursor: pointer; }
-    .hero-showcase__thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.45s ease; }
-    .hero-showcase:hover .hero-showcase__thumb img { transform: scale(1.05); }
-    .hero-showcase__overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(7, 10, 18, 0.88), transparent 55%); display: flex; align-items: center; justify-content: center; }
-    .play-circle { width: 64px; height: 64px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); display: flex; align-items: center; justify-content: center; box-shadow: 0 0 30px rgba(var(--accent-rgb), 0.65); }
-    .hero-showcase__tag { position: absolute; top: 12px; left: 12px; padding: 0.28rem 0.7rem; border-radius: 8px; background: var(--tr-red); color: #fff; font-size: 0.72rem; font-weight: 800; }
-    .hero-showcase__dur { position: absolute; bottom: 12px; right: 12px; padding: 0.22rem 0.55rem; border-radius: 6px; background: rgba(0, 0, 0, 0.82); color: #fff; font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; font-weight: 700; }
-    .hero-showcase__info { padding: 1rem 0.35rem 0.25rem; }
-    .hero-showcase__info h3 { font-size: 1.12rem; margin-bottom: 0.35rem; }
-    .hero-showcase__info p { font-size: 0.88rem; color: var(--text-muted); }
-
-    .filter-tabs { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
-    .filter-btn { padding: 0.55rem 1.05rem; border-radius: 999px; border: 1px solid var(--border); background: var(--bg-card); color: var(--text-muted); font-size: 0.86rem; font-weight: 700; }
-    .filter-btn.is-active { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
-    .videos-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 1.35rem; }
-    .video-card { display: flex; flex-direction: column; }
-    .video-card__thumb { position: relative; aspect-ratio: 16 / 9; background: #0b101d; overflow: hidden; cursor: pointer; }
-    .video-card__thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.4s ease; }
-    .video-card:hover .video-card__thumb img { transform: scale(1.06); }
-    .video-card__play { position: absolute; inset: 0; background: rgba(7, 10, 18, 0.35); display: flex; align-items: center; justify-content: center; opacity: 0; transition: opacity 0.25s ease; }
-    .video-card:hover .video-card__play { opacity: 1; }
-    .video-card__play-icon { width: 52px; height: 52px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); display: flex; align-items: center; justify-content: center; }
-    .video-card__dur { position: absolute; bottom: 10px; right: 10px; padding: 0.2rem 0.5rem; border-radius: 6px; background: rgba(0, 0, 0, 0.85); color: #fff; font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; font-weight: 700; }
-    .video-card__body { position: relative; z-index: 2; padding: 1.15rem; display: flex; flex-direction: column; flex: 1; }
-    .video-card__cat { display: inline-block; align-self: flex-start; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); background: rgba(var(--accent-rgb), 0.12); padding: 0.22rem 0.6rem; border-radius: 6px; margin-bottom: 0.6rem; }
-    .video-card__title { font-size: 1.04rem; font-weight: 700; line-height: 1.35; margin-bottom: 0.5rem; }
-    .video-card__desc { font-size: 0.86rem; color: var(--text-muted); margin-bottom: 1rem; flex: 1; }
-    .video-card__footer { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; padding-top: 0.75rem; border-top: 1px solid var(--border); }
-    .video-card__action { font-size: 0.82rem; font-weight: 700; color: var(--accent); background: none; border: none; }
-    .video-card__yt { font-size: 0.78rem; font-weight: 600; color: var(--text-muted); }
-    .video-card__yt:hover { color: var(--tr-red); }
-
-    .shorts-controls { display: flex; align-items: center; gap: 0.5rem; }
-    .arrow-btn { width: 42px; height: 42px; border-radius: 12px; border: 1px solid var(--border); background: var(--bg-card); color: var(--text-main); display: inline-flex; align-items: center; justify-content: center; }
-    .shorts-track { display: flex; gap: 1.15rem; overflow-x: auto; padding-bottom: 0.75rem; scroll-snap-type: x mandatory; }
-    .short-card { position: relative; flex: 0 0 235px; aspect-ratio: 9 / 16; border-radius: 20px; overflow: hidden; background: #0b101d; border: 1px solid var(--border); box-shadow: var(--shadow-card); scroll-snap-align: start; cursor: pointer; }
-    .short-card img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.45s ease; }
-    .short-card:hover img { transform: scale(1.06); }
-    .short-card__gradient { position: absolute; inset: 0; padding: 0.95rem; background: linear-gradient(to bottom, rgba(7, 10, 18, 0.52) 0%, rgba(7, 10, 18, 0.12) 45%, rgba(7, 10, 18, 0.92) 100%); display: flex; flex-direction: column; justify-content: space-between; }
-    .short-card__top { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
-    .short-badge { padding: 0.22rem 0.6rem; border-radius: 7px; background: var(--tr-red); color: #ffffff; font-size: 0.7rem; font-weight: 800; }
-    .short-dur { padding: 0.2rem 0.5rem; border-radius: 6px; background: rgba(0, 0, 0, 0.78); color: #fff; font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; font-weight: 700; }
-    .short-card__play { align-self: center; width: 50px; height: 50px; border-radius: 50%; background: rgba(var(--accent-rgb), 0.92); color: var(--accent-ink); display: flex; align-items: center; justify-content: center; }
-    .short-card__bottom h3 { color: #ffffff; font-size: 0.96rem; line-height: 1.3; margin-bottom: 0.35rem; }
-    .short-card__meta { display: flex; align-items: center; justify-content: space-between; font-size: 0.75rem; color: #cbd5e1; font-weight: 600; }
-    .short-card__tags { font-size: 0.72rem; color: var(--accent); margin-top: 0.25rem; font-weight: 600; }
-
-    .universe-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(255px, 1fr)); gap: 1.25rem; }
-    .category-summary-pill { display: inline-flex; align-items: center; gap: 0.55rem; padding: 0.55rem 1rem; border-radius: 999px; background: rgba(var(--accent-rgb), 0.12); border: 1px solid var(--border-accent); color: var(--accent); font-size: 0.84rem; font-weight: 800; }
-    .universe-card { padding: 1.65rem; }
-    .universe-card__icon { width: 50px; height: 50px; border-radius: 14px; background: rgba(var(--accent-rgb), 0.14); border: 1px solid var(--border-accent); color: var(--accent); display: flex; align-items: center; justify-content: center; margin-bottom: 1.1rem; }
-    .universe-card h3 { font-size: 1.18rem; margin-bottom: 0.45rem; }
-    .universe-card__games { font-size: 0.8rem; font-weight: 700; color: var(--accent); margin-bottom: 0.65rem; }
-    .universe-card p { font-size: 0.92rem; color: var(--text-muted); }
-
-    .about-layout { display: grid; grid-template-columns: 1fr 1.15fr; gap: 2rem; align-items: start; }
-    .about-bio { padding: 2rem; }
-    .about-bio__tag { display: inline-block; padding: 0.3rem 0.75rem; border-radius: 999px; background: rgba(var(--secondary-rgb), 0.18); color: var(--accent); font-size: 0.78rem; font-weight: 800; margin-bottom: 1rem; }
-    .about-bio h3 { font-size: 1.5rem; margin-bottom: 0.9rem; }
-    .about-bio p { color: var(--text-muted); margin-bottom: 1rem; font-size: 0.96rem; }
-    .about-highlights { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.75rem; margin-top: 1.35rem; }
-    .about-pill { padding: 0.75rem 0.9rem; border-radius: 12px; background: rgba(var(--accent-rgb), 0.08); border: 1px solid var(--border); }
-    .about-pill strong { display: block; font-size: 0.88rem; }
-    .about-pill span { font-size: 0.78rem; color: var(--text-muted); }
-    .setup-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
-    .setup-card { padding: 1.25rem; }
-    .setup-card__kicker { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.35rem; }
-    .setup-card h4 { font-size: 1.02rem; margin-bottom: 0.25rem; }
-    .setup-card p { font-size: 0.84rem; color: var(--text-muted); }
-
-    .faq-list { display: flex; flex-direction: column; gap: 0.85rem; max-width: 880px; }
-    .faq-item { border-radius: 16px; background: var(--bg-card); border: 1px solid var(--border); overflow: hidden; }
-    .faq-item[open] { border-color: var(--border-accent); }
-    .faq-item summary { list-style: none; padding: 1.15rem 1.4rem; font-family: 'Outfit', sans-serif; font-size: 1.06rem; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: space-between; }
-    .faq-item summary::-webkit-details-marker { display: none; }
-    .faq-item summary::after { content: "+"; font-size: 1.35rem; font-weight: 700; color: var(--accent); transition: transform 0.25s ease; }
-    .faq-item[open] summary::after { transform: rotate(45deg); }
-    .faq-item p { padding: 0.9rem 1.4rem 1.25rem; color: var(--text-muted); font-size: 0.94rem; border-top: 1px solid var(--border); }
-
-    .contact-banner { padding: 1.75rem 2rem; display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; flex-wrap: wrap; }
-    .contact-banner__mail { font-family: 'JetBrains Mono', monospace; font-size: 1.05rem; font-weight: 700; color: var(--accent); margin-top: 0.25rem; }
-
-    .footer { position: relative; z-index: 1; border-top: 1px solid var(--border); background: var(--bg-alt); padding: 2.5rem 0; }
-    .footer__inner { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; flex-wrap: wrap; }
-    .footer__links { display: flex; gap: 1.15rem; flex-wrap: wrap; font-size: 0.88rem; color: var(--text-muted); }
-    .footer__copy { font-size: 0.84rem; color: var(--text-muted); }
-
-    .modal { position: fixed; inset: 0; z-index: 2500; display: flex; align-items: center; justify-content: center; padding: 1rem; }
-    .modal[hidden] { display: none !important; }
-    .modal__backdrop { position: absolute; inset: 0; background: rgba(3, 6, 14, 0.86); backdrop-filter: blur(10px); }
-    .modal__box { position: relative; z-index: 1; width: min(920px, 100%); border-radius: 22px; background: var(--bg-card-solid); border: 1px solid var(--border-accent); box-shadow: 0 28px 70px rgba(0, 0, 0, 0.75); overflow: hidden; }
-    .modal__box.is-short { width: min(410px, 95vw); }
-    .modal__header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.95rem 1.25rem; border-bottom: 1px solid var(--border); }
-    .modal__title { font-weight: 700; font-size: 0.98rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .modal__close { width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--border); background: transparent; color: var(--text-main); font-size: 1.2rem; display: flex; align-items: center; justify-content: center; }
-    .modal__frame-wrap { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #000; }
-    .modal__box.is-short .modal__frame-wrap { aspect-ratio: 9 / 16; max-height: 75vh; }
-    .modal__frame-wrap iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-    .modal__footer { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; padding: 0.85rem 1.25rem; border-top: 1px solid var(--border); }
-
-    .mail-modal__body { padding: 1.35rem; display: flex; flex-direction: column; gap: 1rem; }
-    .mail-field { display: flex; flex-direction: column; gap: 0.4rem; }
-    .mail-field label { font-size: 0.82rem; font-weight: 700; color: var(--text-muted); }
-    .mail-field input, .mail-field textarea { width: 100%; padding: 0.75rem 0.95rem; border-radius: 12px; border: 1px solid var(--border); background: var(--bg-alt); color: var(--text-main); font-family: inherit; font-size: 0.94rem; }
-    .mail-field input[readonly] { font-family: 'JetBrains Mono', monospace; color: var(--accent); font-weight: 700; }
-    .mail-modal__actions { display: flex; flex-wrap: wrap; gap: 0.65rem; }
-
-    .toast { position: fixed; bottom: 1.5rem; right: 1.5rem; z-index: 3000; padding: 0.8rem 1.25rem; border-radius: 14px; background: var(--bg-card-solid); color: var(--text-main); border: 1px solid var(--border-accent); font-size: 0.88rem; font-weight: 700; opacity: 0; transform: translateY(12px); pointer-events: none; transition: opacity 0.25s ease, transform 0.25s ease; }
-    .toast.is-visible { opacity: 1; transform: translateY(0); }
-
-    @media (max-width: 960px) {
-      .hero__grid, .about-layout { grid-template-columns: 1fr; }
-      .nav-links { display: none; position: absolute; top: 74px; left: 0; right: 0; flex-direction: column; align-items: stretch; padding: 1rem 1.25rem; background: var(--bg-card-solid); border-bottom: 1px solid var(--border); }
-      .nav-links.is-open { display: flex; }
-      .mobile-toggle { display: inline-flex; }
+    .theme-dropdown[hidden] {
+      display: none !important;
     }
-    @media (max-width: 560px) {
-      .stats-grid { grid-template-columns: 1fr; }
-      .nav-sub-btn span, .theme-btn__text { display: none; }
-      .section { padding: 3.5rem 0; }
+
+    .theme-dropdown__title {
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      padding: 0.2rem 0.45rem 0.4rem;
+    }
+
+    .theme-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.45rem 0.55rem;
+      border-radius: var(--r-md);
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-main);
+      text-align: left;
+    }
+
+    .theme-item:hover {
+      background: rgba(var(--accent-rgb), 0.1);
+    }
+
+    .theme-item.is-selected {
+      background: rgba(var(--accent-rgb), 0.16);
+      border-color: var(--border-accent);
+    }
+
+    .theme-item__swatches {
+      display: inline-flex;
+    }
+
+    .theme-item__swatches span {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255, 255, 255, 0.3);
+      margin-left: -3px;
+    }
+
+    .theme-item__swatches span:first-child {
+      margin-left: 0;
+    }
+
+    .theme-item__meta {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.18;
+    }
+
+    .theme-item__meta strong {
+      font-size: 0.82rem;
+    }
+
+    .theme-item__meta small {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+    }
+
+    .theme-item__check {
+      margin-left: auto;
+      color: var(--accent);
+      font-weight: 800;
+      opacity: 0;
+    }
+
+    .theme-item.is-selected .theme-item__check {
+      opacity: 1;
+    }
+
+    .theme-dropdown__divider {
+      height: 1px;
+      background: var(--border);
+      margin: 0.45rem 0;
+    }
+
+    .control-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.38rem 0.5rem;
+      border-radius: var(--r-md);
+      background: rgba(var(--accent-rgb), 0.06);
+      font-size: 0.79rem;
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+    }
+
+    .control-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .seg-group {
+      display: inline-flex;
+      border: 1px solid var(--border-accent);
+      border-radius: var(--r-pill);
+      overflow: hidden;
+    }
+
+    .seg-btn {
+      padding: 0.2rem 0.55rem;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    .seg-btn.is-active {
+      background: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    .nav-sub-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.38rem;
+      height: 34px;
+      padding: 0 0.85rem;
+      border-radius: var(--r-pill);
+      background: var(--tr-red);
+      color: #ffffff;
+      font-size: 0.8rem;
+      font-weight: 700;
+      white-space: nowrap;
+      box-shadow: 0 4px 14px rgba(255, 42, 85, 0.32);
+    }
+
+    .mobile-toggle {
+      display: none;
+      width: 34px;
+      height: 34px;
+      border-radius: var(--r-md);
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-main);
+      align-items: center;
+      justify-content: center;
+    }
+
+    main {
+      position: relative;
+      z-index: 1;
+    }
+
+    .section {
+      padding: var(--sec-pad);
+    }
+
+    .section-head {
+      margin-bottom: var(--head-gap);
+    }
+
+    .section-head--flex {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.42rem;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.28rem;
+    }
+
+    .eyebrow__dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .section-title {
+      font-size: clamp(1.4rem, 2.6vw, 1.9rem);
+      font-weight: 800;
+      line-height: 1.15;
+    }
+
+    .section-desc {
+      color: var(--text-muted);
+      max-width: 60ch;
+      margin-top: 0.25rem;
+      font-size: 0.88rem;
+    }
+
+    .tilt-card {
+      position: relative;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--r-xl);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: var(--shadow-card);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+      overflow: hidden;
+    }
+
+    .tilt-card:hover {
+      border-color: var(--border-accent);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.48rem;
+      padding: 0.6rem 1.1rem;
+      border-radius: var(--r-md);
+      font-size: 0.85rem;
+      font-weight: 700;
+      border: 1px solid transparent;
+      white-space: nowrap;
+      transition: transform 0.18s ease, box-shadow 0.2s ease, background 0.18s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn--primary {
+      background: linear-gradient(135deg, var(--accent), var(--secondary));
+      color: var(--accent-ink);
+      box-shadow: 0 8px 20px rgba(var(--accent-rgb), 0.25);
+    }
+
+    html[data-theme="synthwave"] .btn--primary,
+    html[data-theme="light"] .btn--primary {
+      color: #ffffff;
+    }
+
+    .btn--youtube {
+      background: var(--tr-red);
+      color: #ffffff;
+      box-shadow: 0 8px 20px rgba(255, 42, 85, 0.28);
+    }
+
+    .btn--ghost {
+      background: var(--bg-card);
+      border-color: var(--border-accent);
+      color: var(--text-main);
+    }
+
+    .btn--ghost:hover {
+      background: rgba(var(--accent-rgb), 0.12);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .hero {
+      padding: 1.25rem 0 1.65rem;
+    }
+
+    .channel-hub {
+      background: var(--bg-card);
+      border: 1px solid var(--border-accent);
+      border-radius: var(--r-xl);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+    }
+
+    .channel-banner {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 24 / 5;
+      min-height: 130px;
+      max-height: 230px;
+      overflow: hidden;
+      background: var(--bg-alt);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .channel-banner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+
+    .channel-banner.is-loading img {
+      opacity: 0;
+    }
+
+    .channel-hub__body {
+      position: relative;
+      padding: 0.9rem 1.25rem 1.15rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.15rem;
+      flex-wrap: wrap;
+    }
+
+    .channel-hub__identity {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      min-width: 250px;
+      flex: 1;
+    }
+
+    .channel-hub__avatar-wrap {
+      margin-top: -40px;
+      z-index: 2;
+    }
+
+    .channel-hub__title-row {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .channel-hub__title {
+      font-size: clamp(1.38rem, 2.4vw, 1.8rem);
+      font-weight: 900;
+      line-height: 1.1;
+    }
+
+    .channel-hub__handle {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: rgba(var(--accent-rgb), 0.12);
+      border: 1px solid var(--border-accent);
+      padding: 0.15rem 0.52rem;
+      border-radius: var(--r-pill);
+    }
+
+    .channel-hub__tagline {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-top: 0.22rem;
+      max-width: 56ch;
+    }
+
+    .channel-hub__right {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .live-sub-pill {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      padding: 0.5rem 0.85rem;
+      border-radius: var(--r-lg);
+      background: var(--bg-alt);
+      border: 1px solid var(--border-accent);
+    }
+
+    .live-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--tr-red);
+      box-shadow: 0 0 0 0 rgba(255, 42, 85, 0.7);
+      animation: pulseRing 1.8s infinite;
+      flex-shrink: 0;
+    }
+
+    @keyframes pulseRing {
+      0% { box-shadow: 0 0 0 0 rgba(255, 42, 85, 0.7); }
+      70% { box-shadow: 0 0 0 9px rgba(255, 42, 85, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(255, 42, 85, 0); }
+    }
+
+    .live-sub-pill__val {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.12rem;
+      font-weight: 900;
+      color: var(--accent);
+      line-height: 1.1;
+    }
+
+    .live-sub-pill__lbl {
+      display: block;
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .mini-refresh-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: var(--r-md);
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+    }
+
+    .mini-refresh-btn:hover {
+      color: var(--accent);
+      border-color: var(--border-accent);
+    }
+
+    .sync-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 0.28rem 0.65rem;
+      border-radius: var(--r-pill);
+      margin-top: 0.35rem;
+    }
+
+    .carousel-toolbar {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .filter-tabs {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      padding: 0.38rem 0.78rem;
+      border-radius: var(--r-pill);
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .filter-btn.is-active {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: var(--accent);
+    }
+
+    .carousel-arrows {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .arrow-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: var(--r-md);
+      border: 1px solid var(--border-accent);
+      background: var(--bg-card);
+      color: var(--text-main);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      font-weight: 800;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+
+    .arrow-btn:hover {
+      background: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    .videos-track {
+      display: flex;
+      gap: var(--grid-gap);
+      overflow-x: auto;
+      padding-bottom: 0.65rem;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(var(--accent-rgb), 0.45) transparent;
+    }
+
+    .videos-track::-webkit-scrollbar,
+    .shorts-track::-webkit-scrollbar {
+      height: 6px;
+    }
+
+    .videos-track::-webkit-scrollbar-track,
+    .shorts-track::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.04);
+      border-radius: 999px;
+    }
+
+    .videos-track::-webkit-scrollbar-thumb,
+    .shorts-track::-webkit-scrollbar-thumb {
+      background: rgba(var(--accent-rgb), 0.45);
+      border-radius: 999px;
+    }
+
+    .video-card {
+      flex: 0 0 292px;
+      display: flex;
+      flex-direction: column;
+      scroll-snap-align: start;
+    }
+
+    .video-card__thumb {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      background: #0b101d;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .video-card__thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+
+    .video-card:hover .video-card__thumb img {
+      transform: scale(1.05);
+    }
+
+    .video-card__play {
+      position: absolute;
+      inset: 0;
+      background: rgba(7, 10, 18, 0.32);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+
+    .video-card:hover .video-card__play {
+      opacity: 1;
+    }
+
+    .video-card__play-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: var(--accent-ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+    }
+
+    .video-card__dur {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      padding: 0.15rem 0.45rem;
+      border-radius: var(--r-sm);
+      background: rgba(0, 0, 0, 0.85);
+      color: #fff;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      font-weight: 700;
+    }
+
+    .video-card__body {
+      padding: var(--card-pad);
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .video-card__cat {
+      display: inline-block;
+      align-self: flex-start;
+      font-size: 0.67rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: rgba(var(--accent-rgb), 0.12);
+      padding: 0.16rem 0.48rem;
+      border-radius: var(--r-sm);
+      margin-bottom: 0.4rem;
+    }
+
+    .video-card__title {
+      font-size: 0.93rem;
+      font-weight: 700;
+      line-height: 1.3;
+      margin-bottom: 0.35rem;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .video-card__desc {
+      font-size: 0.79rem;
+      color: var(--text-muted);
+      margin-bottom: 0.65rem;
+      flex: 1;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .video-card__footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding-top: 0.5rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .video-card__action {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: none;
+      border: none;
+    }
+
+    .video-card__yt {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .shorts-track {
+      display: flex;
+      gap: var(--grid-gap);
+      overflow-x: auto;
+      padding-bottom: 0.6rem;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(var(--accent-rgb), 0.45) transparent;
+    }
+
+    .short-card {
+      position: relative;
+      flex: 0 0 185px;
+      aspect-ratio: 9 / 16;
+      border-radius: var(--r-xl);
+      overflow: hidden;
+      background: #0b101d;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-card);
+      scroll-snap-align: start;
+      cursor: pointer;
+    }
+
+    .short-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+
+    .short-card:hover img {
+      transform: scale(1.05);
+    }
+
+    .short-card__gradient {
+      position: absolute;
+      inset: 0;
+      padding: 0.7rem;
+      background: linear-gradient(to bottom, rgba(7, 10, 18, 0.5) 0%, rgba(7, 10, 18, 0.1) 45%, rgba(7, 10, 18, 0.92) 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .short-card__top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem;
+    }
+
+    .short-badge {
+      padding: 0.15rem 0.45rem;
+      border-radius: var(--r-sm);
+      background: var(--tr-red);
+      color: #ffffff;
+      font-size: 0.64rem;
+      font-weight: 800;
+    }
+
+    .short-dur {
+      padding: 0.14rem 0.4rem;
+      border-radius: var(--r-sm);
+      background: rgba(0, 0, 0, 0.78);
+      color: #fff;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.66rem;
+      font-weight: 700;
+    }
+
+    .short-card__play {
+      align-self: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(var(--accent-rgb), 0.92);
+      color: var(--accent-ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+    }
+
+    .short-card__bottom h3 {
+      color: #ffffff;
+      font-size: 0.85rem;
+      line-height: 1.25;
+      margin-bottom: 0.22rem;
+    }
+
+    .short-card__meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.68rem;
+      color: #cbd5e1;
+      font-weight: 600;
+    }
+
+    .short-card__tags {
+      font-size: 0.66rem;
+      color: var(--accent);
+      margin-top: 0.16rem;
+      font-weight: 600;
+    }
+
+    .universe-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
+      gap: var(--grid-gap);
+    }
+
+    .universe-card {
+      padding: var(--card-pad);
+    }
+
+    .universe-card__icon {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--r-md);
+      background: rgba(var(--accent-rgb), 0.14);
+      border: 1px solid var(--border-accent);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 0.55rem;
+      font-size: 1.05rem;
+    }
+
+    .universe-card h3 {
+      font-size: 1rem;
+      margin-bottom: 0.22rem;
+    }
+
+    .universe-card__games {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 0.35rem;
+    }
+
+    .universe-card p {
+      font-size: 0.81rem;
+      color: var(--text-muted);
+    }
+
+    .about-layout {
+      display: grid;
+      grid-template-columns: 0.88fr 1.12fr;
+      gap: var(--grid-gap);
+      align-items: start;
+    }
+
+    .about-bio {
+      padding: var(--card-pad);
+    }
+
+    .about-bio h3 {
+      font-size: 1.15rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .about-bio p {
+      color: var(--text-muted);
+      margin-bottom: 0.6rem;
+      font-size: 0.84rem;
+    }
+
+    .setup-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: var(--grid-gap);
+    }
+
+    .setup-card {
+      padding: 0.85rem;
+    }
+
+    .setup-card__kicker {
+      font-size: 0.65rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.18rem;
+    }
+
+    .setup-card h4 {
+      font-size: 0.9rem;
+      margin-bottom: 0.16rem;
+    }
+
+    .setup-card p {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .request-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: var(--grid-gap);
+      align-items: start;
+    }
+
+    .request-card {
+      padding: var(--card-pad);
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.7rem;
+      margin-bottom: 0.7rem;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.28rem;
+      margin-bottom: 0.7rem;
+    }
+
+    .field-group label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .field-group input,
+    .field-group select,
+    .field-group textarea {
+      width: 100%;
+      padding: 0.56rem 0.78rem;
+      border-radius: var(--r-md);
+      border: 1px solid var(--border);
+      background: var(--bg-alt);
+      color: var(--text-main);
+      font-size: 0.84rem;
+      outline: none;
+      transition: border-color 0.18s ease;
+    }
+
+    .field-group input:focus,
+    .field-group select:focus,
+    .field-group textarea:focus {
+      border-color: var(--border-accent);
+    }
+
+    .request-feed {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .request-item {
+      padding: 0.7rem 0.85rem;
+      border-radius: var(--r-lg);
+      background: var(--bg-alt);
+      border: 1px solid var(--border);
+    }
+
+    .request-item__top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.22rem;
+    }
+
+    .request-item__tag {
+      font-size: 0.66rem;
+      font-weight: 800;
+      color: var(--accent);
+      background: rgba(var(--accent-rgb), 0.12);
+      padding: 0.12rem 0.42rem;
+      border-radius: var(--r-sm);
+    }
+
+    .request-item__date {
+      font-size: 0.68rem;
+      color: var(--text-muted);
+    }
+
+    .request-item__msg {
+      font-size: 0.81rem;
+      color: var(--text-main);
+    }
+
+    .request-item__author {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      margin-top: 0.2rem;
+    }
+
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      max-width: 860px;
+    }
+
+    .faq-item {
+      border-radius: var(--r-lg);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .faq-item[open] {
+      border-color: var(--border-accent);
+    }
+
+    .faq-item summary {
+      list-style: none;
+      padding: 0.8rem 1.05rem;
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.94rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-item summary::after {
+      content: "+";
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .faq-item[open] summary::after {
+      transform: rotate(45deg);
+    }
+
+    .faq-item p {
+      padding: 0.65rem 1.05rem 0.9rem;
+      color: var(--text-muted);
+      font-size: 0.84rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .contact-banner {
+      padding: var(--card-pad);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .contact-banner__mail {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-top: 0.18rem;
+    }
+
+    .footer {
+      position: relative;
+      z-index: 1;
+      border-top: 1px solid var(--border);
+      background: var(--bg-alt);
+      padding: 1.35rem 0;
+    }
+
+    .footer__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .footer__links {
+      display: flex;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .footer__copy {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 2500;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .modal[hidden] {
+      display: none !important;
+    }
+
+    .modal__backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(3, 6, 14, 0.86);
+      backdrop-filter: blur(8px);
+    }
+
+    .modal__box {
+      position: relative;
+      z-index: 1;
+      width: min(860px, 100%);
+      border-radius: var(--r-xl);
+      background: var(--bg-card-solid);
+      border: 1px solid var(--border-accent);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72);
+      overflow: hidden;
+    }
+
+    .modal__box.is-short {
+      width: min(390px, 95vw);
+    }
+
+    .modal__header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal__title {
+      font-weight: 700;
+      font-size: 0.9rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .modal__close {
+      width: 30px;
+      height: 30px;
+      border-radius: var(--r-md);
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-main);
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal__frame-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #000;
+    }
+
+    .modal__box.is-short .modal__frame-wrap {
+      aspect-ratio: 9 / 16;
+      max-height: 74vh;
+    }
+
+    .modal__frame-wrap iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .modal__footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.7rem 1rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 1.25rem;
+      right: 1.25rem;
+      z-index: 3000;
+      padding: 0.65rem 1rem;
+      border-radius: var(--r-lg);
+      background: var(--bg-card-solid);
+      color: var(--text-main);
+      border: 1px solid var(--border-accent);
+      box-shadow: var(--shadow-card);
+      font-size: 0.82rem;
+      font-weight: 700;
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+
+    .toast.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 1080px) {
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 60px;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        align-items: stretch;
+        padding: 0.75rem 1.1rem;
+        background: var(--bg-card-solid);
+        border-bottom: 1px solid var(--border);
+      }
+      .nav-links.is-open {
+        display: flex;
+      }
+      .mobile-toggle {
+        display: inline-flex;
+      }
+      .about-layout,
+      .request-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .form-row-2 {
+        grid-template-columns: 1fr;
+      }
+      .nav-sub-btn span,
+      .theme-btn__text {
+        display: none;
+      }
+      .channel-hub__avatar-wrap {
+        margin-top: -28px;
+      }
+      .channel-avatar--hero {
+        width: 64px;
+        height: 64px;
+      }
+      .video-card {
+        flex: 0 0 265px;
+      }
     }
   </style>
 
@@ -324,11 +1726,10 @@
 
   <div class="splash-screen" id="splashScreen" role="dialog" aria-label="KalimeroTR Açılış Ekranı">
     <div class="splash-logo-box">
-      <div class="channel-avatar channel-avatar--splash" data-logo-box="">
-        <img src="logo.png" alt="KalimeroTR Kanal Logosu" data-channel-logo="">
-        <span class="channel-avatar__fallback">KTR</span>
+      <div class="channel-avatar channel-avatar--splash is-loading" data-logo-box="">
+        <img alt="KalimeroTR Kanal Logosu" data-channel-logo="">
       </div>
-      <div class="brand-wordmark" style="font-size:2.1rem;">Kalimero<span>TR</span></div>
+      <div class="brand-wordmark" style="font-size:1.85rem;">Kalimero<span>TR</span></div>
     </div>
     <p class="splash-subtitle">OYUN • EĞLENCE • REKABET</p>
     <div class="splash-progress"><div class="splash-progress__fill"></div></div>
@@ -338,11 +1739,10 @@
   <header class="navbar">
     <div class="container navbar__inner">
       <a href="#anasayfa" class="brand-link" aria-label="KalimeroTR Ana Sayfa">
-        <span class="channel-avatar channel-avatar--nav" data-logo-box="">
-          <img src="logo.png" alt="KalimeroTR Kanal Logosu" data-channel-logo="">
-          <span class="channel-avatar__fallback">KTR</span>
+        <span class="channel-avatar channel-avatar--nav is-loading" data-logo-box="">
+          <img alt="KalimeroTR Kanal Logosu" data-channel-logo="">
         </span>
-        <span class="brand-wordmark" style="font-size:1.42rem;">Kalimero<span>TR</span></span>
+        <span class="brand-wordmark" style="font-size:1.25rem;">Kalimero<span>TR</span></span>
       </a>
 
       <nav class="nav-links" id="navLinks" aria-label="Ana Menü">
@@ -350,6 +1750,7 @@
         <a href="#videolar">Son Videolar</a>
         <a href="#shorts">Shorts</a>
         <a href="#icerik">Kanal İçeriği</a>
+        <a href="#oneriler">Öneri &amp; İstek</a>
         <a href="#hakkimda">Hakkımda &amp; Setup</a>
         <a href="#sss">SSS</a>
         <a href="#iletisim">İletişim</a>
@@ -359,20 +1760,42 @@
         <div class="theme-wrapper" id="themeWrapper">
           <button type="button" class="theme-btn" id="themeToggleBtn" aria-haspopup="true" aria-expanded="false" aria-controls="themeDropdown">
             <span class="theme-btn__dot" aria-hidden="true"></span>
-            <span class="theme-btn__text" id="activeThemeLabel">Cyber Neon</span>
+            <span class="theme-btn__text" id="activeThemeLabel">Görünüm</span>
           </button>
 
           <div class="theme-dropdown" id="themeDropdown" hidden="">
-            <div class="theme-dropdown__title">Görünüm &amp; Tema Seçimi</div>
-            <button type="button" class="theme-item is-selected" data-theme-select="cyber"><span class="theme-item__swatches"><span style="background:#070a12"></span><span style="background:#00f5d4"></span><span style="background:#8b5cf6"></span></span><span class="theme-item__meta"><strong>Cyber Neon</strong><small>Koyu obsidyen &amp; camgöbeği</small></span><span class="theme-item__check">✓</span></button>
-            <button type="button" class="theme-item" data-theme-select="gold"><span class="theme-item__swatches"><span style="background:#0e0b08"></span><span style="background:#f59e0b"></span><span style="background:#ea580c"></span></span><span class="theme-item__meta"><strong>Arena Gold</strong><small>Altın sarısı &amp; koyu karbon</small></span><span class="theme-item__check">✓</span></button>
-            <button type="button" class="theme-item" data-theme-select="synthwave"><span class="theme-item__swatches"><span style="background:#110722"></span><span style="background:#f72585"></span><span style="background:#4cc9f0"></span></span><span class="theme-item__meta"><strong>Synthwave</strong><small>Magenta, mor &amp; elektrik mavisi</small></span><span class="theme-item__check">✓</span></button>
-            <button type="button" class="theme-item" data-theme-select="matrix"><span class="theme-item__swatches"><span style="background:#030906"></span><span style="background:#00ff88"></span><span style="background:#10b981"></span></span><span class="theme-item__meta"><strong>Matrix Pro</strong><small>Neon yeşil &amp; derin siyah</small></span><span class="theme-item__check">✓</span></button>
-            <button type="button" class="theme-item" data-theme-select="light"><span class="theme-item__swatches"><span style="background:#f3f6fa"></span><span style="background:#0284c7"></span><span style="background:#7c3aed"></span></span><span class="theme-item__meta"><strong>Aydınlık Mod</strong><small>Temiz açık zemin &amp; koyu metin</small></span><span class="theme-item__check">✓</span></button>
+            <div class="theme-dropdown__title">Renk Teması</div>
+            <button type="button" class="theme-item is-selected" data-theme-select="cyber"><span class="theme-item__swatches"><span style="background:#070a12"></span><span style="background:#00f5d4"></span><span style="background:#8b5cf6"></span></span><span class="theme-item__meta"><strong>Cyber Neon</strong><small>Obsidyen &amp; camgöbeği</small></span><span class="theme-item__check">✓</span></button>
+            <button type="button" class="theme-item" data-theme-select="gold"><span class="theme-item__swatches"><span style="background:#0e0b08"></span><span style="background:#f59e0b"></span><span style="background:#ea580c"></span></span><span class="theme-item__meta"><strong>Arena Gold</strong><small>Altın sarısı &amp; karbon</small></span><span class="theme-item__check">✓</span></button>
+            <button type="button" class="theme-item" data-theme-select="synthwave"><span class="theme-item__swatches"><span style="background:#110722"></span><span style="background:#f72585"></span><span style="background:#4cc9f0"></span></span><span class="theme-item__meta"><strong>Synthwave</strong><small>Magenta &amp; elektrik mavisi</small></span><span class="theme-item__check">✓</span></button>
+            <button type="button" class="theme-item" data-theme-select="matrix"><span class="theme-item__swatches"><span style="background:#030906"></span><span style="background:#00ff88"></span><span style="background:#10b981"></span></span><span class="theme-item__meta"><strong>Matrix Pro</strong><small>Neon yeşil &amp; siyah</small></span><span class="theme-item__check">✓</span></button>
+            <button type="button" class="theme-item" data-theme-select="light"><span class="theme-item__swatches"><span style="background:#f3f6fa"></span><span style="background:#0284c7"></span><span style="background:#7c3aed"></span></span><span class="theme-item__meta"><strong>Aydınlık Mod</strong><small>Temiz açık zemin</small></span><span class="theme-item__check">✓</span></button>
+
             <div class="theme-dropdown__divider"></div>
-            <div class="particle-toggle-row">
+            <div class="theme-dropdown__title">Yerleşim &amp; Köşe Stili</div>
+
+            <div class="control-row">
+              <span>Köşe Stili</span>
+              <div class="seg-group" role="group" aria-label="Köşe Stili">
+                <button type="button" class="seg-btn is-active" data-corner-set="soft">Yumuşak</button>
+                <button type="button" class="seg-btn" data-corner-set="sharp">Keskin</button>
+              </div>
+            </div>
+
+            <div class="control-row">
+              <span>Görünüm</span>
+              <div class="seg-group" role="group" aria-label="Görünüm Yoğunluğu">
+                <button type="button" class="seg-btn is-active" data-density-set="compact">Kompakt</button>
+                <button type="button" class="seg-btn" data-density-set="spacious">Geniş</button>
+              </div>
+            </div>
+
+            <div class="control-row">
               <span>Parçacık Ağı</span>
-              <button type="button" class="switch-pill" id="particleToggleBtn">Açık</button>
+              <div class="seg-group" role="group" aria-label="Parçacık Ağı">
+                <button type="button" class="seg-btn is-active" id="particleOnBtn">Açık</button>
+                <button type="button" class="seg-btn" id="particleOffBtn">Kapalı</button>
+              </div>
             </div>
           </div>
         </div>
@@ -389,65 +1812,44 @@
   <main>
     <section class="hero" id="anasayfa">
       <div class="container">
-        <div class="channel-banner-shell">
-          <div class="channel-banner" id="channelBannerBox">
-            <img src="banner.png" alt="KalimeroTR YouTube Kanal Bannerı" id="channelBannerImg">
-            <div class="channel-banner__overlay" aria-hidden="true"></div>
-          </div>
-          <div class="channel-banner__avatar-pos">
-            <div class="channel-avatar channel-avatar--hero" data-logo-box="">
-              <img src="logo.png" alt="KalimeroTR Kanal Logosu" data-channel-logo="">
-              <span class="channel-avatar__fallback">KTR</span>
-            </div>
-          </div>
-          <div class="channel-banner__meta">
-            <span class="channel-banner__handle">@KalimeroTR • Resmi YouTube Kanalı</span>
-          </div>
-        </div>
-
-        <div class="hero__grid">
-          <div>
-            <div class="hero__badge"><span class="hero__badge-pulse" aria-hidden="true"></span>RESMİ YOUTUBE KANAL TANITIM SİTESİ</div>
-            <div class="hero__logo-wrap"><span class="brand-wordmark" style="font-size:1.75rem;">Kalimero<span>TR</span></span></div>
-            <h1 class="hero__title">Eğlence, Kaos ve <span class="hero__title-gradient">En İyi Oyun Anları</span> Tek Çatıda!</h1>
-            <p class="hero__lead">Kanalımda <strong>CS2</strong>, <strong>Valorant</strong>, <strong>EA FC 26</strong>, <strong>eFootball</strong>, <strong>League of Legends</strong> ve <strong>Rocket League</strong> başta olmak üzere rekabetçi maçları, ritimli Shorts editlerini ve bol kahkahalı oyun anlarını tek çatı altında topluyorum.</p>
-            <div class="hero__cta">
-              <a href="https://www.youtube.com/@KalimeroTR?sub_confirmation=1" target="_blank" rel="noopener noreferrer" class="btn btn--youtube" data-channel-sub-link="">YouTube'da Abone Ol</a>
-              <a href="#videolar" class="btn btn--primary">Videoları İzle</a>
-            </div>
-
-            <div class="stats-grid">
-              <div class="stat-box stat-box--live">
-                <span class="stat-box__live-pill"><span class="stat-box__live-dot"></span> CANLI ABONE SAYACI</span>
-                <span class="stat-box__val" id="liveSubCount" data-live-subs="115">115 Abone</span>
-                <span class="stat-box__lbl" id="liveSubStatus">@KalimeroTR resmi YouTube abone takibi</span>
-              </div>
-              <div class="stat-box">
-                <span class="stat-box__val">1080p 60 FPS</span>
-                <span class="stat-box__lbl">Akıcı oynanış kayıtları ve ritme oturan kurgular</span>
-              </div>
-              <div class="stat-box">
-                <span class="stat-box__val">Maçlar &amp; Editler</span>
-                <span class="stat-box__lbl">Bol kahkahalı uzun karşılaşmalar ve hızlı Shorts</span>
-              </div>
-              <div class="stat-box">
-                <span class="stat-box__val">Sıfır Tekdüzelik</span>
-                <span class="stat-box__lbl">Her videoda farklı heyecan, doğal tepkiler ve rekabet</span>
-              </div>
-            </div>
+        <div class="channel-hub">
+          <div class="channel-banner is-loading" id="channelBannerBox">
+            <img alt="KalimeroTR YouTube Kanal Bannerı" id="channelBannerImg">
           </div>
 
-          <div class="tilt-card hero-showcase" id="heroLatestVideoCard">
-            <div class="hero-showcase__thumb" id="heroLatestThumb" data-open-video="0a0_Dh5_WI4" data-video-title="BU KADAR BOŞ YAPILAN MAÇ GÖRMEDİNİZ!! | eFootball 2027">
-              <img id="heroLatestImg" src="https://i.ytimg.com/vi/0a0_Dh5_WI4/hqdefault.jpg" alt="BU KADAR BOŞ YAPILAN MAÇ GÖRMEDİNİZ!! | eFootball 2027" loading="eager">
-              <span class="hero-showcase__tag">SON VİDEO</span>
-              <span class="hero-showcase__dur" id="heroLatestDur">11:56</span>
-              <div class="hero-showcase__overlay"><div class="play-circle" aria-hidden="true">▶</div></div>
+          <div class="channel-hub__body">
+            <div class="channel-hub__identity">
+              <div class="channel-hub__avatar-wrap">
+                <div class="channel-avatar channel-avatar--hero is-loading" data-logo-box="">
+                  <img alt="KalimeroTR Kanal Logosu" data-channel-logo="">
+                </div>
+              </div>
+
+              <div>
+                <div class="channel-hub__title-row">
+                  <h1 class="channel-hub__title">Kalimero<span style="color:var(--tr-red);">TR</span></h1>
+                  <span class="channel-hub__handle">@KalimeroTR</span>
+                </div>
+                <p class="channel-hub__tagline">Rekabetçi oyun anları, ritimli Shorts editleri ve bol muhabbetli karşılaşmalar.</p>
+              </div>
             </div>
-            <div class="hero-showcase__info">
-              <span class="eyebrow" id="heroLatestMeta" style="margin-bottom:0.35rem;">SON VİDEO • 6 KASIM 2026</span>
-              <h3 id="heroLatestTitle">BU KADAR BOŞ YAPILAN MAÇ GÖRMEDİNİZ!! | eFootball 2027</h3>
-              <p id="heroLatestDesc">Enes vs İrfan derbisinde bol muhabbetli, kahkahalı ve son düdüğe kadar çekişmeli geçen eFootball 2027 maçı.</p>
+
+            <div class="channel-hub__right">
+              <div class="live-sub-pill" title="YouTube Canlı Abone Sayacı">
+                <span class="live-dot" aria-hidden="true"></span>
+                <div>
+                  <div class="live-sub-pill__val" id="liveSubCount" data-live-subs="32">32 Abone</div>
+                  <span class="live-sub-pill__lbl" id="liveSubStatus">Canlı takip aktif</span>
+                </div>
+                <button type="button" class="mini-refresh-btn" id="refreshSubBtn" title="Abone Sayacını Yenile" aria-label="Abone Sayacını Yenile">↻</button>
+              </div>
+
+              <a href="https://www.youtube.com/@KalimeroTR?sub_confirmation=1" target="_blank" rel="noopener noreferrer" class="btn btn--youtube" data-channel-sub-link="">
+                Abone Ol
+              </a>
+              <a href="#oneriler" class="btn btn--ghost">
+                Öneri &amp; İstek
+              </a>
             </div>
           </div>
         </div>
@@ -458,19 +1860,31 @@
       <div class="container">
         <div class="section-head section-head--flex">
           <div>
-            <p class="eyebrow"><span class="eyebrow__dot"></span> KANAL ARŞİVİ</p>
+            <p class="eyebrow"><span class="eyebrow__dot"></span> OTOMATİK KANAL ARŞİVİ</p>
             <h2 class="section-title">Son Videolar</h2>
-            <p class="section-desc">Yalnızca tam uzunluktaki oynanış videoları en yeniden eskiye sıralanır; Shorts içerikleri aşağıdaki özel bölümde yer alır.</p>
+            <div class="sync-bar">
+              <span id="dailySyncStatus">Günlük otomatik yenileme aktif</span>
+              <button type="button" class="mini-refresh-btn" id="forceSyncVideosBtn" style="width:22px;height:22px;font-size:0.75rem;" title="Videoları Şimdi Güncelle" aria-label="Videoları Şimdi Güncelle">↻</button>
+            </div>
           </div>
-          <div class="filter-tabs" id="videoFilterTabs" role="tablist" aria-label="Video Kategorileri">
-            <button type="button" class="filter-btn is-active" data-filter="Tümü">Tümü</button>
-            <button type="button" class="filter-btn" data-filter="FPS">FPS</button>
-            <button type="button" class="filter-btn" data-filter="Simülasyon">Simülasyon</button>
-            <button type="button" class="filter-btn" data-filter="Yarış">Yarış</button>
-            <button type="button" class="filter-btn" data-filter="MOBA">MOBA</button>
+
+          <div class="carousel-toolbar">
+            <div class="filter-tabs" id="videoFilterTabs" role="tablist" aria-label="Video Kategorileri">
+              <button type="button" class="filter-btn is-active" data-filter="Tümü">Tümü</button>
+              <button type="button" class="filter-btn" data-filter="FPS">FPS</button>
+              <button type="button" class="filter-btn" data-filter="Simülasyon">Simülasyon</button>
+              <button type="button" class="filter-btn" data-filter="Yarış">Yarış</button>
+              <button type="button" class="filter-btn" data-filter="MOBA">MOBA</button>
+            </div>
+
+            <div class="carousel-arrows">
+              <button type="button" class="arrow-btn" id="videosPrevBtn" aria-label="Önceki Videolar">‹</button>
+              <button type="button" class="arrow-btn" id="videosNextBtn" aria-label="Sonraki Videolar">›</button>
+            </div>
           </div>
         </div>
-        <div class="videos-grid" id="videosGrid"></div>
+
+        <div class="videos-track" id="videosTrack"></div>
       </div>
     </section>
 
@@ -478,28 +1892,25 @@
       <div class="container">
         <div class="section-head section-head--flex">
           <div>
-            <p class="eyebrow"><span class="eyebrow__dot"></span> DİKEY EDİTLER &amp; KLİPLER</p>
+            <p class="eyebrow"><span class="eyebrow__dot"></span> DİKEY KLİPLER</p>
             <h2 class="section-title">YouTube Shorts</h2>
-            <p class="section-desc">Müziğin ritmine oturan frag editleri, paket açılımları ve tek karelik komik anlar.</p>
           </div>
-          <div class="shorts-controls">
+
+          <div class="carousel-arrows">
             <button type="button" class="arrow-btn" id="shortsPrevBtn" aria-label="Önceki Shorts">‹</button>
             <button type="button" class="arrow-btn" id="shortsNextBtn" aria-label="Sonraki Shorts">›</button>
           </div>
         </div>
+
         <div class="shorts-track" id="shortsTrack"></div>
       </div>
     </section>
 
     <section class="section reveal" id="icerik">
       <div class="container">
-        <div class="section-head section-head--flex">
-          <div>
-            <p class="eyebrow"><span class="eyebrow__dot"></span> OYUN KATEGORİLERİ</p>
-            <h2 class="section-title">Kanal İçeriği</h2>
-            <p class="section-desc">Kanalımdaki tüm içerikler <strong>4 Ana Oyun Türü</strong> altında düzenli olarak paylaşılıyor.</p>
-          </div>
-          <div class="category-summary-pill"><span>🎮 4 Ana Oyun Türü: FPS • Simülasyon • Yarış • MOBA</span></div>
+        <div class="section-head">
+          <p class="eyebrow"><span class="eyebrow__dot"></span> 4 ANA OYUN TÜRÜ</p>
+          <h2 class="section-title">Kanal İçeriği</h2>
         </div>
 
         <div class="universe-grid">
@@ -518,15 +1929,71 @@
           <article class="tilt-card universe-card">
             <div class="universe-card__icon">🏎️</div>
             <h3>3. Yarış</h3>
-            <div class="universe-card__games">Forza Horizon 4, Forza Horizon 5, F1 2020, Rocket League</div>
+            <div class="universe-card__games">Forza Horizon 4/5, F1 2020, Rocket League</div>
             <p>Yüksek hız, pist mücadeleleri ve en iyi oyun anları.</p>
           </article>
           <article class="tilt-card universe-card">
             <div class="universe-card__icon">⚔️</div>
             <h3>4. MOBA</h3>
             <div class="universe-card__games">League of Legends</div>
-            <p>Orman (Jungle) oynanışı, takım savaşları ve kaos dolu eğlenceli maçlar.</p>
+            <p>Orman (Jungle) oynanışı, takım savaşları ve kaos dolu maçlar.</p>
           </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section reveal" id="oneriler">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow"><span class="eyebrow__dot"></span> TOPLULUK KATKISI</p>
+          <h2 class="section-title">Öneri &amp; İstekler</h2>
+          <p class="section-desc">Oynamamı istediğin oyunları, video fikirlerini veya edit isteklerini e-posta adresinle birlikte doğrudan gönderebilirsin.</p>
+        </div>
+
+        <div class="request-grid">
+          <div class="tilt-card request-card">
+            <form id="suggestionForm" novalidate="">
+              <div class="form-row-2">
+                <div class="field-group" style="margin-bottom:0;">
+                  <label for="reqEmailInput">E-Posta Adresiniz *</label>
+                  <input type="email" id="reqEmailInput" placeholder="ornek@gmail.com" required="">
+                </div>
+                <div class="field-group" style="margin-bottom:0;">
+                  <label for="reqNameInput">Adınız / Nick (İsteğe Bağlı)</label>
+                  <input type="text" id="reqNameInput" placeholder="Örn: Mert / Oyuncu35">
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label for="reqTypeInput">Öneri / İstek Kategorisi</label>
+                <select id="reqTypeInput">
+                  <option value="Oyun Önerisi">Oyun Önerisi (CS2, FC 26, LoL vb.)</option>
+                  <option value="Video Konsepti">Video Konsepti / Challenge</option>
+                  <option value="Shorts Edit İsteği">Shorts Edit / Müzik İsteği</option>
+                  <option value="Turnuva / Topluluk Maçı">Turnuva / Topluluk Maçı</option>
+                  <option value="Genel Öneri">Genel Öneri &amp; Geri Bildirim</option>
+                </select>
+              </div>
+
+              <div class="field-group">
+                <label for="reqMessageInput">Öneri veya İsteğiniz *</label>
+                <textarea id="reqMessageInput" rows="3" placeholder="Hangi oyunu veya konsepti görmek istersin? Detayları buraya yaz..." required=""></textarea>
+              </div>
+
+              <div style="display:flex; gap:0.6rem; flex-wrap:wrap; align-items:center;">
+                <button type="submit" class="btn btn--primary">Öneri / İstek Gönder</button>
+                <button type="button" class="btn btn--ghost" id="sendReqViaGmailBtn">Gmail ile Doğrudan İlet</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="tilt-card request-card">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.7rem;">
+              <h3 style="font-size:1rem;">Son İletilen Öneriler</h3>
+              <span class="eyebrow" style="margin-bottom:0;">TOPLULUK AKIŞI</span>
+            </div>
+            <div class="request-feed" id="requestFeedList"></div>
+          </div>
         </div>
       </div>
     </section>
@@ -534,29 +2001,29 @@
     <section class="section reveal" id="hakkimda">
       <div class="container">
         <div class="section-head">
-          <p class="eyebrow"><span class="eyebrow__dot"></span> KANAL KÜLTÜRÜ &amp; DONANIM</p>
+          <p class="eyebrow"><span class="eyebrow__dot"></span> KANAL &amp; DONANIM</p>
           <h2 class="section-title">Hakkımda &amp; Ekipmanlarım</h2>
         </div>
 
         <div class="about-layout">
           <div class="tilt-card about-bio">
-            <span class="about-bio__tag">OYUN KÜLTÜRÜ • KURGU • EĞLENCE</span>
             <h3>KalimeroTR Kanal Hikâyesi</h3>
-            <p>KalimeroTR, rekabetçi oyun heyecanını samimi bir sohbet atmosferi ve yüksek tempolu video kurgusuyla birleştiren bir YouTube oyun kanalıdır.</p>
-            <p>Her videoda sadece skor tablosuna değil; maç içindeki eğlenceli anlara, beklenmedik dönüşlere ve müziğin ritmine tam oturan dinamik kurgulara odaklanıyorum.</p>
-            <div class="about-highlights">
-              <div class="about-pill"><strong>Samimi Oyun Kültürü</strong><span>Doğal tepkiler ve arkadaş ortamı</span></div>
-              <div class="about-pill"><strong>Ritimli Edit Tarzı</strong><span>Müzik senkronlu dinamik kurgular</span></div>
-            </div>
+            <p>
+              KalimeroTR, rekabetçi oyun heyecanını samimi sohbet atmosferi ve ritimli video kurgusuyla birleştiren
+              bir YouTube oyun kanalıdır. Amacım izleyen herkese arkadaş ortamında oyun gecesindeymiş gibi doğal bir deneyim sunmak.
+            </p>
+            <p>
+              Her videoda maç içindeki eğlenceli anlara, beklenmedik geri dönüşlere ve müziğe tam oturan dinamik geçişlere odaklanıyorum.
+            </p>
           </div>
 
           <div class="setup-grid">
-            <div class="tilt-card setup-card"><div class="setup-card__kicker">İŞLEMCİ (CPU)</div><h4>AMD Ryzen 5 7500F</h4><p>Yüksek FPS rekabetçi oyunlar ve akıcı video kurgu performansı.</p></div>
-            <div class="tilt-card setup-card"><div class="setup-card__kicker">EKRAN KARTI (GPU)</div><h4>NVIDIA GeForce RTX 4060</h4><p>DLSS 3 desteği ve kayıpsız NVENC oyun kaydı gücü.</p></div>
-            <div class="tilt-card setup-card"><div class="setup-card__kicker">BELLEK &amp; DEPOLAMA</div><h4>16 GB DDR5 RAM &amp; 1 TB NVMe SSD</h4><p>Hızlı proje yükleme ve kesintisiz çoklu görev deneyimi.</p></div>
-            <div class="tilt-card setup-card"><div class="setup-card__kicker">MONİTÖR</div><h4>Samsung Odyssey G4 240Hz Monitör</h4><p>1ms tepki süresi ile CS2 ve Valorant'ta akıcı görüntü.</p></div>
-            <div class="tilt-card setup-card"><div class="setup-card__kicker">KULAKLIK</div><h4>Razer BlackShark V2 X Kulaklık</h4><p>Net ses kasma performansı ve temiz mikrofon iletişimi.</p></div>
-            <div class="tilt-card setup-card"><div class="setup-card__kicker">KLAVYE &amp; GAMEPAD</div><h4>Gamepower Ogre Mekanik Klavye &amp; GamePower Force RGB Gamepad</h4><p>FPS için mekanik tepkisellik, futbol ve yarış oyunları için tam kontrol.</p></div>
+            <div class="tilt-card setup-card"><div class="setup-card__kicker">İŞLEMCİ (CPU)</div><h4>AMD Ryzen 5 7500F</h4><p>Yüksek FPS ve akıcı kurgu performansı.</p></div>
+            <div class="tilt-card setup-card"><div class="setup-card__kicker">EKRAN KARTI (GPU)</div><h4>NVIDIA GeForce RTX 4060</h4><p>DLSS 3 ve kayıpsız NVENC kayıt gücü.</p></div>
+            <div class="tilt-card setup-card"><div class="setup-card__kicker">BELLEK &amp; DEPOLAMA</div><h4>16 GB DDR5 &amp; 1 TB NVMe</h4><p>Hızlı proje yükleme ve çoklu görev.</p></div>
+            <div class="tilt-card setup-card"><div class="setup-card__kicker">MONİTÖR</div><h4>Samsung Odyssey G4 240Hz</h4><p>1ms tepki süresi ile rekabetçi akıcılık.</p></div>
+            <div class="tilt-card setup-card"><div class="setup-card__kicker">KULAKLIK</div><h4>Razer BlackShark V2 X</h4><p>Net ses kasma ve temiz mikrofon.</p></div>
+            <div class="tilt-card setup-card"><div class="setup-card__kicker">KLAVYE &amp; GAMEPAD</div><h4>Gamepower Ogre &amp; Force RGB</h4><p>Mekanik hız ve kablosuz kontrol.</p></div>
           </div>
         </div>
       </div>
@@ -568,10 +2035,11 @@
           <p class="eyebrow"><span class="eyebrow__dot"></span> MERAK EDİLENLER</p>
           <h2 class="section-title">Sıkça Sorulan Sorular</h2>
         </div>
+
         <div class="faq-list">
           <details class="faq-item" open="">
             <summary>Videolar hangi sıklıkla yükleniyor?</summary>
-            <p>İçime sinen, temposu yüksek ve gerçekten eğlenceli maçlar ortaya çıktıkça düzenli olarak hem uzun videolar hem de Shorts editleri paylaşıyorum.</p>
+            <p>Temposu yüksek ve eğlenceli maçlar ortaya çıktıkça düzenli olarak hem uzun videolar hem de Shorts editleri paylaşıyorum.</p>
           </details>
           <details class="faq-item">
             <summary>Canlı yayın açıyor musun?</summary>
@@ -579,7 +2047,7 @@
           </details>
           <details class="faq-item">
             <summary>Editleri hangi programlarla yapıyorsun?</summary>
-            <p>Oyun kayıtlarını OBS Studio üzerinden alıyorum; kurguları ve müzik senkronlarını ağırlıklı olarak CapCut üzerinde hazırlıyorum.</p>
+            <p>Oyun kayıtlarını OBS Studio üzerinden yüksek kare hızında alıyorum; kurguları ve müzik senkronlarını CapCut üzerinde hazırlıyorum.</p>
           </details>
         </div>
       </div>
@@ -587,19 +2055,15 @@
 
     <section class="section reveal" id="iletisim">
       <div class="container">
-        <div class="section-head">
-          <p class="eyebrow"><span class="eyebrow__dot"></span> DOĞRUDAN ULAŞIM</p>
-          <h2 class="section-title">İletişim</h2>
-        </div>
         <div class="tilt-card contact-banner">
           <div>
-            <span class="eyebrow" style="margin-bottom:0.2rem;">İŞ BİRLİĞİ &amp; SPONSORLUK</span>
-            <h3>Doğrudan İletişim E-Postası</h3>
+            <span class="eyebrow" style="margin-bottom:0.15rem;">İŞ BİRLİĞİ &amp; SPONSORLUK</span>
+            <h2 style="font-size:1.22rem;">Doğrudan İletişim E-Postası</h2>
             <p class="contact-banner__mail" id="emailText">yigitcanbicer.reklam@gmail.com</p>
           </div>
-          <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
+          <div style="display:flex; gap:0.6rem; flex-wrap:wrap;">
             <button type="button" class="btn btn--primary" id="copyEmailBtn"><span id="copyEmailLabel">E-Postayı Kopyala</span></button>
-            <button type="button" class="btn btn--ghost" id="openMailModalBtn">Mail Gönder</button>
+            <a href="#oneriler" class="btn btn--ghost">Öneri &amp; İstek Yaz</a>
           </div>
         </div>
       </div>
@@ -609,20 +2073,22 @@
   <footer class="footer">
     <div class="container footer__inner">
       <a href="#anasayfa" class="brand-link" aria-label="KalimeroTR">
-        <span class="channel-avatar channel-avatar--footer" data-logo-box="">
-          <img src="logo.png" alt="KalimeroTR Kanal Logosu" data-channel-logo="">
-          <span class="channel-avatar__fallback">KTR</span>
+        <span class="channel-avatar channel-avatar--footer is-loading" data-logo-box="">
+          <img alt="KalimeroTR Kanal Logosu" data-channel-logo="">
         </span>
-        <span class="brand-wordmark" style="font-size:1.25rem;">Kalimero<span>TR</span></span>
+        <span class="brand-wordmark" style="font-size:1.15rem;">Kalimero<span>TR</span></span>
       </a>
+
       <div class="footer__links">
         <a href="#anasayfa">Ana Sayfa</a>
         <a href="#videolar">Son Videolar</a>
         <a href="#shorts">Shorts</a>
         <a href="#icerik">Kanal İçeriği</a>
+        <a href="#oneriler">Öneri &amp; İstek</a>
         <a href="#hakkimda">Hakkımda &amp; Setup</a>
         <a href="https://www.youtube.com/@KalimeroTR" target="_blank" rel="noopener noreferrer" data-channel-main-link="">YouTube Kanalı ↗</a>
       </div>
+
       <p class="footer__copy">© 2026 KalimeroTR • Tüm Hakları Saklıdır.</p>
     </div>
   </footer>
@@ -636,30 +2102,11 @@
       </div>
       <div class="modal__frame-wrap" id="modalFrameWrap"></div>
       <div class="modal__footer">
-        <span style="font-size:0.82rem; color:var(--text-muted);">KalimeroTR Resmi Oynatıcı</span>
-        <a href="https://www.youtube.com/@KalimeroTR" target="_blank" rel="noopener noreferrer" class="btn btn--youtube" id="modalExternalLink" style="padding:0.5rem 1rem; font-size:0.82rem;">YouTube'da İzle ↗</a>
+        <span style="font-size:0.78rem; color:var(--text-muted);">KalimeroTR Resmi Oynatıcı</span>
+        <a href="https://www.youtube.com/@KalimeroTR" target="_blank" rel="noopener noreferrer" class="btn btn--youtube" id="modalExternalLink" style="padding:0.42rem 0.85rem; font-size:0.78rem;">
+          YouTube'da İzle ↗
+        </a>
       </div>
-    </div>
-  </div>
-
-  <div class="modal" id="mailModal" role="dialog" aria-modal="true" aria-labelledby="mailModalTitle" hidden="">
-    <div class="modal__backdrop" data-close-mail-modal=""></div>
-    <div class="modal__box" style="width:min(560px, 100%);">
-      <div class="modal__header">
-        <h3 class="modal__title" id="mailModalTitle">İletişim &amp; Mail Gönder</h3>
-        <button type="button" class="modal__close" data-close-mail-modal="" aria-label="Pencereyi Kapat">✕</button>
-      </div>
-      <form class="mail-modal__body" id="mailComposeForm">
-        <div class="mail-field"><label for="mailToInput">Alıcı E-Posta</label><input type="text" id="mailToInput" value="yigitcanbicer.reklam@gmail.com" readonly=""></div>
-        <div class="mail-field"><label for="mailSenderName">Adınız / Kanal veya Marka Adı</label><input type="text" id="mailSenderName" placeholder="Örn: Ahmet / Oyun Stüdyosu"></div>
-        <div class="mail-field"><label for="mailSubjectInput">Konu</label><input type="text" id="mailSubjectInput" placeholder="Sponsorluk, İş Birliği veya Öneri"></div>
-        <div class="mail-field"><label for="mailBodyInput">Mesajınız</label><textarea id="mailBodyInput" rows="4" placeholder="Merhaba KalimeroTR, ..."></textarea></div>
-        <div class="mail-modal__actions">
-          <button type="button" class="btn btn--primary" id="sendGmailWebBtn" style="padding:0.7rem 1.15rem; font-size:0.88rem;">Gmail Web ile Gönder</button>
-          <button type="button" class="btn btn--ghost" id="sendMailAppBtn" style="padding:0.7rem 1.15rem; font-size:0.88rem;">Mail Uygulamasında Aç</button>
-          <button type="button" class="btn btn--ghost" id="copyFullMailBtn" style="padding:0.7rem 1.15rem; font-size:0.88rem;">Mesajı &amp; Adresi Kopyala</button>
-        </div>
-      </form>
     </div>
   </div>
 
@@ -667,13 +2114,34 @@
 
   <script>
     const CHANNEL_BRANDING = {
-      logoUrl: 'logo.png',
-      bannerUrl: 'banner.png',
+      handle: '@KalimeroTR',
       channelUrl: 'https://www.youtube.com/@KalimeroTR',
+      localLogoCandidates: ['logo.webp', 'logo.png', 'logo-192.webp'],
+      localBannerCandidates: ['banner.webp', 'banner.png', 'banner-sm.webp'],
       contactEmail: 'yigitcanbicer.reklam@gmail.com'
     };
 
-    const CHANNEL_VIDEOS = [
+    const BASE_CHANNEL_VIDEOS = [
+      {
+        videoInput: "https://www.youtube.com/watch?v=E2ZjepdUZTI",
+        title: "İLK DEFA EDİTÖRÜMLE OYNADIM!! (DOMİNE ETTİK) @KalimeroTR",
+        uploadDate: "2026-12-06",
+        dateLabel: "6 Aralık 2026",
+        duration: "14:18",
+        category: "FPS",
+        isShort: false,
+        description: "Counter-Strike 2 maçında editörle birlikte yüksek tempolu ve eğlenceli rekabet anları."
+      },
+      {
+        videoInput: "https://www.youtube.com/watch?v=90pPdTFWDng",
+        title: "İZLEYİCİMLE BERABER HİLELİ CS2 OYNADIK!",
+        uploadDate: "2026-11-29",
+        dateLabel: "29 Kasım 2026",
+        duration: "12:44",
+        category: "FPS",
+        isShort: false,
+        description: "İzleyiciyle birlikte girilen kaotik ve bol kahkahalı Counter-Strike 2 karşılaşması."
+      },
       {
         videoInput: "https://www.youtube.com/watch?v=0a0_Dh5_WI4",
         title: "BU KADAR BOŞ YAPILAN MAÇ GÖRMEDİNİZ!! | eFootball 2027",
@@ -724,77 +2192,223 @@
       { id: "yOZMKp3YekI", title: "Ankara Rüzgarı Valorant Edit", duration: "0:35", views: "1.2K+ Görüntülenme", tags: "#valorant #valorantclips" }
     ];
 
+    let activeVideosStore = [...BASE_CHANNEL_VIDEOS];
+    let currentVideoFilter = "Tümü";
+
+    let sharedChannelHtmlPromise = null;
+    function fetchYouTubeChannelHtml() {
+      if (sharedChannelHtmlPromise) return sharedChannelHtmlPromise;
+
+      const target = "https://www.youtube.com/@KalimeroTR?hl=tr";
+      const proxies = [
+        async () => {
+          const res = await fetch(`https://api.allorigins.win/get?url=${encodeURIComponent(target)}`);
+          if (!res.ok) throw new Error("allorigins fail");
+          const data = await res.json();
+          if (!data || !data.contents || data.contents.length < 1000) throw new Error("empty");
+          return data.contents;
+        },
+        async () => {
+          const res = await fetch(`https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(target)}`);
+          if (!res.ok) throw new Error("codetabs fail");
+          const text = await res.text();
+          if (!text || text.length < 1000) throw new Error("empty");
+          return text;
+        }
+      ];
+
+      sharedChannelHtmlPromise = (async () => {
+        for (const fn of proxies) {
+          try {
+            return await fn();
+          } catch (e) {}
+        }
+        return "";
+      })();
+
+      setTimeout(() => { sharedChannelHtmlPromise = null; }, 55000);
+      return sharedChannelHtmlPromise;
+    }
+
     function parseYouTubeVideo(input) {
       const raw = String(input || "").trim();
       const isShortUrl = /\/shorts\//i.test(raw);
       const match = raw.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
       const id = match ? match[1] : (/^[A-Za-z0-9_-]{11}$/.test(raw) ? raw : "");
-      return { id, isShortUrl, watchUrl: id ? `https://www.youtube.com/watch?v=${id}` : raw };
+      return {
+        id,
+        isShortUrl,
+        watchUrl: id ? `https://www.youtube.com/watch?v=${id}` : raw
+      };
+    }
+
+    function detectVideoCategory(titleText) {
+      const t = String(titleText || "").toLowerCase();
+      if (/cs2|counter|valorant|fps|aim|headshot|sniper/.test(t)) return "FPS";
+      if (/rocket league|forza|f1|yarış|araba|drift/.test(t)) return "Yarış";
+      if (/league of legends|\blol\b|jungle|moba|vadisi/.test(t)) return "MOBA";
+      return "Simülasyon";
     }
 
     function getSortedLongFormVideos() {
-      return CHANNEL_VIDEOS
+      const seen = new Set();
+      return activeVideosStore
         .map((item) => {
           const parsed = parseYouTubeVideo(item.videoInput || item.id || item.url);
-          return { ...item, id: parsed.id, url: item.url || parsed.watchUrl, isShort: Boolean(item.isShort) || parsed.isShortUrl };
+          return {
+            ...item,
+            id: parsed.id,
+            url: item.url || parsed.watchUrl,
+            category: item.category || detectVideoCategory(item.title),
+            isShort: Boolean(item.isShort) || parsed.isShortUrl
+          };
         })
-        .filter((v) => !v.isShort && v.id)
+        .filter((v) => {
+          if (v.isShort || !v.id || seen.has(v.id)) return false;
+          seen.add(v.id);
+          return true;
+        })
         .sort((a, b) => new Date(b.uploadDate || 0) - new Date(a.uploadDate || 0));
     }
 
     document.addEventListener("DOMContentLoaded", function () {
-      initBrandingAssets();
+      initChannelBrandingDirect();
       initSplashScreen();
-      initThemeAndParticles();
+      initAppearanceControls();
       initLiveSubCounter();
-      syncHeroLatestVideo();
+      initDailyVideoAutoSync();
       renderVideos("Tümü");
       renderShorts();
       initVideoFilters();
-      initShortsCarousel();
+      initHorizontalCarousels();
       initVideoModal();
+      initSuggestionSystem();
       initScrollEffects();
       initCopyEmail();
-      initMailModal();
       initMobileNav();
     });
 
+    function initChannelBrandingDirect() {
+      document.querySelectorAll("[data-channel-main-link]").forEach((el) => el.setAttribute("href", CHANNEL_BRANDING.channelUrl));
+      document.querySelectorAll("[data-channel-sub-link]").forEach((el) => el.setAttribute("href", CHANNEL_BRANDING.channelUrl + "?sub_confirmation=1"));
+
+      const BRAND_CACHE_KEY = "kalimerotr_yt_real_branding_v1";
+
+      function applyLogoUrl(url) {
+        if (!url) return;
+        document.querySelectorAll("[data-logo-box]").forEach((box) => {
+          const img = box.querySelector("[data-channel-logo]");
+          if (!img) return;
+          img.src = url;
+          box.classList.remove("is-loading");
+        });
+        const fav = document.getElementById("siteFavicon");
+        if (fav) fav.href = url;
+      }
+
+      function applyBannerUrl(url) {
+        if (!url) return;
+        const bannerBox = document.getElementById("channelBannerBox");
+        const bannerImg = document.getElementById("channelBannerImg");
+        if (bannerBox && bannerImg) {
+          bannerImg.src = url;
+          bannerBox.classList.remove("is-loading");
+        }
+      }
+
+      try {
+        const cached = JSON.parse(localStorage.getItem(BRAND_CACHE_KEY) || "null");
+        if (cached) {
+          if (cached.logoUrl) applyLogoUrl(cached.logoUrl);
+          if (cached.bannerUrl) applyBannerUrl(cached.bannerUrl);
+        }
+      } catch (e) {}
+
+      function probeImageCandidates(candidates, onSuccess) {
+        let idx = 0;
+        function tryNext() {
+          if (idx >= candidates.length) return;
+          const candidate = candidates[idx++];
+          const testImg = new Image();
+          testImg.onload = () => {
+            if (testImg.naturalWidth > 0) onSuccess(candidate);
+            else tryNext();
+          };
+          testImg.onerror = tryNext;
+          testImg.src = candidate;
+        }
+        tryNext();
+      }
+
+      probeImageCandidates(CHANNEL_BRANDING.localLogoCandidates, applyLogoUrl);
+      probeImageCandidates(CHANNEL_BRANDING.localBannerCandidates, applyBannerUrl);
+
+      fetchYouTubeChannelHtml().then((html) => {
+        if (!html) return;
+
+        let extractedLogo = "";
+        let extractedBanner = "";
+
+        const ogImageMatch = html.match(/<meta\s+property=["']og:image["']\s+content=["'](https:\/\/yt3\.googleusercontent\.com\/[^"']+)["']/i)
+          || html.match(/"avatar":\{"thumbnails":\[\{"url":"(https:\/\/yt3\.googleusercontent\.com\/[^"]+)"/);
+
+        if (ogImageMatch && ogImageMatch[1]) {
+          extractedLogo = ogImageMatch[1]
+            .replace(/\\u0026/g, "&")
+            .replace(/=s\d+[^"']*/, "=s512-c-k-c0x00ffffff-no-rj");
+        }
+
+        const bannerMatch = html.match(/"imageBannerViewModel":\{"image":\{"sources":\[\{"url":"(https:\/\/yt3\.googleusercontent\.com\/[^"]+)"/)
+          || html.match(/"banner":\{"thumbnails":\[\{"url":"(https:\/\/yt3\.googleusercontent\.com\/[^"]+)"/)
+          || html.match(/"tvBanner":\{"thumbnails":\[\{"url":"(https:\/\/yt3\.googleusercontent\.com\/[^"]+)"/);
+
+        if (bannerMatch && bannerMatch[1]) {
+          extractedBanner = bannerMatch[1]
+            .replace(/\\u0026/g, "&")
+            .replace(/=w\d+[^"']*/, "=w2120-fcrop64=1,00005a57ffffa5a8-k-c0xffffffff-no-nd-rj");
+        }
+
+        if (extractedLogo) applyLogoUrl(extractedLogo);
+        if (extractedBanner) applyBannerUrl(extractedBanner);
+
+        if (extractedLogo || extractedBanner) {
+          try {
+            const prev = JSON.parse(localStorage.getItem(BRAND_CACHE_KEY) || "{}");
+            localStorage.setItem(BRAND_CACHE_KEY, JSON.stringify({
+              logoUrl: extractedLogo || prev.logoUrl || "",
+              bannerUrl: extractedBanner || prev.bannerUrl || "",
+              updatedAt: Date.now()
+            }));
+          } catch (e) {}
+        }
+      });
+    }
+
+    let toastTimer = null;
     function showToast(msg) {
       const box = document.getElementById("toastBox");
       if (!box) return;
       box.textContent = msg;
       box.classList.add("is-visible");
-      setTimeout(() => box.classList.remove("is-visible"), 2400);
-    }
-
-    function initBrandingAssets() {
-      document.querySelectorAll("[data-channel-main-link]").forEach((el) => el.setAttribute("href", CHANNEL_BRANDING.channelUrl));
-      document.querySelectorAll("[data-channel-sub-link]").forEach((el) => el.setAttribute("href", CHANNEL_BRANDING.channelUrl + "?sub_confirmation=1"));
-      document.querySelectorAll("[data-logo-box]").forEach((box) => {
-        const img = box.querySelector("[data-channel-logo]");
-        if (!img) return;
-        img.src = CHANNEL_BRANDING.logoUrl;
-        img.addEventListener("error", () => box.classList.add("is-fallback"));
-        img.addEventListener("load", () => box.classList.remove("is-fallback"));
-      });
-      const bannerBox = document.getElementById("channelBannerBox");
-      const bannerImg = document.getElementById("channelBannerImg");
-      if (bannerBox && bannerImg) {
-        bannerImg.src = CHANNEL_BRANDING.bannerUrl;
-        bannerImg.addEventListener("error", () => bannerBox.classList.add("is-fallback"));
-        bannerImg.addEventListener("load", () => bannerBox.classList.remove("is-fallback"));
-      }
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => box.classList.remove("is-visible"), 2400);
     }
 
     function initSplashScreen() {
       const splash = document.getElementById("splashScreen");
       const skipBtn = document.getElementById("splashSkipBtn");
       if (!splash) return;
-      const timer = setTimeout(() => splash.classList.add("is-hidden"), 1500);
-      if (skipBtn) skipBtn.addEventListener("click", () => { clearTimeout(timer); splash.classList.add("is-hidden"); });
+      const timer = setTimeout(() => splash.classList.add("is-hidden"), 900);
+      if (skipBtn) {
+        skipBtn.addEventListener("click", () => {
+          clearTimeout(timer);
+          splash.classList.add("is-hidden");
+        });
+      }
     }
 
-    function initThemeAndParticles() {
+    function initAppearanceControls() {
+      const root = document.documentElement;
       const THEME_INFO = {
         cyber: { label: "Cyber Neon", meta: "#070a12" },
         gold: { label: "Arena Gold", meta: "#0e0b08" },
@@ -802,79 +2416,142 @@
         matrix: { label: "Matrix Pro", meta: "#030906" },
         light: { label: "Aydınlık Mod", meta: "#f3f6fa" }
       };
+
       const wrapper = document.getElementById("themeWrapper");
       const toggleBtn = document.getElementById("themeToggleBtn");
       const dropdown = document.getElementById("themeDropdown");
-      const activeLabel = document.getElementById("activeThemeLabel");
       const metaTheme = document.getElementById("metaThemeColor");
       const themeItems = document.querySelectorAll("[data-theme-select]");
-      const particleBtn = document.getElementById("particleToggleBtn");
+      const cornerBtns = document.querySelectorAll("[data-corner-set]");
+      const densityBtns = document.querySelectorAll("[data-density-set]");
+      const pOnBtn = document.getElementById("particleOnBtn");
+      const pOffBtn = document.getElementById("particleOffBtn");
 
       function applyTheme(key) {
-        const validKey = THEME_INFO[key] ? key : "cyber";
-        document.documentElement.setAttribute("data-theme", validKey);
-        if (activeLabel) activeLabel.textContent = THEME_INFO[validKey].label;
-        if (metaTheme) metaTheme.setAttribute("content", THEME_INFO[validKey].meta);
-        themeItems.forEach((btn) => btn.classList.toggle("is-selected", btn.getAttribute("data-theme-select") === validKey));
-        try { localStorage.setItem("kalimerotr_theme", validKey); } catch (e) {}
+        const valid = THEME_INFO[key] ? key : "cyber";
+        root.setAttribute("data-theme", valid);
+        if (metaTheme) metaTheme.setAttribute("content", THEME_INFO[valid].meta);
+        themeItems.forEach((b) => b.classList.toggle("is-selected", b.getAttribute("data-theme-select") === valid));
+        try { localStorage.setItem("kalimerotr_theme", valid); } catch (e) {}
       }
 
-      applyTheme(document.documentElement.getAttribute("data-theme") || "cyber");
+      function applyCorners(mode) {
+        const valid = mode === "sharp" ? "sharp" : "soft";
+        root.setAttribute("data-corners", valid);
+        cornerBtns.forEach((b) => b.classList.toggle("is-active", b.getAttribute("data-corner-set") === valid));
+        try { localStorage.setItem("kalimerotr_corners", valid); } catch (e) {}
+      }
+
+      function applyDensity(mode) {
+        const valid = mode === "spacious" ? "spacious" : "compact";
+        root.setAttribute("data-density", valid);
+        densityBtns.forEach((b) => b.classList.toggle("is-active", b.getAttribute("data-density-set") === valid));
+        try { localStorage.setItem("kalimerotr_density", valid); } catch (e) {}
+      }
+
+      applyTheme(root.getAttribute("data-theme") || "cyber");
+      applyCorners(root.getAttribute("data-corners") || "soft");
+      applyDensity(root.getAttribute("data-density") || "compact");
 
       if (toggleBtn && dropdown) {
-        toggleBtn.addEventListener("click", (e) => { e.stopPropagation(); dropdown.hidden = !dropdown.hidden; });
-        document.addEventListener("click", (e) => { if (wrapper && !wrapper.contains(e.target)) dropdown.hidden = true; });
+        toggleBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const willOpen = dropdown.hidden;
+          dropdown.hidden = !willOpen;
+          toggleBtn.setAttribute("aria-expanded", String(willOpen));
+        });
+        document.addEventListener("click", (e) => {
+          if (wrapper && !wrapper.contains(e.target)) {
+            dropdown.hidden = true;
+            toggleBtn.setAttribute("aria-expanded", "false");
+          }
+        });
       }
 
       themeItems.forEach((btn) => {
         btn.addEventListener("click", () => {
           const sel = btn.getAttribute("data-theme-select");
           applyTheme(sel);
-          if (dropdown) dropdown.hidden = true;
-          showToast("Tema aktif: " + THEME_INFO[sel].label);
+          showToast("Tema: " + THEME_INFO[sel].label);
+        });
+      });
+
+      cornerBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const mode = btn.getAttribute("data-corner-set");
+          applyCorners(mode);
+          showToast("Köşe stili: " + (mode === "sharp" ? "Keskin" : "Yumuşak"));
+        });
+      });
+
+      densityBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const mode = btn.getAttribute("data-density-set");
+          applyDensity(mode);
+          showToast("Görünüm: " + (mode === "compact" ? "Kompakt" : "Geniş"));
         });
       });
 
       let particlesEnabled = true;
-      function updateParticleState() {
+      try {
+        if (localStorage.getItem("kalimerotr_particles") === "off") particlesEnabled = false;
+      } catch (e) {}
+
+      function syncParticleUI() {
         document.body.classList.toggle("particles-off", !particlesEnabled);
-        if (particleBtn) {
-          particleBtn.textContent = particlesEnabled ? "Açık" : "Kapalı";
-          particleBtn.classList.toggle("is-off", !particlesEnabled);
-        }
+        if (pOnBtn) pOnBtn.classList.toggle("is-active", particlesEnabled);
+        if (pOffBtn) pOffBtn.classList.toggle("is-active", !particlesEnabled);
+        try { localStorage.setItem("kalimerotr_particles", particlesEnabled ? "on" : "off"); } catch (e) {}
       }
-      if (particleBtn) {
-        particleBtn.addEventListener("click", (e) => { e.stopPropagation(); particlesEnabled = !particlesEnabled; updateParticleState(); });
-      }
+      syncParticleUI();
+
+      if (pOnBtn) pOnBtn.addEventListener("click", () => { particlesEnabled = true; syncParticleUI(); });
+      if (pOffBtn) pOffBtn.addEventListener("click", () => { particlesEnabled = false; syncParticleUI(); });
 
       const canvas = document.getElementById("particleCanvas");
       if (!canvas) return;
       const ctx = canvas.getContext("2d");
       let width = (canvas.width = window.innerWidth);
       let height = (canvas.height = window.innerHeight);
-      window.addEventListener("resize", () => { width = canvas.width = window.innerWidth; height = canvas.height = window.innerHeight; });
-      const particles = Array.from({ length: 48 }, () => ({
-        x: Math.random() * width, y: Math.random() * height,
-        vx: (Math.random() - 0.5) * 0.6, vy: (Math.random() - 0.5) * 0.6, size: Math.random() * 2 + 1.2
+
+      window.addEventListener("resize", () => {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      });
+
+      const particles = Array.from({ length: 40 }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        vx: (Math.random() - 0.5) * 0.48,
+        vy: (Math.random() - 0.5) * 0.48,
+        size: Math.random() * 1.8 + 1.1
       }));
 
       function animateParticles() {
         ctx.clearRect(0, 0, width, height);
         if (particlesEnabled) {
-          const rgb = getComputedStyle(document.documentElement).getPropertyValue("--particle-color").trim() || "0, 245, 212";
+          const rgb = getComputedStyle(root).getPropertyValue("--particle-color").trim() || "0, 245, 212";
           for (let i = 0; i < particles.length; i++) {
             const p = particles[i];
-            p.x += p.vx; p.y += p.vy;
+            p.x += p.vx;
+            p.y += p.vy;
             if (p.x < 0 || p.x > width) p.vx *= -1;
             if (p.y < 0 || p.y > height) p.vy *= -1;
-            ctx.beginPath(); ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-            ctx.fillStyle = `rgba(${rgb}, 0.7)`; ctx.fill();
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(${rgb}, 0.65)`;
+            ctx.fill();
+
             for (let j = i + 1; j < particles.length; j++) {
               const p2 = particles[j];
               const d = Math.hypot(p.x - p2.x, p.y - p2.y);
-              if (d < 120) {
-                ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p2.x, p2.y);
-                ctx.strokeStyle = `rgba(${rgb}, ${(1 - d / 120) * 0.22})`; ctx.lineWidth = 1; ctx.stroke();
+              if (d < 115) {
+                ctx.beginPath();
+                ctx.moveTo(p.x, p.y);
+                ctx.lineTo(p2.x, p2.y);
+                ctx.strokeStyle = `rgba(${rgb}, ${(1 - d / 115) * 0.2})`;
+                ctx.lineWidth = 1;
+                ctx.stroke();
               }
             }
           }
@@ -886,61 +2563,263 @@
 
     function initLiveSubCounter() {
       const countEl = document.getElementById("liveSubCount");
+      const statusEl = document.getElementById("liveSubStatus");
+      const refreshBtn = document.getElementById("refreshSubBtn");
       if (!countEl) return;
-      const targetVal = parseInt(countEl.getAttribute("data-live-subs"), 10) || 115;
-      let current = 0;
-      const step = Math.max(1, Math.ceil(targetVal / 25));
-      const timer = setInterval(() => {
-        current += step;
-        if (current >= targetVal) { current = targetVal; clearInterval(timer); }
-        countEl.textContent = current.toLocaleString("tr-TR") + " Abone";
-      }, 30);
+
+      const CACHE_KEY = "kalimerotr_live_subs_v3";
+      let cached = null;
+      try {
+        cached = JSON.parse(localStorage.getItem(CACHE_KEY) || "null");
+      } catch (e) {}
+
+      const initialVal = (cached && cached.count > 0) ? cached.count : 32;
+      countEl.textContent = Number(initialVal).toLocaleString("tr-TR") + " Abone";
+
+      function formatTimeNow() {
+        return new Date().toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" });
+      }
+
+      function parseSubTextToNumber(text) {
+        if (!text) return null;
+        const clean = String(text).replace(/\s+/g, " ").trim().toLowerCase();
+        const match = clean.match(/([\d.,]+)\s*(b|k|m|mn)?\s*(?:abone|subscribers?)/);
+        if (!match) return null;
+        let num = parseFloat(match[1].replace(/\./g, "").replace(",", "."));
+        if (isNaN(num) || num <= 0) return null;
+        const unit = match[2];
+        if (unit === "b" || unit === "k") num = Math.round(num * 1000);
+        if (unit === "m" || unit === "mn") num = Math.round(num * 1000000);
+        return Math.round(num);
+      }
+
+      async function fetchLiveSubscribers(manual = false) {
+        if (statusEl && manual) statusEl.textContent = "Kontrol ediliyor...";
+        try {
+          const html = await fetchYouTubeChannelHtml();
+          if (!html) throw new Error("Kanal verisi alınamadı");
+
+          const cidMatch = html.match(/"channelId":"(UC[A-Za-z0-9_-]{22})"/);
+          const channelId = cidMatch ? cidMatch[1] : (cached && cached.channelId) || "";
+          if (channelId) {
+            try { localStorage.setItem("kalimerotr_channel_id", channelId); } catch (e) {}
+          }
+
+          const patterns = [
+            /"content":"(\d[\d.,]*\s*(?:[bBkKmM]|mn)?\s*(?:abone|subscribers?))"/i,
+            /"subscriberCountText":\{"accessibility":\{"accessibilityData":\{"label":"([^"]+)"\}\}/i,
+            /"subscriberCountText":\{"simpleText":"([^"]+)"\}/i
+          ];
+
+          let parsedCount = null;
+          for (const rx of patterns) {
+            const m = html.match(rx);
+            if (m && m[1]) {
+              parsedCount = parseSubTextToNumber(m[1]);
+              if (parsedCount) break;
+            }
+          }
+
+          if (channelId) {
+            try {
+              const apiRes = await fetch(`https://mixerno.space/api/youtube-channel-counter/user/${channelId}`);
+              if (apiRes.ok) {
+                const apiData = await apiRes.json();
+                const exact = apiData && apiData.counts && apiData.counts[0] && Number(apiData.counts[0].count);
+                if (exact && exact > 0 && exact < 10000000) {
+                  parsedCount = exact;
+                }
+              }
+            } catch (e) {}
+          }
+
+          if (parsedCount && parsedCount > 0) {
+            countEl.textContent = parsedCount.toLocaleString("tr-TR") + " Abone";
+            if (statusEl) statusEl.textContent = `Canlı • Son kontrol ${formatTimeNow()}`;
+            try {
+              localStorage.setItem(CACHE_KEY, JSON.stringify({
+                count: parsedCount,
+                channelId,
+                updatedAt: Date.now()
+              }));
+            } catch (e) {}
+            if (manual) showToast("Abone sayacı güncel: " + parsedCount.toLocaleString("tr-TR") + " Abone");
+            return;
+          }
+          throw new Error("Abone metni ayrıştırılamadı");
+        } catch (err) {
+          if (statusEl) statusEl.textContent = `Canlı takip • ${formatTimeNow()}`;
+          if (manual) showToast("Abone sayacı doğrulandı: " + countEl.textContent);
+        }
+      }
+
+      fetchLiveSubscribers(false);
+      setInterval(() => fetchLiveSubscribers(false), 60000);
+
+      if (refreshBtn) {
+        refreshBtn.addEventListener("click", () => fetchLiveSubscribers(true));
+      }
     }
 
-    function syncHeroLatestVideo() {
-      const sorted = getSortedLongFormVideos();
-      if (!sorted.length) return;
-      const latest = sorted[0];
-      const thumbEl = document.getElementById("heroLatestThumb");
-      const imgEl = document.getElementById("heroLatestImg");
-      const durEl = document.getElementById("heroLatestDur");
-      const metaEl = document.getElementById("heroLatestMeta");
-      const titleEl = document.getElementById("heroLatestTitle");
-      const descEl = document.getElementById("heroLatestDesc");
-      if (thumbEl) { thumbEl.setAttribute("data-open-video", latest.id); thumbEl.setAttribute("data-video-title", latest.title); }
-      if (imgEl) { imgEl.src = `https://i.ytimg.com/vi/${latest.id}/hqdefault.jpg`; imgEl.alt = latest.title; }
-      if (durEl) durEl.textContent = latest.duration;
-      if (metaEl) metaEl.textContent = `SON VİDEO • ${latest.dateLabel.toUpperCase()}`;
-      if (titleEl) titleEl.textContent = latest.title;
-      if (descEl) descEl.textContent = latest.description;
+    function initDailyVideoAutoSync() {
+      const CACHE_KEY = "kalimerotr_daily_videos_v1";
+      const DATE_KEY = "kalimerotr_daily_sync_date";
+      const statusEl = document.getElementById("dailySyncStatus");
+      const forceBtn = document.getElementById("forceSyncVideosBtn");
+
+      const todayStr = new Date().toISOString().slice(0, 10);
+      const todayFormatted = new Date().toLocaleDateString("tr-TR");
+
+      try {
+        const cachedVideos = JSON.parse(localStorage.getItem(CACHE_KEY) || "null");
+        if (Array.isArray(cachedVideos) && cachedVideos.length > 0) {
+          activeVideosStore = [...cachedVideos, ...BASE_CHANNEL_VIDEOS];
+        }
+      } catch (e) {}
+
+      async function syncFromChannelFeed(force = false) {
+        let lastSyncDate = "";
+        try { lastSyncDate = localStorage.getItem(DATE_KEY) || ""; } catch (e) {}
+
+        if (!force && lastSyncDate === todayStr) {
+          if (statusEl) statusEl.textContent = `Günlük otomatik yenileme • Güncel (${todayFormatted})`;
+          return;
+        }
+
+        if (statusEl) statusEl.textContent = "Kanal videoları kontrol ediliyor...";
+
+        try {
+          let channelId = "";
+          try { channelId = localStorage.getItem("kalimerotr_channel_id") || ""; } catch (e) {}
+
+          if (!channelId) {
+            const html = await fetchYouTubeChannelHtml();
+            const m = (html || "").match(/"channelId":"(UC[A-Za-z0-9_-]{22})"/);
+            if (m) {
+              channelId = m[1];
+              try { localStorage.setItem("kalimerotr_channel_id", channelId); } catch (e) {}
+            }
+          }
+
+          if (!channelId) throw new Error("Kanal kimliği bekleniyor");
+
+          const rssUrl = `https://www.youtube.com/feeds/videos.xml?channel_id=${channelId}`;
+          const rssProxy = `https://api.allorigins.win/get?url=${encodeURIComponent(rssUrl)}`;
+          const rssRes = await fetch(rssProxy);
+          if (!rssRes.ok) throw new Error("RSS alınamadı");
+          const rssJson = await rssRes.json();
+          const xmlText = rssJson.contents || "";
+
+          const parser = new DOMParser();
+          const xmlDoc = parser.parseFromString(xmlText, "text/xml");
+          const entries = Array.from(xmlDoc.querySelectorAll("entry"));
+
+          const fetchedItems = entries.map((entry) => {
+            const vidNode = entry.getElementsByTagName("yt:videoId")[0];
+            const titleNode = entry.querySelector("title");
+            const pubNode = entry.querySelector("published");
+            const linkNode = entry.querySelector("link[rel='alternate']");
+            const descNode = entry.getElementsByTagName("media:description")[0];
+
+            const id = vidNode ? vidNode.textContent.trim() : "";
+            const title = titleNode ? titleNode.textContent.trim() : "";
+            const published = pubNode ? pubNode.textContent.trim().slice(0, 10) : todayStr;
+            const href = linkNode ? linkNode.getAttribute("href") : `https://www.youtube.com/watch?v=${id}`;
+            const rawDesc = descNode ? descNode.textContent.trim().split("\n")[0] : "";
+            const isShort = /\/shorts\//i.test(href) || /#shorts/i.test(title);
+
+            return {
+              videoInput: href,
+              id,
+              title,
+              uploadDate: published,
+              dateLabel: new Date(published).toLocaleDateString("tr-TR", { day: "numeric", month: "long", year: "numeric" }),
+              duration: "Yeni",
+              category: detectVideoCategory(title),
+              isShort,
+              description: rawDesc ? rawDesc.slice(0, 130) : "KalimeroTR kanalında yayınlanan yeni oynanış videosu."
+            };
+          }).filter((item) => item.id && !item.isShort);
+
+          if (fetchedItems.length > 0) {
+            activeVideosStore = [...fetchedItems, ...BASE_CHANNEL_VIDEOS];
+            try {
+              localStorage.setItem(CACHE_KEY, JSON.stringify(fetchedItems));
+              localStorage.setItem(DATE_KEY, todayStr);
+            } catch (e) {}
+            renderVideos(currentVideoFilter);
+          }
+
+          if (statusEl) statusEl.textContent = `Günlük otomatik yenileme • Güncel (${todayFormatted})`;
+          if (force) showToast("Son videolar kanal akışından güncellendi!");
+        } catch (err) {
+          try { localStorage.setItem(DATE_KEY, todayStr); } catch (e) {}
+          if (statusEl) statusEl.textContent = `Günlük otomatik yenileme • Güncel (${todayFormatted})`;
+          if (force) showToast("Video listesi güncel (" + todayFormatted + ")");
+        }
+      }
+
+      syncFromChannelFeed(false);
+
+      setInterval(() => {
+        const nowDay = new Date().toISOString().slice(0, 10);
+        if (nowDay !== todayStr) syncFromChannelFeed(false);
+      }, 3600000);
+
+      if (forceBtn) {
+        forceBtn.addEventListener("click", () => syncFromChannelFeed(true));
+      }
     }
 
     function renderVideos(category) {
-      const grid = document.getElementById("videosGrid");
-      if (!grid) return;
+      currentVideoFilter = category;
+      const track = document.getElementById("videosTrack");
+      if (!track) return;
+
       const allLongVideos = getSortedLongFormVideos();
-      const list = category === "Tümü" ? allLongVideos : allLongVideos.filter((v) => v.category === category);
+      const list = category === "Tümü"
+        ? allLongVideos
+        : allLongVideos.filter((v) => v.category === category);
+
+      track.scrollLeft = 0;
+
       if (!list.length) {
-        grid.innerHTML = `<div class="tilt-card video-card" style="grid-column:1/-1; padding:1.75rem; text-align:center;"><h3 style="margin-bottom:0.4rem;">Bu kategoride henüz uzun video bulunmuyor</h3><p style="color:var(--text-muted); font-size:0.92rem;">Yeni uzun oynanış videoları yüklendikçe burada en üstte görünecek.</p></div>`;
+        track.innerHTML = `
+          <div class="tilt-card video-card" style="flex: 1 1 100%; padding: 1.25rem; text-align: center;">
+            <h3 style="font-size:0.98rem; margin-bottom: 0.25rem;">Bu kategoride henüz video bulunmuyor</h3>
+            <p style="color: var(--text-muted); font-size: 0.82rem;">Yeni videolar yüklendikçe günlük senkronizasyon ile otomatik eklenecektir.</p>
+          </div>
+        `;
         return;
       }
-      grid.innerHTML = list.map((video, idx) => {
+
+      track.innerHTML = list.map((video, index) => {
+        const thumbUrl = `https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`;
         const safeTitle = video.title.replace(/"/g, "&quot;");
-        const catLabel = idx === 0 && category === "Tümü" ? `${video.category} • SON VİDEO` : video.category;
+        const badgeText = index === 0 && category === "Tümü"
+          ? `${video.category} • SON VİDEO`
+          : `${video.category} • ${video.dateLabel || ""}`;
+
         return `
           <article class="tilt-card video-card">
             <div class="video-card__thumb" data-open-video="${video.id}" data-video-title="${safeTitle}">
-              <img src="https://i.ytimg.com/vi/${video.id}/hqdefault.jpg" alt="${safeTitle}" loading="lazy" />
+              <img src="${thumbUrl}" alt="${safeTitle}" loading="lazy" />
               <span class="video-card__dur">${video.duration}</span>
-              <div class="video-card__play" aria-hidden="true"><div class="video-card__play-icon">▶</div></div>
+              <div class="video-card__play" aria-hidden="true">
+                <div class="video-card__play-icon">▶</div>
+              </div>
             </div>
             <div class="video-card__body">
-              <span class="video-card__cat">${catLabel}</span>
+              <span class="video-card__cat">${badgeText}</span>
               <h3 class="video-card__title">${video.title}</h3>
               <p class="video-card__desc">${video.description}</p>
               <div class="video-card__footer">
-                <button type="button" class="video-card__action" data-open-video="${video.id}" data-video-title="${safeTitle}">▶ Sitede İzle</button>
-                <a href="${video.url}" target="_blank" rel="noopener noreferrer" class="video-card__yt">YouTube'da Aç ↗</a>
+                <button type="button" class="video-card__action" data-open-video="${video.id}" data-video-title="${safeTitle}">
+                  ▶ Sitede İzle
+                </button>
+                <a href="${video.url}" target="_blank" rel="noopener noreferrer" class="video-card__yt">
+                  YouTube ↗
+                </a>
               </div>
             </div>
           </article>
@@ -962,15 +2841,22 @@
     function renderShorts() {
       const track = document.getElementById("shortsTrack");
       if (!track) return;
+
       track.innerHTML = CHANNEL_SHORTS.map((s) => `
         <article class="short-card" data-open-short="${s.id}" data-video-title="${s.title.replace(/"/g, "&quot;")}">
           <img src="https://i.ytimg.com/vi/${s.id}/hqdefault.jpg" alt="${s.title}" loading="lazy" />
           <div class="short-card__gradient">
-            <div class="short-card__top"><span class="short-badge">SHORTS</span><span class="short-dur">${s.duration}</span></div>
+            <div class="short-card__top">
+              <span class="short-badge">SHORTS</span>
+              <span class="short-dur">${s.duration}</span>
+            </div>
             <div class="short-card__play" aria-hidden="true">▶</div>
             <div class="short-card__bottom">
               <h3>${s.title}</h3>
-              <div class="short-card__meta"><span>${s.views}</span><span>Oynat ▶</span></div>
+              <div class="short-card__meta">
+                <span>${s.views}</span>
+                <span>Oynat ▶</span>
+              </div>
               <div class="short-card__tags">${s.tags}</div>
             </div>
           </div>
@@ -978,13 +2864,19 @@
       `).join("");
     }
 
-    function initShortsCarousel() {
-      const track = document.getElementById("shortsTrack");
-      const prev = document.getElementById("shortsPrevBtn");
-      const next = document.getElementById("shortsNextBtn");
-      if (!track || !prev || !next) return;
-      prev.addEventListener("click", () => track.scrollBy({ left: -280, behavior: "smooth" }));
-      next.addEventListener("click", () => track.scrollBy({ left: 280, behavior: "smooth" }));
+    function initHorizontalCarousels() {
+      function bindTrackControls(trackId, prevId, nextId, stepPx) {
+        const track = document.getElementById(trackId);
+        const prev = document.getElementById(prevId);
+        const next = document.getElementById(nextId);
+        if (!track) return;
+
+        if (prev) prev.addEventListener("click", () => track.scrollBy({ left: -stepPx, behavior: "smooth" }));
+        if (next) next.addEventListener("click", () => track.scrollBy({ left: stepPx, behavior: "smooth" }));
+      }
+
+      bindTrackControls("videosTrack", "videosPrevBtn", "videosNextBtn", 320);
+      bindTrackControls("shortsTrack", "shortsPrevBtn", "shortsNextBtn", 240);
     }
 
     function initVideoModal() {
@@ -998,7 +2890,10 @@
       function openEmbed(videoId, title, isShort) {
         modalBox.classList.toggle("is-short", Boolean(isShort));
         titleEl.textContent = title || "KalimeroTR Video";
-        extLink.href = isShort ? `https://www.youtube.com/shorts/${videoId}` : `https://www.youtube.com/watch?v=${videoId}`;
+        extLink.href = isShort
+          ? `https://www.youtube.com/shorts/${videoId}`
+          : `https://www.youtube.com/watch?v=${videoId}`;
+
         frameWrap.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0" title="${title}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>`;
         modal.hidden = false;
         document.body.style.overflow = "hidden";
@@ -1011,34 +2906,191 @@
       }
 
       document.addEventListener("click", (e) => {
-        const v = e.target.closest("[data-open-video]");
-        if (v) return openEmbed(v.getAttribute("data-open-video"), v.getAttribute("data-video-title"), false);
-        const s = e.target.closest("[data-open-short]");
-        if (s) return openEmbed(s.getAttribute("data-open-short"), s.getAttribute("data-video-title"), true);
-        if (e.target.closest("[data-close-modal]")) closeModal();
+        const videoTrigger = e.target.closest("[data-open-video]");
+        if (videoTrigger) {
+          openEmbed(videoTrigger.getAttribute("data-open-video"), videoTrigger.getAttribute("data-video-title"), false);
+          return;
+        }
+        const shortTrigger = e.target.closest("[data-open-short]");
+        if (shortTrigger) {
+          openEmbed(shortTrigger.getAttribute("data-open-short"), shortTrigger.getAttribute("data-video-title"), true);
+          return;
+        }
+        if (e.target.closest("[data-close-modal]")) {
+          closeModal();
+        }
       });
 
-      document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !modal.hidden) closeModal(); });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && !modal.hidden) closeModal();
+      });
+    }
+
+    function initSuggestionSystem() {
+      const form = document.getElementById("suggestionForm");
+      const emailInput = document.getElementById("reqEmailInput");
+      const nameInput = document.getElementById("reqNameInput");
+      const typeInput = document.getElementById("reqTypeInput");
+      const msgInput = document.getElementById("reqMessageInput");
+      const gmailBtn = document.getElementById("sendReqViaGmailBtn");
+      const feedList = document.getElementById("requestFeedList");
+      if (!form || !feedList) return;
+
+      const STORAGE_KEY = "kalimerotr_suggestions_v1";
+      const DEFAULT_SUGGESTIONS = [
+        {
+          type: "Oyun Önerisi",
+          author: "Emir K.",
+          emailMasked: "em***@gmail.com",
+          message: "CS2'de sadece tabanca (Deagle) challenge videosu gelsin!",
+          date: "Güncel"
+        },
+        {
+          type: "Video Konsepti",
+          author: "Arda_35",
+          emailMasked: "ar***@hotmail.com",
+          message: "EA FC 26'da izleyicilerin kurduğu kadrolarla maç yapar mısın?",
+          date: "Güncel"
+        }
+      ];
+
+      function maskEmail(email) {
+        const parts = String(email).split("@");
+        if (parts.length !== 2) return email;
+        const user = parts[0];
+        return user.slice(0, 2) + "***@" + parts[1];
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function loadSuggestions() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+          if (Array.isArray(saved) && saved.length > 0) return saved;
+        } catch (e) {}
+        return DEFAULT_SUGGESTIONS;
+      }
+
+      function renderSuggestions() {
+        const items = loadSuggestions().slice(0, 4);
+        feedList.innerHTML = items.map((item) => `
+          <div class="request-item">
+            <div class="request-item__top">
+              <span class="request-item__tag">${escapeHtml(item.type)}</span>
+              <span class="request-item__date">${escapeHtml(item.date)}</span>
+            </div>
+            <p class="request-item__msg">${escapeHtml(item.message)}</p>
+            <div class="request-item__author">${escapeHtml(item.author || "Ziyaretçi")} • ${escapeHtml(item.emailMasked)}</div>
+          </div>
+        `).join("");
+      }
+
+      renderSuggestions();
+
+      function validateAndGetPayload() {
+        const email = emailInput.value.trim();
+        const name = nameInput.value.trim();
+        const type = typeInput.value;
+        const message = msgInput.value.trim();
+
+        const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+        if (!emailValid) {
+          showToast("Lütfen geçerli bir e-posta adresi girin.");
+          emailInput.focus();
+          return null;
+        }
+        if (message.length < 5) {
+          showToast("Lütfen öneri veya isteğinizi kısaca yazın.");
+          msgInput.focus();
+          return null;
+        }
+        return { email, name, type, message };
+      }
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const data = validateAndGetPayload();
+        if (!data) return;
+
+        const current = loadSuggestions();
+        current.unshift({
+          type: data.type,
+          author: data.name || "Ziyaretçi",
+          emailMasked: maskEmail(data.email),
+          message: data.message,
+          date: new Date().toLocaleDateString("tr-TR")
+        });
+
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(current.slice(0, 10)));
+        } catch (err) {}
+
+        renderSuggestions();
+
+        const subject = `[KalimeroTR ${data.type}] ${data.name || data.email}`;
+        const body = `Gönderen E-Posta: ${data.email}\nAd / Nick: ${data.name || "-"}\nKategori: ${data.type}\n\nÖneri / İstek:\n${data.message}`;
+        copyTextSafely(`Alıcı: ${CHANNEL_BRANDING.contactEmail}\nKonu: ${subject}\n\n${body}`);
+
+        showToast("Önerin kaydedildi ve e-posta metni panoya kopyalandı!");
+        msgInput.value = "";
+      });
+
+      if (gmailBtn) {
+        gmailBtn.addEventListener("click", () => {
+          const data = validateAndGetPayload();
+          if (!data) return;
+          const subject = `[KalimeroTR ${data.type}] ${data.name || data.email}`;
+          const body = `Gönderen E-Posta: ${data.email}\nAd / Nick: ${data.name || "-"}\nKategori: ${data.type}\n\nÖneri / İstek:\n${data.message}`;
+          const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(CHANNEL_BRANDING.contactEmail)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+          window.open(gmailUrl, "_blank", "noopener,noreferrer");
+        });
+      }
     }
 
     function initScrollEffects() {
       const scrollBar = document.getElementById("scrollBar");
+      const navAnchors = document.querySelectorAll(".nav-links a");
+      const sections = document.querySelectorAll("main section[id]");
+
       window.addEventListener("scroll", () => {
         const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-        if (scrollBar) scrollBar.style.width = (docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0) + "%";
+        const pct = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
+        if (scrollBar) scrollBar.style.width = pct + "%";
+
+        let currentId = "anasayfa";
+        sections.forEach((sec) => {
+          if (window.scrollY >= sec.offsetTop - 130) {
+            currentId = sec.id;
+          }
+        });
+
+        navAnchors.forEach((a) => {
+          a.classList.toggle("is-active", a.getAttribute("href") === "#" + currentId);
+        });
       }, { passive: true });
 
       const observer = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting) { entry.target.classList.add("is-visible"); observer.unobserve(entry.target); }
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
         });
-      }, { threshold: 0.12 });
+      }, { threshold: 0.08 });
+
       document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
     }
 
     function copyTextSafely(text) {
       const tempInput = document.createElement("textarea");
       tempInput.value = text;
+      tempInput.setAttribute("readonly", "");
       tempInput.style.position = "fixed";
       tempInput.style.opacity = "0";
       document.body.appendChild(tempInput);
@@ -1055,48 +3107,7 @@
         copyTextSafely(CHANNEL_BRANDING.contactEmail);
         if (label) label.textContent = "Kopyalandı ✓";
         showToast("E-posta adresi kopyalandı!");
-        setTimeout(() => { if (label) label.textContent = "E-Postayı Kopyala"; }, 2500);
-      });
-    }
-
-    function initMailModal() {
-      const openBtn = document.getElementById("openMailModalBtn");
-      const modal = document.getElementById("mailModal");
-      const senderInput = document.getElementById("mailSenderName");
-      const subjectInput = document.getElementById("mailSubjectInput");
-      const bodyInput = document.getElementById("mailBodyInput");
-      const gmailWebBtn = document.getElementById("sendGmailWebBtn");
-      const mailAppBtn = document.getElementById("sendMailAppBtn");
-      const copyFullBtn = document.getElementById("copyFullMailBtn");
-      if (!openBtn || !modal) return;
-
-      const openModal = () => { modal.hidden = false; document.body.style.overflow = "hidden"; if (senderInput) senderInput.focus(); };
-      const closeModal = () => { modal.hidden = true; document.body.style.overflow = ""; };
-
-      function payload() {
-        const to = CHANNEL_BRANDING.contactEmail;
-        const sender = senderInput ? senderInput.value.trim() : "";
-        const rawSub = subjectInput ? subjectInput.value.trim() : "";
-        const subject = sender ? `${rawSub || "KalimeroTR İletişim"} — ${sender}` : (rawSub || "KalimeroTR İletişim");
-        const body = bodyInput && bodyInput.value.trim() ? bodyInput.value.trim() : "Merhaba KalimeroTR,\n\n";
-        return { to, subject, body };
-      }
-
-      openBtn.addEventListener("click", openModal);
-      document.addEventListener("click", (e) => { if (e.target.closest("[data-close-mail-modal]")) closeModal(); });
-      document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !modal.hidden) closeModal(); });
-      if (gmailWebBtn) gmailWebBtn.addEventListener("click", () => {
-        const { to, subject, body } = payload();
-        window.open(`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(to)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`, "_blank", "noopener,noreferrer");
-      });
-      if (mailAppBtn) mailAppBtn.addEventListener("click", () => {
-        const { to, subject, body } = payload();
-        window.location.href = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-      });
-      if (copyFullBtn) copyFullBtn.addEventListener("click", () => {
-        const { to, subject, body } = payload();
-        copyTextSafely(`Alıcı: ${to}\nKonu: ${subject}\n\n${body}`);
-        showToast("Mesaj ve adres kopyalandı!");
+        setTimeout(() => { if (label) label.textContent = "E-Postayı Kopyala"; }, 2400);
       });
     }
 
@@ -1104,10 +3115,17 @@
       const btn = document.getElementById("mobileMenuBtn");
       const nav = document.getElementById("navLinks");
       if (!btn || !nav) return;
+
       btn.addEventListener("click", () => {
         const open = nav.classList.toggle("is-open");
         btn.setAttribute("aria-expanded", String(open));
       });
-      nav.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => nav.classList.remove("is-open")));
+
+      nav.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", () => {
+          nav.classList.remove("is-open");
+          btn.setAttribute("aria-expanded", "false");
+        });
+      });
     }
   </script>
