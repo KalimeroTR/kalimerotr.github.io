@@ -2345,7 +2345,7 @@
     </section>
 
     <!-- =====================================================================
-         5. ÖNERİ & İSTEKLER BÖLÜMÜ (AYLIK 1 KEZ CİHAZ LİMİTİ + KAYDIRILABİLİR GEÇMİŞ)
+         5. ÖNERİ & İSTEKLER BÖLÜMÜ (AYLIK 1 KEZ IP & CİHAZ LİMİTİ + KAYDIRILABİLİR GEÇMİŞ)
          ===================================================================== -->
     <section class="section reveal" id="oneriler">
       <div class="container">
@@ -2358,7 +2358,7 @@
         <div class="request-grid">
           <div class="tilt-card request-card">
             <div class="device-limit-banner" id="deviceLimitBanner">
-              <span id="deviceLimitText">🛡️ Spam Koruması: Her cihazdan ayda 1 kez öneri/istek gönderilebilir.</span>
+              <span id="deviceLimitText">🛡️ IP &amp; Cihaz Koruması: Her IP adresi ve e-postadan ayda 1 kez öneri gönderilebilir (Gizli sekme korumalı).</span>
             </div>
 
             <form id="suggestionForm" novalidate>
@@ -2547,7 +2547,7 @@
 
   <!-- =====================================================================
        JAVASCRIPT: KANAL LOGO & BANNER ÇEKİCİ, CANLI ABONE SAYACI,
-       YATAY KAYDIRILABİLİR VİDEOLAR, MODAL OYNATICI VE GELİŞMİŞ FİLTRELİ ÖNERİ SİSTEMİ
+       YATAY KAYDIRILABİLİR VİDEOLAR, MODAL OYNATICI VE IP+E-POSTA KORUMALI ÖNERİ SİSTEMİ
        ===================================================================== -->
   <script>
     const CHANNEL_BRANDING = {
@@ -2844,7 +2844,7 @@
       box.textContent = msg;
       box.classList.add("is-visible");
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => box.classList.remove("is-visible"), 3000);
+      toastTimer = setTimeout(() => box.classList.remove("is-visible"), 3400);
     }
 
     /* --- Açılış Karşılama Ekranı --- */
@@ -3462,11 +3462,12 @@
 
     /* ---------------------------------------------------------------------
        ÖNERİ & İSTEKLER SİSTEMİ
+       - IP Adresi + E-Posta + Cihaz Bazlı Aylık (30 Gün) 1 Öneri Kilidi (Gizli Sekme Korumalı)
        - Gelişmiş Küfür / Argo / Leetspeak / +18 Koruması
        - Random / Troll / Klavye Ezme Engeli
        - Caps Lock Otomatik Küçültme & 12-180 Karakter Sınırı
-       - Kategori Uyumluluk Denetimi & Alakasız Yorumların Otomatik Silinmesi
-       - Kaydırılabilir Tüm Geçmiş Mesajlar Akışı & Aylık 1 Cihaz Limiti
+       - Kategori Uyumluluk Denetimi & Alakasız Yorumların Otomatik Filtrelenmesi
+       - Kaydırılabilir Tüm Geçmiş Mesajlar Akışı
        --------------------------------------------------------------------- */
     function initSuggestionSystem() {
       const form = document.getElementById("suggestionForm");
@@ -3483,10 +3484,6 @@
       const limitText = document.getElementById("deviceLimitText");
       if (!form || !feedList) return;
 
-      /* ORTAK (HERKESE AÇIK) ÖNERİ AKIŞI
-         Aşağıdaki tırnakların içine Firebase Realtime Database adresini yapıştır.
-         Örnek: "https://kalimerotr-default-rtdb.europe-west1.firebasedatabase.app"
-         Boş bırakılırsa akış eski gibi sadece kendi cihazında görünür (önizleme modu). */
       const SHARED_DB_URL = "https://kalimerotr-f61eb-default-rtdb.europe-west1.firebasedatabase.app";
       const POLL_MS = 20000;
 
@@ -3719,12 +3716,10 @@
         }
 
         let lower = text.toLocaleLowerCase("tr-TR");
-        /* Cümle başlarını büyük harf yap */
         lower = lower.replace(/(^|[.!?]\s+)([a-zçğıöşü])/g, (m, prefix, ch) => {
           return prefix + ch.toLocaleUpperCase("tr-TR");
         });
 
-        /* Bilinen oyun kısaltmalarını doğru büyük/küçük biçimde koru */
         lower = lower.replace(/\b[a-zçğıöşü0-9]+\b/g, (word) => {
           const mapped = PRESERVED_ACRONYMS.get(word);
           return mapped || word;
@@ -3780,26 +3775,22 @@
         const norm = normalizeForModeration(lowerTr);
         const cleanWords = norm.split(/[^a-z0-9]+/).filter(Boolean);
 
-        /* En az 2 kelime ve toplamda en az 8 harf olmalı */
         const alphaOnly = lowerTr.replace(/[^a-zçğıöşü]/g, "");
         if (alphaOnly.length < 8 || cleanWords.length < 2) {
           return true;
         }
 
-        /* Bilinen tek düze troll / boş mesaj kalıpları */
         const joinedClean = cleanWords.join(" ");
         if (TROLL_PHRASES.has(joinedClean)) {
           return true;
         }
 
-        /* Klavye random dizileri veya aynı harfin 4+ tekrarı */
         for (const rx of KEYBOARD_MASH_PATTERNS) {
           if (rx.test(lowerTr) || rx.test(norm)) {
             return true;
           }
         }
 
-        /* Aynı kelimenin mesaj içinde spam şeklinde tekrarlanması */
         const wordFreq = new Map();
         for (const w of cleanWords) {
           wordFreq.set(w, (wordFreq.get(w) || 0) + 1);
@@ -3810,7 +3801,6 @@
           }
         }
 
-        /* Türkçe sesli harf oranı ve anlamsız kelime oranı kontrolü */
         const vowels = alphaOnly.match(/[aeıioöuü]/g) || [];
         if (vowels.length / alphaOnly.length < 0.2) {
           return true;
@@ -3844,7 +3834,6 @@
         const norm = normalizeForModeration(rawText);
         const tokens = norm.split(/[^a-z0-9]+/).filter(Boolean);
 
-        /* Doğrudan kategori anahtar kelimesi veya kök eşleşmesi ara */
         for (const kw of keywords) {
           if (kw.length <= 3) {
             if (tokens.includes(kw)) return true;
@@ -3853,7 +3842,6 @@
           }
         }
 
-        /* Genel oyun adı geçiyorsa "Oyun Önerisi" veya "Video Konsepti" ile uyumlu say */
         if (category === "Oyun Önerisi" || category === "Video Konsepti") {
           for (const tok of tokens) {
             if (KNOWN_GAMING_TERMS.has(tok)) return true;
@@ -3910,8 +3898,112 @@
 
       updateCharCounter();
 
-      /* --- Cihaz Bazlı Aylık (30 Gün) 1 Öneri Limiti Yönetimi --- */
+      /* --- IP Adresi, E-Posta ve Cihaz Bazlı Aylık (30 Gün) 1 Öneri Limiti Yönetimi --- */
+      let cachedVisitorIp = "";
+      let cachedIpHash = "";
+      let serverIpLockState = null;
+
+      async function sha256Hex(raw) {
+        const str = String(raw || "").trim().toLowerCase();
+        try {
+          if (window.crypto && window.crypto.subtle) {
+            const buf = new TextEncoder().encode(str);
+            const digest = await window.crypto.subtle.digest("SHA-256", buf);
+            return Array.from(new Uint8Array(digest))
+              .map((b) => b.toString(16).padStart(2, "0"))
+              .join("");
+          }
+        } catch (e) {}
+        let h1 = 0x811c9dc5;
+        let h2 = 0x01000193;
+        for (let i = 0; i < str.length; i++) {
+          const c = str.charCodeAt(i);
+          h1 ^= c;
+          h1 = Math.imul(h1, 0x01000193);
+          h2 ^= c + i;
+          h2 = Math.imul(h2, 0x85ebca6b);
+        }
+        return (
+          (h1 >>> 0).toString(16).padStart(8, "0") +
+          (h2 >>> 0).toString(16).padStart(8, "0") +
+          str.length.toString(16).padStart(8, "0")
+        );
+      }
+
+      async function fetchVisitorIpAddress() {
+        if (cachedVisitorIp) return cachedVisitorIp;
+        const endpoints = [
+          async () => {
+            const r = await fetch("https://api.ipify.org?format=json", { cache: "no-store" });
+            if (!r.ok) throw new Error("ipify1");
+            const j = await r.json();
+            return j && j.ip ? String(j.ip).trim() : "";
+          },
+          async () => {
+            const r = await fetch("https://api64.ipify.org?format=json", { cache: "no-store" });
+            if (!r.ok) throw new Error("ipify64");
+            const j = await r.json();
+            return j && j.ip ? String(j.ip).trim() : "";
+          },
+          async () => {
+            const r = await fetch("https://api.db-ip.com/v2/free/self", { cache: "no-store" });
+            if (!r.ok) throw new Error("dbip");
+            const j = await r.json();
+            return j && j.ipAddress ? String(j.ipAddress).trim() : "";
+          }
+        ];
+
+        for (const fn of endpoints) {
+          try {
+            const ip = await fn();
+            if (ip && ip.length >= 7) {
+              cachedVisitorIp = ip;
+              return ip;
+            }
+          } catch (e) {}
+        }
+
+        const fallbackSig = [
+          navigator.userAgent || "",
+          navigator.language || "",
+          screen.width + "x" + screen.height,
+          Intl.DateTimeFormat().resolvedOptions().timeZone || ""
+        ].join("|");
+        cachedVisitorIp = "fp_" + fallbackSig;
+        return cachedVisitorIp;
+      }
+
+      async function getVisitorIpHash() {
+        if (cachedIpHash) return cachedIpHash;
+        const ip = await fetchVisitorIpAddress();
+        cachedIpHash = await sha256Hex("kalimerotr_ip_v1:" + ip);
+        return cachedIpHash;
+      }
+
+      function computeLockFromTimestamp(lastTs, reasonLabel) {
+        if (!lastTs || typeof lastTs !== "number") {
+          return { allowed: true, remainingDays: 0, nextDateLabel: "", reason: "" };
+        }
+        const elapsed = Date.now() - lastTs;
+        if (elapsed >= THIRTY_DAYS_MS) {
+          return { allowed: true, remainingDays: 0, nextDateLabel: "", reason: "" };
+        }
+        const remainingMs = THIRTY_DAYS_MS - elapsed;
+        const remainingDays = Math.max(1, Math.ceil(remainingMs / (24 * 60 * 60 * 1000)));
+        const nextDate = new Date(lastTs + THIRTY_DAYS_MS);
+        const nextDateLabel = nextDate.toLocaleDateString("tr-TR", {
+          day: "numeric",
+          month: "long",
+          year: "numeric"
+        });
+        return { allowed: false, remainingDays, nextDateLabel, reason: reasonLabel || "IP adresi ve cihaz" };
+      }
+
       function getDeviceSubmissionState() {
+        if (serverIpLockState && !serverIpLockState.allowed) {
+          return serverIpLockState;
+        }
+
         let lastTs = 0;
         try {
           const saved = JSON.parse(localStorage.getItem(DEVICE_LIMIT_KEY) || "null");
@@ -3927,29 +4019,40 @@
           }
         }
 
-        if (!lastTs) {
-          return { allowed: true, remainingDays: 0, nextDateLabel: "" };
-        }
-
-        const elapsed = Date.now() - lastTs;
-        if (elapsed >= THIRTY_DAYS_MS) {
-          return { allowed: true, remainingDays: 0, nextDateLabel: "" };
-        }
-
-        const remainingMs = THIRTY_DAYS_MS - elapsed;
-        const remainingDays = Math.max(1, Math.ceil(remainingMs / (24 * 60 * 60 * 1000)));
-        const nextDate = new Date(lastTs + THIRTY_DAYS_MS);
-        const nextDateLabel = nextDate.toLocaleDateString("tr-TR", {
-          day: "numeric",
-          month: "long",
-          year: "numeric"
-        });
-
-        return { allowed: false, remainingDays, nextDateLabel };
+        return computeLockFromTimestamp(lastTs, "IP adresi ve cihaz");
       }
 
-      function recordDeviceSubmission() {
-        const now = Date.now();
+      async function checkServerRateLimitNode(nodePath) {
+        if (!SHARED_DB_URL) return 0;
+        try {
+          const base = SHARED_DB_URL.replace(/\/+$/, "");
+          const res = await fetch(`${base}/rate_limits/${nodePath}.json`, { cache: "no-store" });
+          if (!res.ok) return 0;
+          const data = await res.json();
+          return data && typeof data.ts === "number" ? data.ts : 0;
+        } catch (e) {
+          return 0;
+        }
+      }
+
+      async function verifyServerIpLockOnLoad() {
+        if (!SHARED_DB_URL) return;
+        try {
+          const ipHash = await getVisitorIpHash();
+          const lastIpTs = await checkServerRateLimitNode(`ips/${ipHash}`);
+          const ipState = computeLockFromTimestamp(lastIpTs, "IP adresi (Gizli sekme korumalı)");
+          if (!ipState.allowed) {
+            serverIpLockState = ipState;
+            try {
+              localStorage.setItem(DEVICE_LIMIT_KEY, JSON.stringify({ lastSubmitAt: lastIpTs }));
+            } catch (e) {}
+            syncDeviceLimitUI();
+          }
+        } catch (e) {}
+      }
+
+      function recordDeviceSubmission(customTs) {
+        const now = typeof customTs === "number" ? customTs : Date.now();
         try {
           localStorage.setItem(DEVICE_LIMIT_KEY, JSON.stringify({ lastSubmitAt: now }));
         } catch (e) {}
@@ -3965,7 +4068,7 @@
 
         if (state.allowed) {
           limitBanner.classList.remove("is-locked");
-          limitText.textContent = "🛡️ Spam Koruması: Her cihazdan ayda 1 kez öneri/istek gönderilebilir (Hakkınız aktif).";
+          limitText.textContent = "🛡️ IP & Cihaz Koruması: Her IP adresi ve e-postadan ayda 1 kez öneri gönderilebilir (Hakkınız aktif).";
           if (submitBtn) submitBtn.disabled = false;
           if (gmailBtn) gmailBtn.disabled = false;
           if (emailInput) emailInput.disabled = false;
@@ -3974,7 +4077,7 @@
           if (msgInput) msgInput.disabled = false;
         } else {
           limitBanner.classList.add("is-locked");
-          limitText.textContent = `⏳ Bu cihazdan bu ayki öneri hakkınız kullanıldı. Yeni öneri hakkı: ${state.nextDateLabel} (${state.remainingDays} gün kaldı).`;
+          limitText.textContent = `⏳ Bu ${state.reason} üzerinden bu ayki öneri hakkınız kullanıldı. Yeni öneri hakkı: ${state.nextDateLabel} (${state.remainingDays} gün kaldı).`;
           if (submitBtn) submitBtn.disabled = true;
           if (gmailBtn) gmailBtn.disabled = true;
           if (emailInput) emailInput.disabled = true;
@@ -3985,6 +4088,7 @@
       }
 
       syncDeviceLimitUI();
+      verifyServerIpLockOnLoad();
 
       function maskEmail(email) {
         const parts = String(email).split("@");
@@ -4045,9 +4149,7 @@
           const keys = data ? Object.keys(data).sort().reverse() : [];
           sharedItems = keys.map((k) => data[k]).filter(isItemValid);
           renderSuggestions();
-        } catch (e) {
-          /* ağ hatasında mevcut liste olduğu gibi kalır */
-        }
+        } catch (e) {}
       }
 
       function renderSuggestions() {
@@ -4079,7 +4181,7 @@
       function validateAndGetPayload() {
         const limitState = getDeviceSubmissionState();
         if (!limitState.allowed) {
-          showToast(`⏳ Spam koruması: Bu cihazdan ayda 1 kez öneri gönderebilirsiniz. Sonraki hak: ${limitState.nextDateLabel}`);
+          showToast(`⏳ Spam koruması: Bu ${limitState.reason} üzerinden ayda 1 kez öneri gönderebilirsiniz. Sonraki hak: ${limitState.nextDateLabel}`);
           return null;
         }
 
@@ -4130,6 +4232,73 @@
         return { email, name, type, message: normalizedMsg };
       }
 
+      async function claimServerIpAndEmailLock(emailRaw) {
+        if (!SHARED_DB_URL) return { ok: true, ipHash: "", emailHash: "" };
+        const base = SHARED_DB_URL.replace(/\/+$/, "");
+        const ipHash = await getVisitorIpHash();
+        const emailHash = await sha256Hex("kalimerotr_email_v1:" + String(emailRaw || "").trim().toLowerCase());
+
+        /* 1. Önce sunucudan mevcut IP ve E-Posta kilitlerini kontrol et (Gizli sekme dahil) */
+        const [lastIpTs, lastEmailTs] = await Promise.all([
+          checkServerRateLimitNode(`ips/${ipHash}`),
+          checkServerRateLimitNode(`emails/${emailHash}`)
+        ]);
+
+        const ipCheck = computeLockFromTimestamp(lastIpTs, "IP adresi (Gizli sekme korumalı)");
+        if (!ipCheck.allowed) {
+          serverIpLockState = ipCheck;
+          recordDeviceSubmission(lastIpTs);
+          return {
+            ok: false,
+            userMessage: `⏳ Bu IP adresinden (Gizli sekme dahil) bu ay zaten öneri gönderilmiş! Yeni hak: ${ipCheck.nextDateLabel}`
+          };
+        }
+
+        const emailCheck = computeLockFromTimestamp(lastEmailTs, "e-posta adresi");
+        if (!emailCheck.allowed) {
+          return {
+            ok: false,
+            userMessage: `⏳ Bu e-posta adresiyle bu ay zaten öneri gönderilmiş! Yeni hak: ${emailCheck.nextDateLabel}`
+          };
+        }
+
+        /* 2. Sunucu kurallarıyla 30 günlük IP ve E-Posta kilidini kaydet */
+        const lockPayload = JSON.stringify({ ts: { ".sv": "timestamp" } });
+        const ipPut = await fetch(`${base}/rate_limits/ips/${ipHash}.json`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: lockPayload
+        });
+        if (!ipPut.ok) {
+          if (ipPut.status === 401 || ipPut.status === 403) {
+            serverIpLockState = computeLockFromTimestamp(Date.now(), "IP adresi (Gizli sekme korumalı)");
+            recordDeviceSubmission();
+            return {
+              ok: false,
+              userMessage: "⏳ IP Koruması: Bu IP adresinden ayda yalnızca 1 kez öneri gönderilebilir."
+            };
+          }
+          throw new Error("HTTP_" + ipPut.status);
+        }
+
+        const emailPut = await fetch(`${base}/rate_limits/emails/${emailHash}.json`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: lockPayload
+        });
+        if (!emailPut.ok) {
+          if (emailPut.status === 401 || emailPut.status === 403) {
+            return {
+              ok: false,
+              userMessage: "⏳ Bu e-posta adresiyle ayda yalnızca 1 kez öneri gönderilebilir."
+            };
+          }
+          throw new Error("HTTP_" + emailPut.status);
+        }
+
+        return { ok: true, ipHash, emailHash };
+      }
+
       form.addEventListener("submit", async (e) => {
         e.preventDefault();
         const data = validateAndGetPayload();
@@ -4144,18 +4313,33 @@
         };
 
         if (SHARED_DB_URL) {
-          /* Herkese açık akışa gönder (e-posta adresi sadece maskeli haliyle yazılır) */
+          /* Herkese açık akışa IP + E-Posta aylık kilidi doğrulamasıyla gönder */
           const defaultBtnLabel = submitBtn ? submitBtn.textContent : "Öneri / İstek Gönder";
           if (submitBtn) {
             submitBtn.disabled = true;
-            submitBtn.textContent = "Gönderiliyor...";
+            submitBtn.textContent = "IP & Güvenlik Kontrolü...";
           }
           try {
+            const lockResult = await claimServerIpAndEmailLock(data.email);
+            if (!lockResult.ok) {
+              if (submitBtn) {
+                submitBtn.textContent = defaultBtnLabel;
+              }
+              syncDeviceLimitUI();
+              showToast(lockResult.userMessage);
+              return;
+            }
+
+            if (submitBtn) submitBtn.textContent = "Gönderiliyor...";
             const base = SHARED_DB_URL.replace(/\/+$/, "");
             const res = await fetch(base + "/suggestions.json", {
               method: "POST",
               headers: { "Content-Type": "application/json" },
-              body: JSON.stringify(Object.assign({}, newItem, { ts: { ".sv": "timestamp" } }))
+              body: JSON.stringify(Object.assign({}, newItem, {
+                ipHash: lockResult.ipHash,
+                emailHash: lockResult.emailHash,
+                ts: { ".sv": "timestamp" }
+              }))
             });
             if (!res.ok) throw new Error("HTTP_" + res.status);
           } catch (err) {
@@ -4165,7 +4349,7 @@
             }
             const errMsg = String((err && err.message) || "");
             if (errMsg.includes("HTTP_401") || errMsg.includes("HTTP_403")) {
-              showToast("⚠️ Veritabanı yazma izni kapalı (HTTP 401). Firebase Rules ayarını kontrol edin.");
+              showToast("⚠️ Veritabanı yazma izni kapalı (HTTP 401). Güncel Firebase Rules kodunu yapıştırıp Publish yapın.");
             } else if (errMsg.includes("HTTP_404")) {
               showToast("⚠️ Veritabanı adresi bulunamadı (HTTP 404). SHARED_DB_URL bağlantısını kontrol edin.");
             } else if (errMsg.includes("HTTP_400")) {
@@ -4178,6 +4362,7 @@
           if (submitBtn) {
             submitBtn.textContent = defaultBtnLabel;
           }
+          serverIpLockState = computeLockFromTimestamp(Date.now(), "IP adresi (Gizli sekme korumalı)");
           sharedItems = [newItem].concat(sharedItems || []);
           refreshSharedSuggestions();
         } else {
@@ -4202,9 +4387,20 @@
       });
 
       if (gmailBtn) {
-        gmailBtn.addEventListener("click", () => {
+        gmailBtn.addEventListener("click", async () => {
           const data = validateAndGetPayload();
           if (!data) return;
+          if (SHARED_DB_URL) {
+            try {
+              const lockResult = await claimServerIpAndEmailLock(data.email);
+              if (!lockResult.ok) {
+                syncDeviceLimitUI();
+                showToast(lockResult.userMessage);
+                return;
+              }
+              serverIpLockState = computeLockFromTimestamp(Date.now(), "IP adresi (Gizli sekme korumalı)");
+            } catch (e) {}
+          }
           recordDeviceSubmission();
           const subject = `[KalimeroTR ${data.type}] ${data.name || data.email}`;
           const body = `Gönderen E-Posta: ${data.email}\nAd / Nick: ${data.name || "-"}\nKategori: ${data.type}\n\nÖneri / İstek:\n${data.message}`;
