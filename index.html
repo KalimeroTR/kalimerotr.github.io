@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KalimeroTR — Oyun Videoları, Shorts ve İçerikler</title>
+  <meta name="description" content="KalimeroTR resmi sitesi. Oyun videoları, YouTube Shorts, FPS, Simülasyon, Yarış ve MOBA içerikleri." />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-2: #f1f5f9;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --accent: #ef4444;
+      --accent-hover: #dc2626;
+      --shadow: 0 10px 25px -10px rgba(15, 23, 42, 0.12);
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0b0f17;
+      --surface: #121826;
+      --surface-2: #1a2234;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: #243047;
+      --accent: #f43f5e;
+      --accent-hover: #e11d48;
+      --shadow: 0 12px 30px -12px rgba(0, 0, 0, 0.55);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      transition: background-color 0.25s ease, color 0.25s ease;
+      overflow-x: hidden;
+    }
+
+    /* Intro Overlay (2.30s skippable) */
+    #intro-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      transition: opacity 0.35s ease, visibility 0.35s ease;
+    }
+
+    #intro-overlay.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .intro-logo {
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--accent);
+      animation: introPulse 2.3s ease-in-out forwards;
+    }
+
+    .intro-title {
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+    }
+
+    .intro-skip {
+      margin-top: 6px;
+      padding: 6px 14px;
+      font-size: 0.85rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    @keyframes introPulse {
+      0% { transform: scale(0.88); opacity: 0.4; }
+      45% { transform: scale(1.06); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: color-mix(in srgb, var(--surface) 88%, transparent);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 1.05rem;
+      white-space: nowrap;
+    }
+
+    .brand img {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid var(--border);
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.92rem;
+      font-weight: 500;
+    }
+
+    nav a:hover {
+      color: var(--text);
+    }
+
+    .theme-btn {
+      padding: 7px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    @media (max-width: 720px) {
+      nav {
+        display: none;
+      }
+    }
+
+    /* Main Container */
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px 18px 64px;
+      display: flex;
+      flex-direction: column;
+      gap: 44px;
+    }
+
+    /* Banner & Hero */
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .banner-box {
+      width: 100%;
+      aspect-ratio: 16 / 4.5;
+      min-height: 150px;
+      max-height: 290px;
+      background: var(--surface-2);
+      overflow: hidden;
+    }
+
+    .banner-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .hero-body {
+      padding: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .hero-identity {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .hero-avatar {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--accent);
+    }
+
+    .hero-title {
+      font-size: 1.65rem;
+      font-weight: 800;
+    }
+
+    .hero-sub {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .stats-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .stat-pill {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 10px 16px;
+      border-radius: 14px;
+      font-size: 0.9rem;
+    }
+
+    .stat-pill strong {
+      font-size: 1.05rem;
+      display: block;
+    }
+
+    .yt-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      padding: 11px 18px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+
+    .yt-btn:hover {
+      background: var(--accent-hover);
+    }
+
+    /* Section Headers */
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      gap: 12px;
+    }
+
+    .section-head h2 {
+      font-size: 1.3rem;
+      font-weight: 750;
+    }
+
+    .section-head span {
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    /* Horizontal Strips */
+    .h-scroll {
+      display: flex;
+      gap: 16px;
+      overflow-x: auto;
+      padding-bottom: 10px;
+      scroll-snap-type: x mandatory;
+    }
+
+    .card {
+      flex: 0 0 290px;
+      scroll-snap-align: start;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .short-card {
+      flex: 0 0 210px;
+    }
+
+    .thumb {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: var(--surface-2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .short-card .thumb {
+      aspect-ratio: 9 / 14;
+    }
+
+    .card-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+
+    .badge {
+      align-self: flex-start;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+
+    .card-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+    }
+
+    .card-desc {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    /* Categories Grid */
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+    }
+
+    .cat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .cat-card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+    }
+
+    .cat-card p {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    /* About, FAQ, Suggestion */
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .faq-item {
+      border-bottom: 1px solid var(--border);
+      padding: 12px 0;
+    }
+
+    .faq-item:last-child {
+      border-bottom: none;
+    }
+
+    .faq-q {
+      width: 100%;
+      background: none;
+      border: none;
+      color: var(--text);
+      font-size: 0.98rem;
+      font-weight: 650;
+      text-align: left;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      padding: 4px 0;
+    }
+
+    .faq-a {
+      display: none;
+      padding-top: 8px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .faq-item.open .faq-a {
+      display: block;
+    }
+
+    .suggest-form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-width: 560px;
+    }
+
+    .suggest-form input,
+    .suggest-form textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.92rem;
+    }
+
+    .submit-btn {
+      align-self: flex-start;
+      padding: 10px 18px;
+      border-radius: 12px;
+      border: none;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    footer {
+      text-align: center;
+      padding: 28px 18px 40px;
+      color: var(--muted);
+      font-size: 0.88rem;
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+  <div id="intro-overlay" role="dialog" aria-label="Hoş geldiniz">
+    <img src="logo.png" alt="KalimeroTR Logo" class="intro-logo" onerror="this.style.display='none'" />
+    <div class="intro-title">KalimeroTR</div>
+    <button type="button" class="intro-skip" id="skip-intro">Geç</button>
+  </div>
+
+  <header>
+    <div class="nav-wrap">
+      <a href="#top" class="brand">
+        <img src="logo.png" alt="KalimeroTR" onerror="this.style.display='none'" />
+        <span>KalimeroTR</span>
+      </a>
+      <nav>
+        <a href="#videolar">Videolar</a>
+        <a href="#shorts">Shorts</a>
+        <a href="#konuk">Konuk Görünümler</a>
+        <a href="#kategoriler">Kategoriler</a>
+        <a href="#hakkimda">Hakkımda</a>
+        <a href="#sss">S.S.S.</a>
+        <a href="#oneri">Öneri</a>
+      </nav>
+      <button type="button" class="theme-btn" id="theme-toggle">Koyu Tema</button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="banner-box">
+        <img src="banner.png" alt="KalimeroTR Banner" onerror="this.style.display='none'" />
+      </div>
+      <div class="hero-body">
+        <div class="hero-identity">
+          <img src="logo.png" alt="KalimeroTR Profil" class="hero-avatar" onerror="this.style.display='none'" />
+          <div>
+            <h1 class="hero-title">KalimeroTR</h1>
+            <p class="hero-sub">Oyun videoları, maç anları ve YouTube Shorts içerikleri</p>
+          </div>
+        </div>
+        <div class="stats-row">
+          <div class="stat-pill">
+            <span>Abone</span>
+            <strong>32</strong>
+          </div>
+          <a class="yt-btn" href="https://www.youtube.com/@kalimerotr" target="_blank" rel="noopener noreferrer">
+            YouTube Kanalı
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="videolar">
+      <div class="section-head">
+        <h2>Son ve Öne Çıkan Videolar</h2>
+        <span>Yatay akış</span>
+      </div>
+      <div class="h-scroll">
+        <article class="card">
+          <div class="thumb">eFootball — Son Video</div>
+          <div class="card-body">
+            <span class="badge">En Yeni • Spor</span>
+            <h3 class="card-title">eFootball Maç &amp; Kadro Videosu</h3>
+            <p class="card-desc">Kanalın en güncel oynanış ve maç kesitlerinden biri.</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="thumb">FPS Oynanış</div>
+          <div class="card-body">
+            <span class="badge">FPS</span>
+            <h3 class="card-title">Rekabetçi FPS Anları</h3>
+            <p class="card-desc">Hızlı tempolu roundlar ve öne çıkan vuruşlar.</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="thumb">Yarış &amp; Simülasyon</div>
+          <div class="card-body">
+            <span class="badge">Yarış</span>
+            <h3 class="card-title">Pist &amp; Yol Sürüşleri</h3>
+            <p class="card-desc">Direksiyon ve kontrolcü başındaki keyifli sürüşler.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="shorts">
+      <div class="section-head">
+        <h2>YouTube Shorts</h2>
+        <span>Kısa klipler</span>
+      </div>
+      <div class="h-scroll">
+        <article class="card short-card">
+          <div class="thumb">Short #1</div>
+          <div class="card-body">
+            <span class="badge">Shorts</span>
+            <h3 class="card-title">Günün Kısa Anı</h3>
+            <p class="card-desc">Hızlı komik ve aksiyon dolu kesitler.</p>
+          </div>
+        </article>
+        <article class="card short-card">
+          <div class="thumb">Short #2</div>
+          <div class="card-body">
+            <span class="badge">Shorts</span>
+            <h3 class="card-title">Maç Sonu Özet</h3>
+            <p class="card-desc">Kısa sürede kritik anlar.</p>
+          </div>
+        </article>
+        <article class="card short-card">
+          <div class="thumb">Short #3</div>
+          <div class="card-body">
+            <span class="badge">Shorts</span>
+            <h3 class="card-title">Öne Çıkan Klip</h3>
+            <p class="card-desc">Oyun içi sürpriz anlar.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="konuk">
+      <div class="section-head">
+        <h2>Konuk Görünümler</h2>
+        <span>Farklı içeriklerde yer alınan bölümler</span>
+      </div>
+      <div class="h-scroll">
+        <article class="card">
+          <div class="thumb">Konuk Görünüm</div>
+          <div class="card-body">
+            <span class="badge">Konuk</span>
+            <h3 class="card-title">Özel Katılım &amp; Kesit</h3>
+            <p class="card-desc">Doğrudan kanal ana akışından ayrı tutulan konuk görünümler.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="kategoriler">
+      <div class="section-head">
+        <h2>Kategoriler</h2>
+        <span>İçerik türleri</span>
+      </div>
+      <div class="cat-grid">
+        <div class="cat-card">
+          <h3>FPS</h3>
+          <p>Nişancılık, taktiksel vuruşlar ve rekabetçi oyun kesitleri.</p>
+        </div>
+        <div class="cat-card">
+          <h3>Simülasyon</h3>
+          <p>Detaylı sistemler ve gerçekçi oynanış deneyimleri.</p>
+        </div>
+        <div class="cat-card">
+          <h3>Yarış</h3>
+          <p>Yüksek hız, viraj çizgileri ve yarış anları.</p>
+        </div>
+        <div class="cat-card">
+          <h3>MOBA</h3>
+          <p>Takım savaşları, koridor ve orman stratejileri.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="hakkimda">
+      <div class="section-head">
+        <h2>Hakkımda</h2>
+      </div>
+      <div class="panel">
+        <p>
+          KalimeroTR, oyun videoları, maç kesitleri ve YouTube Shorts içerikleri üretmek için oluşturulan bir YouTube kanalıdır. Farklı oyun türlerinden keyifli anları ve kısa videoları bir araya getirir.
+        </p>
+      </div>
+    </section>
+
+    <section id="sss">
+      <div class="section-head">
+        <h2>Sıkça Sorulan Sorular</h2>
+      </div>
+      <div class="panel">
+        <div class="faq-item">
+          <button type="button" class="faq-q">
+            <span>Canlı yayın yapıyor musun?</span>
+            <span>+</span>
+          </button>
+          <div class="faq-a">
+            Şu anda düzenli canlı yayın yapmıyorum; ağırlıklı olarak video ve Shorts içerikleri paylaşıyorum.
+          </div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-q">
+            <span>Hangi tür oyunlar paylaşılıyor?</span>
+            <span>+</span>
+          </button>
+          <div class="faq-a">
+            FPS, Simülasyon, Yarış, MOBA ve spor oyunlarından videolar ile kısa klipler yer alıyor.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="oneri">
+      <div class="section-head">
+        <h2>Öneri ve İletişim</h2>
+        <span>E-posta ile gönder</span>
+      </div>
+      <div class="panel">
+        <form class="suggest-form" id="suggest-form">
+          <input type="text" id="suggest-name" placeholder="Adın veya kullanıcı adın" required />
+          <textarea id="suggest-msg" rows="4" placeholder="Oyun veya video önerini yaz..." required></textarea>
+          <button type="submit" class="submit-btn">E-posta Hazırla</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>KalimeroTR • youtube.com/@kalimerotr</p>
+  </footer>
+
+  <script>
+    (function () {
+      const htmlEl = document.documentElement;
+      const themeBtn = document.getElementById("theme-toggle");
+      const savedTheme = localStorage.getItem("kalimerotr_theme");
+      const initialTheme = savedTheme ? savedTheme : "light";
+
+      function applyTheme(theme) {
+        htmlEl.setAttribute("data-theme", theme);
+        localStorage.setItem("kalimerotr_theme", theme);
+        themeBtn.textContent = theme === "dark" ? "Açık Tema" : "Koyu Tema";
+      }
+
+      applyTheme(initialTheme);
+
+      themeBtn.addEventListener("click", function () {
+        const current = htmlEl.getAttribute("data-theme");
+        applyTheme(current === "dark" ? "light" : "dark");
+      });
+
+      // 2.30s skippable intro using sessionStorage
+      const overlay = document.getElementById("intro-overlay");
+      const skipBtn = document.getElementById("skip-intro");
+
+      function closeIntro() {
+        overlay.classList.add("hidden");
+        sessionStorage.setItem("kalimerotr_intro_seen", "1");
+      }
+
+      if (sessionStorage.getItem("kalimerotr_intro_seen") === "1") {
+        overlay.classList.add("hidden");
+      } else {
+        const timer = setTimeout(closeIntro, 2300);
+        skipBtn.addEventListener("click", function () {
+          clearTimeout(timer);
+          closeIntro();
+        });
+      }
+
+      // Clickable FAQ items
+      document.querySelectorAll(".faq-q").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const item = btn.parentElement;
+          item.classList.toggle("open");
+          const sign = btn.querySelector("span:last-child");
+          if (sign) sign.textContent = item.classList.contains("open") ? "−" : "+";
+        });
+      });
+
+      // Email suggestion form
+      const form = document.getElementById("suggest-form");
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        const name = document.getElementById("suggest-name").value.trim();
+        const msg = document.getElementById("suggest-msg").value.trim();
+        const subject = encodeURIComponent("KalimeroTR Öneri - " + name);
+        const body = encodeURIComponent(msg + "
+
+Gönderen: " + name);
+        window.location.href = "mailto:kalimerotr@example.com?subject=" + subject + "&body=" + body;
+      });
+    })();
+  </script>
+</body>
+</html>
