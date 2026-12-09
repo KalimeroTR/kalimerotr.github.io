@@ -10,7 +10,20 @@
   <meta name="theme-color" content="#f3f6fa" id="metaThemeColor" />
 
   <!-- Kanal Logosu Favicon -->
-  <link rel="icon" href="https://unavatar.io/youtube/KalimeroTR" id="siteFavicon" />
+  <link rel="icon" href="logo-192.webp" type="image/webp" id="siteFavicon" />
+  <link rel="canonical" href="https://kalimerotr.github.io/" />
+
+  <!-- Paylaşım önizlemesi (WhatsApp, Discord, X, Facebook) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="KalimeroTR" />
+  <meta property="og:locale" content="tr_TR" />
+  <meta property="og:title" content="KalimeroTR — Resmi YouTube Kanal Tanıtım Sitesi" />
+  <meta property="og:description" content="CS2, Valorant, EA FC 26, eFootball, League of Legends ve Rocket League videoları, tempolu Shorts editleri ve topluluk önerileri." />
+  <meta property="og:url" content="https://kalimerotr.github.io/" />
+  <meta property="og:image" content="https://kalimerotr.github.io/banner.webp" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="KalimeroTR — Resmi YouTube Kanal Tanıtım Sitesi" />
+  <meta name="twitter:image" content="https://kalimerotr.github.io/banner.webp" />
 
   <!-- Google Fonts: Outfit & Plus Jakarta Sans & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -1058,6 +1071,56 @@
       0% { box-shadow: 0 0 0 0 rgba(255, 42, 85, 0.7); }
       70% { box-shadow: 0 0 0 9px rgba(255, 42, 85, 0); }
       100% { box-shadow: 0 0 0 0 rgba(255, 42, 85, 0); }
+    }
+
+    /* Kırmızı "CANLI SAYAÇ" rozeti */
+    .live-sub-pill__row {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+      margin-top: 0.2rem;
+    }
+
+    .live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.16rem 0.55rem 0.16rem 0.45rem;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #ff2a55, #e11d48);
+      color: #ffffff;
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.62rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      line-height: 1.2;
+      box-shadow: 0 0 0 0 rgba(255, 42, 85, 0.55);
+      animation: liveBadgeGlow 2.2s ease-in-out infinite;
+      user-select: none;
+    }
+
+    .live-badge__dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #ffffff;
+      animation: liveBadgeBlink 1.2s ease-in-out infinite;
+    }
+
+    @keyframes liveBadgeGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(255, 42, 85, 0.55); }
+      50% { box-shadow: 0 0 0 6px rgba(255, 42, 85, 0); }
+    }
+
+    @keyframes liveBadgeBlink {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.35; transform: scale(0.8); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .live-badge,
+      .live-badge__dot { animation: none !important; }
     }
 
     .live-sub-pill__val {
@@ -2142,10 +2205,12 @@
             <div class="channel-hub__right">
               <!-- Canlı Abone Sayacı -->
               <div class="live-sub-pill" title="YouTube Canlı Abone Sayacı">
-                <span class="live-dot" aria-hidden="true"></span>
                 <div>
                   <div class="live-sub-pill__val" id="liveSubCount" data-live-subs="32">32 Abone</div>
-                  <span class="live-sub-pill__lbl" id="liveSubStatus">Canlı takip aktif</span>
+                  <div class="live-sub-pill__row">
+                    <span class="live-badge"><span class="live-badge__dot" aria-hidden="true"></span>CANLI SAYAÇ</span>
+                    <span class="live-sub-pill__lbl" id="liveSubStatus">Canlı takip aktif</span>
+                  </div>
                 </div>
                 <button type="button" class="mini-refresh-btn" id="refreshSubBtn" title="Abone Sayacını Yenile" aria-label="Abone Sayacını Yenile">↻</button>
               </div>
@@ -3418,6 +3483,13 @@
       const limitText = document.getElementById("deviceLimitText");
       if (!form || !feedList) return;
 
+      /* ORTAK (HERKESE AÇIK) ÖNERİ AKIŞI
+         Aşağıdaki tırnakların içine Firebase Realtime Database adresini yapıştır.
+         Örnek: "https://kalimerotr-default-rtdb.europe-west1.firebasedatabase.app"
+         Boş bırakılırsa akış eski gibi sadece kendi cihazında görünür (önizleme modu). */
+      const SHARED_DB_URL = "https://kalimerotr-f61eb-default-rtdb.europe-west1.firebasedatabase.app";
+      const POLL_MS = 20000;
+
       const STORAGE_KEY = "kalimerotr_suggestions_v1";
       const DEVICE_LIMIT_KEY = "kalimerotr_device_monthly_limit_v1";
       const THIRTY_DAYS_MS = 30 * 24 * 60 * 60 * 1000;
@@ -3929,36 +4001,61 @@
           .replace(/"/g, "&quot;");
       }
 
-      /* Kayıtlı önerileri yüklerken alakasız, random veya uygunsuz yorumları otomatik sil */
-      function loadSuggestions() {
+      function isItemValid(item) {
+        if (!item || !item.message || !item.type) return false;
+        if (item.message.length < MIN_MSG_LEN || item.message.length > MAX_MSG_LEN) return false;
+        if (containsInappropriateContent(item.message) || containsInappropriateContent(item.author || "")) return false;
+        if (isRandomOrTrollMessage(item.message)) return false;
+        if (!isTopicRelevant(item.type, item.message)) return false;
+        return true;
+      }
+
+      /* Yerel mod (SHARED_DB_URL boşsa): sadece bu cihazdaki kayıtlar */
+      function loadLocalSuggestions() {
         try {
           const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
           if (Array.isArray(saved) && saved.length > 0) {
-            const validItems = saved.filter((item) => {
-              if (!item || !item.message || !item.type) return false;
-              if (item.message.length < MIN_MSG_LEN || item.message.length > MAX_MSG_LEN) return false;
-              if (containsInappropriateContent(item.message) || containsInappropriateContent(item.author || "")) return false;
-              if (isRandomOrTrollMessage(item.message)) return false;
-              if (!isTopicRelevant(item.type, item.message)) return false;
-              return true;
-            });
-
+            const validItems = saved.filter(isItemValid);
             if (validItems.length !== saved.length) {
-              try {
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(validItems));
-              } catch (e) {}
+              try { localStorage.setItem(STORAGE_KEY, JSON.stringify(validItems)); } catch (e) {}
             }
-
             return validItems.length > 0 ? validItems : DEFAULT_SUGGESTIONS;
           }
         } catch (e) {}
         return DEFAULT_SUGGESTIONS;
       }
 
+      /* Ortak mod: herkesin gönderdiği öneriler */
+      let sharedItems = null;
+
+      function getCurrentItems() {
+        if (SHARED_DB_URL) {
+          return sharedItems && sharedItems.length ? sharedItems : DEFAULT_SUGGESTIONS;
+        }
+        return loadLocalSuggestions();
+      }
+
+      async function refreshSharedSuggestions() {
+        if (!SHARED_DB_URL) return;
+        try {
+          const base = SHARED_DB_URL.replace(/\/+$/, "");
+          const res = await fetch(base + '/suggestions.json?orderBy="$key"&limitToLast=100', { cache: "no-store" });
+          if (!res.ok) throw new Error("http " + res.status);
+          const data = await res.json();
+          const keys = data ? Object.keys(data).sort().reverse() : [];
+          sharedItems = keys.map((k) => data[k]).filter(isItemValid);
+          renderSuggestions();
+        } catch (e) {
+          /* ağ hatasında mevcut liste olduğu gibi kalır */
+        }
+      }
+
       function renderSuggestions() {
-        const items = loadSuggestions();
+        const items = getCurrentItems();
         if (countBadge) {
-          countBadge.textContent = `TOPLAM ${items.length} İLETİ • KAYDIRILABİLİR`;
+          countBadge.textContent = SHARED_DB_URL
+            ? `TOPLAM ${items.length} İLETİ • HERKESE AÇIK • CANLI`
+            : `TOPLAM ${items.length} İLETİ • KAYDIRILABİLİR`;
         }
         feedList.innerHTML = items.map((item) => `
           <div class="request-item">
@@ -3973,6 +4070,11 @@
       }
 
       renderSuggestions();
+      refreshSharedSuggestions();
+      if (SHARED_DB_URL) {
+        setInterval(() => { if (!document.hidden) refreshSharedSuggestions(); }, POLL_MS);
+        document.addEventListener("visibilitychange", () => { if (!document.hidden) refreshSharedSuggestions(); });
+      }
 
       function validateAndGetPayload() {
         const limitState = getDeviceSubmissionState();
@@ -4028,23 +4130,44 @@
         return { email, name, type, message: normalizedMsg };
       }
 
-      form.addEventListener("submit", (e) => {
+      form.addEventListener("submit", async (e) => {
         e.preventDefault();
         const data = validateAndGetPayload();
         if (!data) return;
 
-        const current = loadSuggestions();
-        current.unshift({
+        const newItem = {
           type: data.type,
           author: data.name || "Ziyaretçi",
           emailMasked: maskEmail(data.email),
           message: data.message,
           date: new Date().toLocaleDateString("tr-TR")
-        });
+        };
 
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(current.slice(0, 100)));
-        } catch (err) {}
+        if (SHARED_DB_URL) {
+          /* Herkese açık akışa gönder (e-posta adresi sadece maskeli haliyle yazılır) */
+          submitBtn.disabled = true;
+          try {
+            const base = SHARED_DB_URL.replace(/\/+$/, "");
+            const res = await fetch(base + "/suggestions.json", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(Object.assign({}, newItem, { ts: { ".sv": "timestamp" } }))
+            });
+            if (!res.ok) throw new Error("http " + res.status);
+          } catch (err) {
+            submitBtn.disabled = false;
+            showToast("⚠️ Öneri gönderilemedi. İnternetini kontrol edip tekrar dene.");
+            return;
+          }
+          sharedItems = [newItem].concat(sharedItems || []);
+          refreshSharedSuggestions();
+        } else {
+          const current = loadLocalSuggestions();
+          current.unshift(newItem);
+          try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(current.slice(0, 100)));
+          } catch (err) {}
+        }
 
         recordDeviceSubmission();
         renderSuggestions();
@@ -4054,7 +4177,7 @@
         const body = `Gönderen E-Posta: ${data.email}\nAd / Nick: ${data.name || "-"}\nKategori: ${data.type}\n\nÖneri / İstek:\n${data.message}`;
         copyTextSafely(`Alıcı: ${CHANNEL_BRANDING.contactEmail}\nKonu: ${subject}\n\n${body}`);
 
-        showToast("Önerin kaydedildi ve e-posta metni panoya kopyalandı!");
+        showToast(SHARED_DB_URL ? "Önerin herkese açık akışta yayınlandı!" : "Önerin kaydedildi ve e-posta metni panoya kopyalandı!");
         msgInput.value = "";
         updateCharCounter();
       });
