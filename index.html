@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="tr" data-theme="cyber" data-corners="soft" data-density="compact">
+<html lang="tr" data-theme="light" data-corners="soft" data-density="compact">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -7,9 +7,9 @@
   <meta name="description" content="KalimeroTR resmi YouTube kanal tanıtım sitesi. CS2, Valorant, EA FC 26, eFootball, League of Legends ve Rocket League videoları, Shorts editleri ve kurulum detayları." />
   <meta name="keywords" content="KalimeroTR, YouTube, oyun videoları, CS2, Valorant, EA FC 26, League of Legends, Rocket League, Shorts" />
   <meta name="author" content="KalimeroTR" />
-  <meta name="theme-color" content="#070a12" id="metaThemeColor" />
+  <meta name="theme-color" content="#f3f6fa" id="metaThemeColor" />
 
-  <!-- Kanal Logosu Favicon (Kanaldan çekilen gerçek logo ile otomatik güncellenir) -->
+  <!-- Kanal Logosu Favicon -->
   <link rel="icon" href="https://unavatar.io/youtube/KalimeroTR" id="siteFavicon" />
 
   <!-- Google Fonts: Outfit & Plus Jakarta Sans & JetBrains Mono -->
@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-  <!-- Sayfa yüklenmeden önce kayıtlı tema, köşe stili, yoğunluk ve eski önbelleği düzenle -->
+  <!-- Sayfa yüklenmeden önce kayıtlı tema, köşe stili ve yoğunluğu uygula -->
   <script>
     (function () {
       try {
@@ -197,7 +197,7 @@
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: var(--bg-main);
       color: var(--text-main);
-      line-height: 1.55;
+      line-height: 1.58;
       overflow-x: hidden;
       transition: background-color 0.3s ease, color 0.3s ease;
     }
@@ -226,9 +226,9 @@
 
     .container {
       width: 100%;
-      max-width: 1240px;
+      max-width: 1380px;
       margin: 0 auto;
-      padding: 0 1.1rem;
+      padding: 0 1.25rem;
     }
 
     #particleCanvas {
@@ -282,7 +282,7 @@
     }
 
     /* =====================================================================
-       3. AÇILIŞ KARŞILAMA EKRANI (OKUNABİLİR SÜRE + OTOMATİK KAPANMA)
+       3. AÇILIŞ KARŞILAMA EKRANI
        ===================================================================== */
     .splash-screen {
       position: fixed;
@@ -377,7 +377,7 @@
     }
 
     /* =====================================================================
-       4. KANAL LOGOSU & BANNER KONTEYNERLERİ (BOŞ KUTU KALMAYACAK ŞEKİLDE)
+       4. KANAL LOGOSU & BANNER KONTEYNERLERİ
        ===================================================================== */
     .channel-avatar {
       position: relative;
@@ -458,7 +458,7 @@
     }
 
     /* =====================================================================
-       5. YAPIŞKAN NAVBAR (TEK SATIR HİZALI MENÜ)
+       5. YAPIŞKAN NAVBAR & ÇARK (GÖRÜNÜM AYARLARI) BUTONU
        ===================================================================== */
     .navbar {
       position: sticky;
@@ -475,7 +475,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 0.75rem;
-      min-height: 60px;
+      min-height: 62px;
       flex-wrap: nowrap;
     }
 
@@ -490,15 +490,15 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 0.12rem;
+      gap: 0.14rem;
       flex-wrap: nowrap;
       white-space: nowrap;
     }
 
     .nav-links a {
-      padding: 0.42rem 0.58rem;
+      padding: 0.44rem 0.62rem;
       border-radius: var(--r-md);
-      font-size: 0.83rem;
+      font-size: 0.84rem;
       font-weight: 600;
       color: var(--text-muted);
       white-space: nowrap;
@@ -518,7 +518,7 @@
     .nav-actions {
       display: flex;
       align-items: center;
-      gap: 0.45rem;
+      gap: 0.5rem;
       flex-shrink: 0;
       white-space: nowrap;
     }
@@ -527,35 +527,42 @@
       position: relative;
     }
 
-    .theme-btn {
+    .settings-gear-btn {
       display: inline-flex;
       align-items: center;
-      gap: 0.42rem;
-      height: 34px;
-      padding: 0 0.78rem;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
       border-radius: var(--r-pill);
       background: var(--bg-card);
       border: 1px solid var(--border-accent);
       color: var(--text-main);
-      font-size: 0.8rem;
-      font-weight: 700;
-      white-space: nowrap;
+      transition: background 0.18s ease, color 0.18s ease, transform 0.25s ease;
     }
 
-    .theme-btn__dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, var(--accent), var(--secondary));
-      flex-shrink: 0;
+    .settings-gear-btn:hover,
+    .settings-gear-btn[aria-expanded="true"] {
+      background: rgba(var(--accent-rgb), 0.16);
+      color: var(--accent);
+    }
+
+    .settings-gear-btn svg {
+      width: 18px;
+      height: 18px;
+      transition: transform 0.35s ease;
+    }
+
+    .settings-gear-btn:hover svg,
+    .settings-gear-btn[aria-expanded="true"] svg {
+      transform: rotate(45deg);
     }
 
     .theme-dropdown {
       position: absolute;
       top: calc(100% + 8px);
       right: 0;
-      width: 278px;
-      padding: 0.6rem;
+      width: 288px;
+      padding: 0.65rem;
       border-radius: var(--r-xl);
       background: var(--bg-card-solid);
       border: 1px solid var(--border-accent);
@@ -569,7 +576,7 @@
     }
 
     .theme-dropdown__title {
-      font-size: 0.7rem;
+      font-size: 0.72rem;
       font-weight: 800;
       letter-spacing: 0.08em;
       text-transform: uppercase;
@@ -652,7 +659,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 0.5rem;
-      padding: 0.38rem 0.5rem;
+      padding: 0.4rem 0.5rem;
       border-radius: var(--r-md);
       background: rgba(var(--accent-rgb), 0.06);
       font-size: 0.79rem;
@@ -672,7 +679,7 @@
     }
 
     .seg-btn {
-      padding: 0.2rem 0.55rem;
+      padding: 0.22rem 0.55rem;
       border: none;
       background: transparent;
       color: var(--text-muted);
@@ -689,12 +696,12 @@
       display: inline-flex;
       align-items: center;
       gap: 0.38rem;
-      height: 34px;
-      padding: 0 0.85rem;
+      height: 36px;
+      padding: 0 0.9rem;
       border-radius: var(--r-pill);
       background: var(--tr-red);
       color: #ffffff;
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       font-weight: 700;
       white-space: nowrap;
       box-shadow: 0 4px 14px rgba(255, 42, 85, 0.32);
@@ -726,7 +733,7 @@
     }
 
     /* =====================================================================
-       6. ORTAK BÖLÜM & KOMPAKT KART STİLLERİ
+       6. ORTAK BÖLÜM & KART STİLLERİ
        ===================================================================== */
     main {
       position: relative;
@@ -753,7 +760,7 @@
       display: inline-flex;
       align-items: center;
       gap: 0.42rem;
-      font-size: 0.72rem;
+      font-size: 0.74rem;
       font-weight: 800;
       letter-spacing: 0.12em;
       text-transform: uppercase;
@@ -769,16 +776,16 @@
     }
 
     .section-title {
-      font-size: clamp(1.4rem, 2.6vw, 1.9rem);
+      font-size: clamp(1.45rem, 2.7vw, 2.05rem);
       font-weight: 800;
       line-height: 1.15;
     }
 
     .section-desc {
       color: var(--text-muted);
-      max-width: 60ch;
-      margin-top: 0.25rem;
-      font-size: 0.88rem;
+      max-width: 64ch;
+      margin-top: 0.3rem;
+      font-size: 0.92rem;
     }
 
     .tilt-card {
@@ -802,17 +809,23 @@
       align-items: center;
       justify-content: center;
       gap: 0.48rem;
-      padding: 0.6rem 1.1rem;
+      padding: 0.62rem 1.15rem;
       border-radius: var(--r-md);
-      font-size: 0.85rem;
+      font-size: 0.86rem;
       font-weight: 700;
       border: 1px solid transparent;
       white-space: nowrap;
-      transition: transform 0.18s ease, box-shadow 0.2s ease, background 0.18s ease;
+      transition: transform 0.18s ease, box-shadow 0.2s ease, background 0.18s ease, opacity 0.18s ease;
     }
 
-    .btn:hover {
+    .btn:hover:not(:disabled) {
       transform: translateY(-2px);
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      transform: none;
     }
 
     .btn--primary {
@@ -838,26 +851,59 @@
       color: var(--text-main);
     }
 
-    .btn--ghost:hover {
+    .btn--ghost:hover:not(:disabled) {
       background: rgba(var(--accent-rgb), 0.12);
     }
 
+    /* Kaydırma ile Bölüm Giriş Animasyonu */
     .reveal {
-      opacity: 1;
-      transform: translateY(0);
-      transition: opacity 0.45s ease, transform 0.45s ease;
+      opacity: 0;
+      transform: translateY(34px) scale(0.985);
+      filter: blur(4px);
+      transition:
+        opacity 0.68s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.68s cubic-bezier(0.22, 1, 0.36, 1),
+        filter 0.68s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform, filter;
     }
 
     .reveal.is-visible {
       opacity: 1;
+      transform: translateY(0) scale(1);
+      filter: blur(0);
+    }
+
+    .reveal .tilt-card,
+    .reveal .faq-item {
+      opacity: 0;
+      transform: translateY(22px);
+      transition:
+        opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.2s ease;
+    }
+
+    .reveal.is-visible .tilt-card,
+    .reveal.is-visible .faq-item {
+      opacity: 1;
       transform: translateY(0);
     }
+
+    .reveal.is-visible .tilt-card:nth-child(1),
+    .reveal.is-visible .faq-item:nth-child(1) { transition-delay: 0.06s; }
+    .reveal.is-visible .tilt-card:nth-child(2),
+    .reveal.is-visible .faq-item:nth-child(2) { transition-delay: 0.14s; }
+    .reveal.is-visible .tilt-card:nth-child(3),
+    .reveal.is-visible .faq-item:nth-child(3) { transition-delay: 0.22s; }
+    .reveal.is-visible .tilt-card:nth-child(4) { transition-delay: 0.30s; }
+    .reveal.is-visible .tilt-card:nth-child(5) { transition-delay: 0.36s; }
+    .reveal.is-visible .tilt-card:nth-child(6) { transition-delay: 0.42s; }
 
     /* =====================================================================
        7. ANA SAYFA (KANAL BANNER & LOGO + CANLI ABONE SAYACI)
        ===================================================================== */
     .hero {
-      padding: 1.25rem 0 1.65rem;
+      padding: 1.35rem 0 1.75rem;
     }
 
     .channel-hub {
@@ -872,8 +918,8 @@
       position: relative;
       width: 100%;
       aspect-ratio: 24 / 5;
-      min-height: 132px;
-      max-height: 235px;
+      min-height: 140px;
+      max-height: 255px;
       overflow: hidden;
       background:
         radial-gradient(circle at 20% 35%, rgba(var(--accent-rgb), 0.28), transparent 55%),
@@ -893,7 +939,7 @@
 
     .channel-banner__fallback-title {
       font-family: 'Outfit', sans-serif;
-      font-size: clamp(1.35rem, 3vw, 2.2rem);
+      font-size: clamp(1.4rem, 3vw, 2.25rem);
       font-weight: 900;
       letter-spacing: -0.02em;
     }
@@ -903,7 +949,7 @@
     }
 
     .channel-banner__fallback-sub {
-      font-size: 0.72rem;
+      font-size: 0.74rem;
       font-weight: 800;
       letter-spacing: 0.22em;
       text-transform: uppercase;
@@ -929,56 +975,56 @@
 
     .channel-hub__body {
       position: relative;
-      padding: 0.9rem 1.25rem 1.15rem;
+      padding: 0.95rem 1.35rem 1.2rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 1.15rem;
+      gap: 1.2rem;
       flex-wrap: wrap;
     }
 
     .channel-hub__identity {
       display: flex;
       align-items: center;
-      gap: 0.9rem;
-      min-width: 250px;
+      gap: 0.95rem;
+      min-width: 260px;
       flex: 1;
     }
 
     .channel-hub__avatar-wrap {
-      margin-top: -40px;
+      margin-top: -42px;
       z-index: 2;
     }
 
     .channel-hub__title-row {
       display: flex;
       align-items: center;
-      gap: 0.5rem;
+      gap: 0.55rem;
       flex-wrap: wrap;
     }
 
     .channel-hub__title {
-      font-size: clamp(1.38rem, 2.4vw, 1.8rem);
+      font-size: clamp(1.42rem, 2.5vw, 1.88rem);
       font-weight: 900;
       line-height: 1.1;
     }
 
     .channel-hub__handle {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.76rem;
+      font-size: 0.78rem;
       font-weight: 700;
       color: var(--accent);
       background: rgba(var(--accent-rgb), 0.12);
       border: 1px solid var(--border-accent);
-      padding: 0.15rem 0.52rem;
+      padding: 0.16rem 0.56rem;
       border-radius: var(--r-pill);
     }
 
     .channel-hub__tagline {
-      font-size: 0.86rem;
+      font-size: 0.89rem;
       color: var(--text-muted);
-      margin-top: 0.22rem;
-      max-width: 56ch;
+      margin-top: 0.24rem;
+      max-width: 58ch;
     }
 
     .channel-hub__right {
@@ -992,7 +1038,7 @@
       display: flex;
       align-items: center;
       gap: 0.65rem;
-      padding: 0.5rem 0.85rem;
+      padding: 0.52rem 0.9rem;
       border-radius: var(--r-lg);
       background: var(--bg-alt);
       border: 1px solid var(--border-accent);
@@ -1016,7 +1062,7 @@
 
     .live-sub-pill__val {
       font-family: 'Outfit', sans-serif;
-      font-size: 1.12rem;
+      font-size: 1.15rem;
       font-weight: 900;
       color: var(--accent);
       line-height: 1.1;
@@ -1024,7 +1070,7 @@
 
     .live-sub-pill__lbl {
       display: block;
-      font-size: 0.7rem;
+      font-size: 0.71rem;
       color: var(--text-muted);
       font-weight: 600;
     }
@@ -1048,18 +1094,18 @@
     }
 
     /* =====================================================================
-       8. SON VİDEOLAR & KONUK VİDEOLARI (SAĞDAN SOLA KAYDIRILABİLİR ŞERİT)
+       8. SON VİDEOLAR & KONUK VİDEOLARI (YATAY KAYDIRILABİLİR ŞERİT)
        ===================================================================== */
     .sync-bar {
       display: inline-flex;
       align-items: center;
       gap: 0.45rem;
-      font-size: 0.74rem;
+      font-size: 0.75rem;
       font-weight: 700;
       color: var(--text-muted);
       background: var(--bg-card);
       border: 1px solid var(--border);
-      padding: 0.28rem 0.65rem;
+      padding: 0.3rem 0.68rem;
       border-radius: var(--r-pill);
       margin-top: 0.35rem;
     }
@@ -1079,12 +1125,12 @@
     }
 
     .filter-btn {
-      padding: 0.38rem 0.78rem;
+      padding: 0.4rem 0.82rem;
       border-radius: var(--r-pill);
       border: 1px solid var(--border);
       background: var(--bg-card);
       color: var(--text-muted);
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       font-weight: 700;
     }
 
@@ -1101,8 +1147,8 @@
     }
 
     .arrow-btn {
-      width: 34px;
-      height: 34px;
+      width: 35px;
+      height: 35px;
       border-radius: var(--r-md);
       border: 1px solid var(--border-accent);
       background: var(--bg-card);
@@ -1110,7 +1156,7 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.1rem;
+      font-size: 1.12rem;
       font-weight: 800;
       transition: background 0.18s ease, color 0.18s ease;
     }
@@ -1132,24 +1178,28 @@
     }
 
     .videos-track::-webkit-scrollbar,
-    .shorts-track::-webkit-scrollbar {
+    .shorts-track::-webkit-scrollbar,
+    .request-feed::-webkit-scrollbar {
       height: 6px;
+      width: 6px;
     }
 
     .videos-track::-webkit-scrollbar-track,
-    .shorts-track::-webkit-scrollbar-track {
+    .shorts-track::-webkit-scrollbar-track,
+    .request-feed::-webkit-scrollbar-track {
       background: rgba(255, 255, 255, 0.04);
       border-radius: 999px;
     }
 
     .videos-track::-webkit-scrollbar-thumb,
-    .shorts-track::-webkit-scrollbar-thumb {
+    .shorts-track::-webkit-scrollbar-thumb,
+    .request-feed::-webkit-scrollbar-thumb {
       background: rgba(var(--accent-rgb), 0.45);
       border-radius: 999px;
     }
 
     .video-card {
-      flex: 0 0 292px;
+      flex: 0 0 308px;
       display: flex;
       flex-direction: column;
       scroll-snap-align: start;
@@ -1191,8 +1241,8 @@
     }
 
     .video-card__play-icon {
-      width: 42px;
-      height: 42px;
+      width: 44px;
+      height: 44px;
       border-radius: 50%;
       background: var(--accent);
       color: var(--accent-ink);
@@ -1206,12 +1256,12 @@
       position: absolute;
       bottom: 8px;
       right: 8px;
-      padding: 0.15rem 0.45rem;
+      padding: 0.16rem 0.46rem;
       border-radius: var(--r-sm);
       background: rgba(0, 0, 0, 0.85);
       color: #fff;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.7rem;
+      font-size: 0.72rem;
       font-weight: 700;
     }
 
@@ -1225,22 +1275,22 @@
     .video-card__cat {
       display: inline-block;
       align-self: flex-start;
-      font-size: 0.67rem;
+      font-size: 0.68rem;
       font-weight: 800;
       letter-spacing: 0.05em;
       text-transform: uppercase;
       color: var(--accent);
       background: rgba(var(--accent-rgb), 0.12);
-      padding: 0.16rem 0.48rem;
+      padding: 0.18rem 0.5rem;
       border-radius: var(--r-sm);
-      margin-bottom: 0.4rem;
+      margin-bottom: 0.42rem;
     }
 
     .video-card__title {
-      font-size: 0.93rem;
+      font-size: 0.96rem;
       font-weight: 700;
-      line-height: 1.3;
-      margin-bottom: 0.35rem;
+      line-height: 1.32;
+      margin-bottom: 0.36rem;
       display: -webkit-box;
       -webkit-line-clamp: 2;
       -webkit-box-orient: vertical;
@@ -1248,9 +1298,9 @@
     }
 
     .video-card__desc {
-      font-size: 0.79rem;
+      font-size: 0.81rem;
       color: var(--text-muted);
-      margin-bottom: 0.65rem;
+      margin-bottom: 0.68rem;
       flex: 1;
       display: -webkit-box;
       -webkit-line-clamp: 2;
@@ -1263,12 +1313,12 @@
       align-items: center;
       justify-content: space-between;
       gap: 0.5rem;
-      padding-top: 0.5rem;
+      padding-top: 0.52rem;
       border-top: 1px solid var(--border);
     }
 
     .video-card__action {
-      font-size: 0.76rem;
+      font-size: 0.78rem;
       font-weight: 700;
       color: var(--accent);
       background: none;
@@ -1276,7 +1326,7 @@
     }
 
     .video-card__yt {
-      font-size: 0.74rem;
+      font-size: 0.76rem;
       font-weight: 600;
       color: var(--text-muted);
     }
@@ -1297,7 +1347,7 @@
 
     .short-card {
       position: relative;
-      flex: 0 0 185px;
+      flex: 0 0 195px;
       aspect-ratio: 9 / 16;
       border-radius: var(--r-xl);
       overflow: hidden;
@@ -1323,7 +1373,7 @@
     .short-card__gradient {
       position: absolute;
       inset: 0;
-      padding: 0.7rem;
+      padding: 0.72rem;
       background: linear-gradient(to bottom, rgba(7, 10, 18, 0.5) 0%, rgba(7, 10, 18, 0.1) 45%, rgba(7, 10, 18, 0.92) 100%);
       display: flex;
       flex-direction: column;
@@ -1338,28 +1388,28 @@
     }
 
     .short-badge {
-      padding: 0.15rem 0.45rem;
+      padding: 0.16rem 0.46rem;
       border-radius: var(--r-sm);
       background: var(--tr-red);
       color: #ffffff;
-      font-size: 0.64rem;
+      font-size: 0.65rem;
       font-weight: 800;
     }
 
     .short-dur {
-      padding: 0.14rem 0.4rem;
+      padding: 0.14rem 0.42rem;
       border-radius: var(--r-sm);
       background: rgba(0, 0, 0, 0.78);
       color: #fff;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.66rem;
+      font-size: 0.67rem;
       font-weight: 700;
     }
 
     .short-card__play {
       align-self: center;
-      width: 40px;
-      height: 40px;
+      width: 42px;
+      height: 42px;
       border-radius: 50%;
       background: rgba(var(--accent-rgb), 0.92);
       color: var(--accent-ink);
@@ -1371,7 +1421,7 @@
 
     .short-card__bottom h3 {
       color: #ffffff;
-      font-size: 0.85rem;
+      font-size: 0.87rem;
       line-height: 1.25;
       margin-bottom: 0.22rem;
     }
@@ -1380,13 +1430,13 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: 0.68rem;
+      font-size: 0.7rem;
       color: #cbd5e1;
       font-weight: 600;
     }
 
     .short-card__tags {
-      font-size: 0.66rem;
+      font-size: 0.67rem;
       color: var(--accent);
       margin-top: 0.16rem;
       font-weight: 600;
@@ -1397,7 +1447,7 @@
        ===================================================================== */
     .universe-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
       gap: var(--grid-gap);
     }
 
@@ -1406,8 +1456,8 @@
     }
 
     .universe-card__icon {
-      width: 36px;
-      height: 36px;
+      width: 38px;
+      height: 38px;
       border-radius: var(--r-md);
       background: rgba(var(--accent-rgb), 0.14);
       border: 1px solid var(--border-accent);
@@ -1415,24 +1465,24 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      margin-bottom: 0.55rem;
-      font-size: 1.05rem;
+      margin-bottom: 0.58rem;
+      font-size: 1.08rem;
     }
 
     .universe-card h3 {
-      font-size: 1rem;
+      font-size: 1.04rem;
       margin-bottom: 0.22rem;
     }
 
     .universe-card__games {
-      font-size: 0.74rem;
+      font-size: 0.76rem;
       font-weight: 700;
       color: var(--accent);
-      margin-bottom: 0.35rem;
+      margin-bottom: 0.36rem;
     }
 
     .universe-card p {
-      font-size: 0.81rem;
+      font-size: 0.83rem;
       color: var(--text-muted);
     }
 
@@ -1448,28 +1498,28 @@
     }
 
     .about-bio h3 {
-      font-size: 1.15rem;
-      margin-bottom: 0.5rem;
+      font-size: 1.18rem;
+      margin-bottom: 0.52rem;
     }
 
     .about-bio p {
       color: var(--text-muted);
-      margin-bottom: 0.6rem;
-      font-size: 0.84rem;
+      margin-bottom: 0.62rem;
+      font-size: 0.86rem;
     }
 
     .setup-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
       gap: var(--grid-gap);
     }
 
     .setup-card {
-      padding: 0.85rem;
+      padding: 0.9rem;
     }
 
     .setup-card__kicker {
-      font-size: 0.65rem;
+      font-size: 0.66rem;
       font-weight: 800;
       letter-spacing: 0.08em;
       text-transform: uppercase;
@@ -1478,17 +1528,17 @@
     }
 
     .setup-card h4 {
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       margin-bottom: 0.16rem;
     }
 
     .setup-card p {
-      font-size: 0.76rem;
+      font-size: 0.78rem;
       color: var(--text-muted);
     }
 
     /* =====================================================================
-       11. ÖNERİ & İSTEKLER BÖLÜMÜ
+       11. ÖNERİ & İSTEKLER BÖLÜMÜ (AYLIK LİMİT + KAYDIRILABİLİR GEÇMİŞ AKIŞ)
        ===================================================================== */
     .request-grid {
       display: grid;
@@ -1499,6 +1549,26 @@
 
     .request-card {
       padding: var(--card-pad);
+    }
+
+    .device-limit-banner {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.55rem 0.78rem;
+      border-radius: var(--r-md);
+      background: rgba(var(--accent-rgb), 0.1);
+      border: 1px solid var(--border-accent);
+      color: var(--text-main);
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-bottom: 0.78rem;
+      line-height: 1.4;
+    }
+
+    .device-limit-banner.is-locked {
+      background: rgba(255, 42, 85, 0.12);
+      border-color: rgba(255, 42, 85, 0.42);
     }
 
     .form-row-2 {
@@ -1516,7 +1586,7 @@
     }
 
     .field-group label {
-      font-size: 0.76rem;
+      font-size: 0.78rem;
       font-weight: 700;
       color: var(--text-muted);
     }
@@ -1525,14 +1595,14 @@
     .field-group select,
     .field-group textarea {
       width: 100%;
-      padding: 0.56rem 0.78rem;
+      padding: 0.58rem 0.8rem;
       border-radius: var(--r-md);
       border: 1px solid var(--border);
       background: var(--bg-alt);
       color: var(--text-main);
-      font-size: 0.84rem;
+      font-size: 0.86rem;
       outline: none;
-      transition: border-color 0.18s ease;
+      transition: border-color 0.18s ease, opacity 0.18s ease;
     }
 
     .field-group input:focus,
@@ -1541,17 +1611,46 @@
       border-color: var(--border-accent);
     }
 
+    .field-group input:disabled,
+    .field-group select:disabled,
+    .field-group textarea:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .field-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-top: 0.15rem;
+    }
+
+    .field-meta-row .is-warn {
+      color: var(--tr-red);
+      font-weight: 700;
+    }
+
     .request-feed {
       display: flex;
       flex-direction: column;
-      gap: 0.6rem;
+      gap: 0.62rem;
+      max-height: 315px;
+      overflow-y: auto;
+      padding-right: 0.35rem;
+      scroll-behavior: smooth;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(var(--accent-rgb), 0.45) transparent;
     }
 
     .request-item {
-      padding: 0.7rem 0.85rem;
+      padding: 0.72rem 0.88rem;
       border-radius: var(--r-lg);
       background: var(--bg-alt);
       border: 1px solid var(--border);
+      flex-shrink: 0;
     }
 
     .request-item__top {
@@ -1563,28 +1662,29 @@
     }
 
     .request-item__tag {
-      font-size: 0.66rem;
+      font-size: 0.67rem;
       font-weight: 800;
       color: var(--accent);
       background: rgba(var(--accent-rgb), 0.12);
-      padding: 0.12rem 0.42rem;
+      padding: 0.13rem 0.44rem;
       border-radius: var(--r-sm);
     }
 
     .request-item__date {
-      font-size: 0.68rem;
+      font-size: 0.69rem;
       color: var(--text-muted);
     }
 
     .request-item__msg {
-      font-size: 0.81rem;
+      font-size: 0.83rem;
       color: var(--text-main);
+      word-break: break-word;
     }
 
     .request-item__author {
-      font-size: 0.7rem;
+      font-size: 0.72rem;
       color: var(--text-muted);
-      margin-top: 0.2rem;
+      margin-top: 0.22rem;
     }
 
     /* =====================================================================
@@ -1593,8 +1693,8 @@
     .faq-list {
       display: flex;
       flex-direction: column;
-      gap: 0.55rem;
-      max-width: 860px;
+      gap: 0.58rem;
+      max-width: 900px;
     }
 
     .faq-item {
@@ -1610,9 +1710,9 @@
 
     .faq-item summary {
       list-style: none;
-      padding: 0.8rem 1.05rem;
+      padding: 0.85rem 1.08rem;
       font-family: 'Outfit', sans-serif;
-      font-size: 0.94rem;
+      font-size: 0.96rem;
       font-weight: 700;
       cursor: pointer;
       display: flex;
@@ -1636,9 +1736,9 @@
     }
 
     .faq-item p {
-      padding: 0.65rem 1.05rem 0.9rem;
+      padding: 0.68rem 1.08rem 0.92rem;
       color: var(--text-muted);
-      font-size: 0.84rem;
+      font-size: 0.86rem;
       border-top: 1px solid var(--border);
     }
 
@@ -1653,7 +1753,7 @@
 
     .contact-banner__mail {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.92rem;
+      font-size: 0.94rem;
       font-weight: 700;
       color: var(--accent);
       margin-top: 0.18rem;
@@ -1664,7 +1764,7 @@
       z-index: 1;
       border-top: 1px solid var(--border);
       background: var(--bg-alt);
-      padding: 1.35rem 0;
+      padding: 1.4rem 0;
     }
 
     .footer__inner {
@@ -1679,12 +1779,12 @@
       display: flex;
       gap: 0.85rem;
       flex-wrap: wrap;
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       color: var(--text-muted);
     }
 
     .footer__copy {
-      font-size: 0.76rem;
+      font-size: 0.78rem;
       color: var(--text-muted);
     }
 
@@ -1738,7 +1838,7 @@
 
     .modal__title {
       font-weight: 700;
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -1791,13 +1891,13 @@
       bottom: 1.25rem;
       right: 1.25rem;
       z-index: 3000;
-      padding: 0.65rem 1rem;
+      padding: 0.68rem 1.05rem;
       border-radius: var(--r-lg);
       background: var(--bg-card-solid);
       color: var(--text-main);
       border: 1px solid var(--border-accent);
       box-shadow: var(--shadow-card);
-      font-size: 0.82rem;
+      font-size: 0.84rem;
       font-weight: 700;
       opacity: 0;
       transform: translateY(10px);
@@ -1810,11 +1910,36 @@
       transform: translateY(0);
     }
 
+    @media (prefers-reduced-motion: reduce) {
+      .reveal,
+      .reveal .tilt-card,
+      .reveal .faq-item {
+        opacity: 1 !important;
+        transform: none !important;
+        filter: none !important;
+        transition: none !important;
+      }
+    }
+
+    @media (min-width: 1440px) {
+      html {
+        font-size: 17px;
+      }
+
+      .container {
+        max-width: 1440px;
+      }
+
+      .video-card {
+        flex: 0 0 350px;
+      }
+    }
+
     @media (max-width: 1120px) {
       .nav-links {
         display: none;
         position: absolute;
-        top: 60px;
+        top: 62px;
         left: 0;
         right: 0;
         flex-direction: column;
@@ -1846,13 +1971,6 @@
       .nav-sub-btn {
         display: none;
       }
-      .theme-btn {
-        height: 36px;
-        padding: 0 0.72rem;
-      }
-      .theme-btn__text {
-        display: inline;
-      }
     }
 
     @media (max-width: 600px) {
@@ -1882,7 +2000,7 @@
   <div class="ambient-orb ambient-orb--2" aria-hidden="true"></div>
 
   <!-- =====================================================================
-       AÇILIŞ KARŞILAMA EKRANI (OTOMATİK KAPANMA GARANTİLİ)
+       AÇILIŞ KARŞILAMA EKRANI
        ===================================================================== -->
   <div class="splash-screen" id="splashScreen" role="dialog" aria-label="KalimeroTR Açılış Ekranı">
     <div class="splash-logo-box">
@@ -1913,7 +2031,7 @@
           <span class="channel-avatar__fallback" aria-hidden="true">KTR</span>
           <img alt="KalimeroTR Kanal Logosu" data-channel-logo />
         </span>
-        <span class="brand-wordmark" style="font-size:1.25rem;">Kalimero<span>TR</span></span>
+        <span class="brand-wordmark" style="font-size:1.28rem;">Kalimero<span>TR</span></span>
       </a>
 
       <nav class="nav-links" id="navLinks" aria-label="Ana Menü">
@@ -1930,18 +2048,20 @@
 
       <div class="nav-actions">
         <div class="theme-wrapper" id="themeWrapper">
-          <button type="button" class="theme-btn" id="themeToggleBtn" aria-haspopup="true" aria-expanded="false" aria-controls="themeDropdown">
-            <span class="theme-btn__dot" aria-hidden="true"></span>
-            <span class="theme-btn__text" id="activeThemeLabel">Tema</span>
+          <button type="button" class="settings-gear-btn" id="themeToggleBtn" title="Görünüm ve Tema Ayarları" aria-label="Görünüm ve Tema Ayarları" aria-haspopup="true" aria-expanded="false" aria-controls="themeDropdown">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
           </button>
 
           <div class="theme-dropdown" id="themeDropdown" hidden>
             <div class="theme-dropdown__title">Renk Teması</div>
-            <button type="button" class="theme-item is-selected" data-theme-select="cyber"><span class="theme-item__swatches"><span style="background:#070a12"></span><span style="background:#00f5d4"></span><span style="background:#8b5cf6"></span></span><span class="theme-item__meta"><strong>Cyber Neon</strong><small>Obsidyen &amp; camgöbeği</small></span><span class="theme-item__check">✓</span></button>
+            <button type="button" class="theme-item is-selected" data-theme-select="light"><span class="theme-item__swatches"><span style="background:#f3f6fa"></span><span style="background:#0284c7"></span><span style="background:#7c3aed"></span></span><span class="theme-item__meta"><strong>Aydınlık Mod</strong><small>Temiz açık zemin</small></span><span class="theme-item__check">✓</span></button>
+            <button type="button" class="theme-item" data-theme-select="cyber"><span class="theme-item__swatches"><span style="background:#070a12"></span><span style="background:#00f5d4"></span><span style="background:#8b5cf6"></span></span><span class="theme-item__meta"><strong>Cyber Neon</strong><small>Obsidyen &amp; camgöbeği</small></span><span class="theme-item__check">✓</span></button>
             <button type="button" class="theme-item" data-theme-select="gold"><span class="theme-item__swatches"><span style="background:#0e0b08"></span><span style="background:#f59e0b"></span><span style="background:#ea580c"></span></span><span class="theme-item__meta"><strong>Arena Gold</strong><small>Altın sarısı &amp; karbon</small></span><span class="theme-item__check">✓</span></button>
             <button type="button" class="theme-item" data-theme-select="synthwave"><span class="theme-item__swatches"><span style="background:#110722"></span><span style="background:#f72585"></span><span style="background:#4cc9f0"></span></span><span class="theme-item__meta"><strong>Synthwave</strong><small>Magenta &amp; elektrik mavisi</small></span><span class="theme-item__check">✓</span></button>
             <button type="button" class="theme-item" data-theme-select="matrix"><span class="theme-item__swatches"><span style="background:#030906"></span><span style="background:#00ff88"></span><span style="background:#10b981"></span></span><span class="theme-item__meta"><strong>Matrix Pro</strong><small>Neon yeşil &amp; siyah</small></span><span class="theme-item__check">✓</span></button>
-            <button type="button" class="theme-item" data-theme-select="light"><span class="theme-item__swatches"><span style="background:#f3f6fa"></span><span style="background:#0284c7"></span><span style="background:#7c3aed"></span></span><span class="theme-item__meta"><strong>Aydınlık Mod</strong><small>Temiz açık zemin</small></span><span class="theme-item__check">✓</span></button>
 
             <div class="theme-dropdown__divider"></div>
             <div class="theme-dropdown__title">Yerleşim &amp; Köşe Stili</div>
@@ -1997,7 +2117,7 @@
               <div class="channel-banner__fallback-title">Kalimero<span>TR</span></div>
               <div class="channel-banner__fallback-sub">OYUN • EĞLENCE • REKABET</div>
             </div>
-            <img alt="KalimeroTR YouTube Kanal Bannerı" id="channelBannerImg" />
+            <img src="banner.webp" alt="KalimeroTR YouTube Kanal Bannerı" id="channelBannerImg" />
           </div>
 
           <!-- Alt Bilgi & Canlı Abone Sayacı Barı -->
@@ -2020,7 +2140,7 @@
             </div>
 
             <div class="channel-hub__right">
-              <!-- Canlı Abone Sayacı (32 Abone + Gerçek Zamanlı YouTube Kontrolü) -->
+              <!-- Canlı Abone Sayacı -->
               <div class="live-sub-pill" title="YouTube Canlı Abone Sayacı">
                 <span class="live-dot" aria-hidden="true"></span>
                 <div>
@@ -2121,7 +2241,7 @@
     </section>
 
     <!-- =====================================================================
-         4. KANAL İÇERİĞİ (ANA OYUN TÜRLERİ - NUMARASIZ)
+         4. KANAL İÇERİĞİ (ANA OYUN TÜRLERİ)
          ===================================================================== -->
     <section class="section reveal" id="icerik">
       <div class="container">
@@ -2160,7 +2280,7 @@
     </section>
 
     <!-- =====================================================================
-         5. ÖNERİ & İSTEKLER BÖLÜMÜ (E-POSTA İLE İSTEK GÖNDERİMİ)
+         5. ÖNERİ & İSTEKLER BÖLÜMÜ (AYLIK 1 KEZ CİHAZ LİMİTİ + KAYDIRILABİLİR GEÇMİŞ)
          ===================================================================== -->
     <section class="section reveal" id="oneriler">
       <div class="container">
@@ -2172,15 +2292,19 @@
 
         <div class="request-grid">
           <div class="tilt-card request-card">
+            <div class="device-limit-banner" id="deviceLimitBanner">
+              <span id="deviceLimitText">🛡️ Spam Koruması: Her cihazdan ayda 1 kez öneri/istek gönderilebilir.</span>
+            </div>
+
             <form id="suggestionForm" novalidate>
               <div class="form-row-2">
                 <div class="field-group" style="margin-bottom:0;">
                   <label for="reqEmailInput">E-Posta Adresiniz *</label>
-                  <input type="email" id="reqEmailInput" placeholder="ornek@gmail.com" required />
+                  <input type="email" id="reqEmailInput" placeholder="ornek@gmail.com" maxlength="80" required />
                 </div>
                 <div class="field-group" style="margin-bottom:0;">
                   <label for="reqNameInput">Adınız / Nick (İsteğe Bağlı)</label>
-                  <input type="text" id="reqNameInput" placeholder="Örn: Mert / Oyuncu35" />
+                  <input type="text" id="reqNameInput" placeholder="Örn: Mert / Oyuncu35" maxlength="28" />
                 </div>
               </div>
 
@@ -2196,23 +2320,27 @@
               </div>
 
               <div class="field-group">
-                <label for="reqMessageInput">Öneri veya İsteğiniz *</label>
-                <textarea id="reqMessageInput" rows="3" placeholder="Hangi oyunu veya konsepti görmek istersin? Detayları buraya yaz..." required></textarea>
+                <label for="reqMessageInput">Öneri veya İsteğiniz * (12–180 Karakter)</label>
+                <textarea id="reqMessageInput" rows="3" minlength="12" maxlength="180" placeholder="Seçtiğin kategoriye uygun, net ve kısa önerini yaz (Örn: CS2'de sadece Deagle challenge videosu gelsin)..." required></textarea>
+                <div class="field-meta-row">
+                  <span id="capsInfoHint">Caps Lock açık yazılar otomatik küçültülür • Konuyla uyumlu yazın</span>
+                  <span class="font-mono" id="charCounterText">0 / 180</span>
+                </div>
               </div>
 
               <div style="display:flex; gap:0.6rem; flex-wrap:wrap; align-items:center;">
-                <button type="submit" class="btn btn--primary">Öneri / İstek Gönder</button>
+                <button type="submit" class="btn btn--primary" id="submitSuggestionBtn">Öneri / İstek Gönder</button>
                 <button type="button" class="btn btn--ghost" id="sendReqViaGmailBtn">Gmail ile Doğrudan İlet</button>
               </div>
             </form>
           </div>
 
           <div class="tilt-card request-card">
-            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.7rem;">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;margin-bottom:0.7rem;flex-wrap:wrap;">
               <h3 style="font-size:1rem;">Son İletilen Öneriler</h3>
-              <span class="eyebrow" style="margin-bottom:0;">TOPLULUK AKIŞI</span>
+              <span class="eyebrow" id="requestCountBadge" style="margin-bottom:0;">TÜM GEÇMİŞ AKIŞI</span>
             </div>
-            <div class="request-feed" id="requestFeedList"></div>
+            <div class="request-feed" id="requestFeedList" aria-label="Geçmiş öneri ve istek mesajları"></div>
           </div>
         </div>
       </div>
@@ -2289,10 +2417,10 @@
         <div class="tilt-card contact-banner">
           <div>
             <span class="eyebrow" style="margin-bottom:0.15rem;">İŞ BİRLİĞİ &amp; SPONSORLUK</span>
-            <h2 style="font-size:1.22rem;">Doğrudan İletişim E-Postası</h2>
+            <h2 style="font-size:1.25rem;">Doğrudan İletişim E-Postası</h2>
             <p class="contact-banner__mail" id="emailText">yigitcanbicer.reklam@gmail.com</p>
           </div>
-          <div style="display:flex; gap:0.6rem; flex-wrap:wrap;">
+          <div style="display:flex; gap:0.65rem; flex-wrap:wrap;">
             <button type="button" class="btn btn--primary" id="copyEmailBtn"><span id="copyEmailLabel">E-Postayı Kopyala</span></button>
             <a href="mailto:yigitcanbicer.reklam@gmail.com?subject=KalimeroTR%20%C4%B0leti%C5%9Fim%20%2F%20%C4%B0%C5%9F%20Birli%C4%9Fi" class="btn btn--ghost" id="sendDirectMailBtn">Mail Gönder ✉</a>
           </div>
@@ -2311,7 +2439,7 @@
           <span class="channel-avatar__fallback" aria-hidden="true">KTR</span>
           <img alt="KalimeroTR Kanal Logosu" data-channel-logo />
         </span>
-        <span class="brand-wordmark" style="font-size:1.15rem;">Kalimero<span>TR</span></span>
+        <span class="brand-wordmark" style="font-size:1.18rem;">Kalimero<span>TR</span></span>
       </a>
 
       <div class="footer__links">
@@ -2341,8 +2469,8 @@
       </div>
       <div class="modal__frame-wrap" id="modalFrameWrap"></div>
       <div class="modal__footer">
-        <span style="font-size:0.78rem; color:var(--text-muted);">KalimeroTR Resmi Oynatıcı</span>
-        <a href="https://www.youtube.com/@KalimeroTR" target="_blank" rel="noopener noreferrer" class="btn btn--youtube" id="modalExternalLink" style="padding:0.42rem 0.85rem; font-size:0.78rem;">
+        <span style="font-size:0.8rem; color:var(--text-muted);">KalimeroTR Resmi Oynatıcı</span>
+        <a href="https://www.youtube.com/@KalimeroTR" target="_blank" rel="noopener noreferrer" class="btn btn--youtube" id="modalExternalLink" style="padding:0.44rem 0.9rem; font-size:0.8rem;">
           YouTube'da İzle ↗
         </a>
       </div>
@@ -2353,8 +2481,8 @@
   <div class="toast" id="toastBox" role="status" aria-live="polite"></div>
 
   <!-- =====================================================================
-       JAVASCRIPT: KANAL LOGO & BANNER ÇEKİCİ, DOĞRU CANLI ABONE SAYACI (32),
-       YATAY KAYDIRILABİLİR SON VİDEOLAR VE ÖNERİ/İSTEK SİSTEMİ
+       JAVASCRIPT: KANAL LOGO & BANNER ÇEKİCİ, CANLI ABONE SAYACI,
+       YATAY KAYDIRILABİLİR VİDEOLAR, MODAL OYNATICI VE GELİŞMİŞ FİLTRELİ ÖNERİ SİSTEMİ
        ===================================================================== -->
   <script>
     const CHANNEL_BRANDING = {
@@ -2366,7 +2494,7 @@
       contactEmail: 'yigitcanbicer.reklam@gmail.com'
     };
 
-    /* KalimeroTR Kanalına Ait Uzun Video Arşivi (Sadece youtube.com/@KalimeroTR videoları) */
+    /* KalimeroTR Kanalına Ait Uzun Video Arşivi */
     const BASE_CHANNEL_VIDEOS = [
       {
         videoInput: "https://www.youtube.com/watch?v=0a0_Dh5_WI4",
@@ -2651,7 +2779,7 @@
       box.textContent = msg;
       box.classList.add("is-visible");
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => box.classList.remove("is-visible"), 2400);
+      toastTimer = setTimeout(() => box.classList.remove("is-visible"), 3000);
     }
 
     /* --- Açılış Karşılama Ekranı --- */
@@ -2673,11 +2801,11 @@
     function initAppearanceControls() {
       const root = document.documentElement;
       const THEME_INFO = {
+        light: { label: "Aydınlık Mod", meta: "#f3f6fa" },
         cyber: { label: "Cyber Neon", meta: "#070a12" },
         gold: { label: "Arena Gold", meta: "#0e0b08" },
         synthwave: { label: "Synthwave", meta: "#110722" },
-        matrix: { label: "Matrix Pro", meta: "#030906" },
-        light: { label: "Aydınlık Mod", meta: "#f3f6fa" }
+        matrix: { label: "Matrix Pro", meta: "#030906" }
       };
 
       const wrapper = document.getElementById("themeWrapper");
@@ -2691,7 +2819,7 @@
       const pOffBtn = document.getElementById("particleOffBtn");
 
       function applyTheme(key) {
-        const valid = THEME_INFO[key] ? key : "cyber";
+        const valid = THEME_INFO[key] ? key : "light";
         root.setAttribute("data-theme", valid);
         if (metaTheme) metaTheme.setAttribute("content", THEME_INFO[valid].meta);
         themeItems.forEach((b) => b.classList.toggle("is-selected", b.getAttribute("data-theme-select") === valid));
@@ -2712,7 +2840,7 @@
         try { localStorage.setItem("kalimerotr_density", valid); } catch (e) {}
       }
 
-      applyTheme(root.getAttribute("data-theme") || "cyber");
+      applyTheme(root.getAttribute("data-theme") || "light");
       applyCorners(root.getAttribute("data-corners") || "soft");
       applyDensity(root.getAttribute("data-density") || "compact");
 
@@ -2793,7 +2921,7 @@
       function animateParticles() {
         ctx.clearRect(0, 0, width, height);
         if (particlesEnabled) {
-          const rgb = getComputedStyle(root).getPropertyValue("--particle-color").trim() || "0, 245, 212";
+          const rgb = getComputedStyle(root).getPropertyValue("--particle-color").trim() || "2, 132, 199";
           for (let i = 0; i < particles.length; i++) {
             const p = particles[i];
             p.x += p.vx;
@@ -2825,7 +2953,7 @@
     }
 
     /* ---------------------------------------------------------------------
-       CANLI ABONE SAYACI (32 ABONE BAŞLANGIÇ + GERÇEK KANAL DOĞRULAMASI)
+       CANLI ABONE SAYACI
        --------------------------------------------------------------------- */
     function initLiveSubCounter() {
       const countEl = document.getElementById("liveSubCount");
@@ -3117,7 +3245,7 @@
       });
     }
 
-    /* --- Konuk Olduğum Videoları Listele (Başlığında @KalimeroTR Etiketlenenler) --- */
+    /* --- Konuk Olduğum Videoları Listele --- */
     function renderGuestVideos() {
       const track = document.getElementById("guestVideosTrack");
       if (!track) return;
@@ -3214,9 +3342,9 @@
         if (next) next.addEventListener("click", () => track.scrollBy({ left: stepPx, behavior: "smooth" }));
       }
 
-      bindTrackControls("videosTrack", "videosPrevBtn", "videosNextBtn", 320);
-      bindTrackControls("guestVideosTrack", "guestPrevBtn", "guestNextBtn", 320);
-      bindTrackControls("shortsTrack", "shortsPrevBtn", "shortsNextBtn", 240);
+      bindTrackControls("videosTrack", "videosPrevBtn", "videosNextBtn", 350);
+      bindTrackControls("guestVideosTrack", "guestPrevBtn", "guestNextBtn", 350);
+      bindTrackControls("shortsTrack", "shortsPrevBtn", "shortsNextBtn", 260);
     }
 
     /* --- Sinematik Video & 9:16 Shorts Modal Oynatıcısı --- */
@@ -3268,7 +3396,12 @@
     }
 
     /* ---------------------------------------------------------------------
-       ÖNERİ & İSTEKLER SİSTEMİ (E-POSTA İLE İSTEK GÖNDERİMİ)
+       ÖNERİ & İSTEKLER SİSTEMİ
+       - Gelişmiş Küfür / Argo / Leetspeak / +18 Koruması
+       - Random / Troll / Klavye Ezme Engeli
+       - Caps Lock Otomatik Küçültme & 12-180 Karakter Sınırı
+       - Kategori Uyumluluk Denetimi & Alakasız Yorumların Otomatik Silinmesi
+       - Kaydırılabilir Tüm Geçmiş Mesajlar Akışı & Aylık 1 Cihaz Limiti
        --------------------------------------------------------------------- */
     function initSuggestionSystem() {
       const form = document.getElementById("suggestionForm");
@@ -3276,11 +3409,21 @@
       const nameInput = document.getElementById("reqNameInput");
       const typeInput = document.getElementById("reqTypeInput");
       const msgInput = document.getElementById("reqMessageInput");
+      const charCounterText = document.getElementById("charCounterText");
+      const submitBtn = document.getElementById("submitSuggestionBtn");
       const gmailBtn = document.getElementById("sendReqViaGmailBtn");
       const feedList = document.getElementById("requestFeedList");
+      const countBadge = document.getElementById("requestCountBadge");
+      const limitBanner = document.getElementById("deviceLimitBanner");
+      const limitText = document.getElementById("deviceLimitText");
       if (!form || !feedList) return;
 
       const STORAGE_KEY = "kalimerotr_suggestions_v1";
+      const DEVICE_LIMIT_KEY = "kalimerotr_device_monthly_limit_v1";
+      const THIRTY_DAYS_MS = 30 * 24 * 60 * 60 * 1000;
+      const MIN_MSG_LEN = 12;
+      const MAX_MSG_LEN = 180;
+
       const DEFAULT_SUGGESTIONS = [
         {
           type: "Oyun Önerisi",
@@ -3295,8 +3438,481 @@
           emailMasked: "ar***@hotmail.com",
           message: "EA FC 26'da izleyicilerin kurduğu kadrolarla maç yapar mısın?",
           date: "Güncel"
+        },
+        {
+          type: "Shorts Edit İsteği",
+          author: "Kaan_YT",
+          emailMasked: "ka***@gmail.com",
+          message: "Valorant Jett & Reyna vuruşlarına Phonk müzikli hızlı bir Shorts edit gelir mi?",
+          date: "Arşiv"
+        },
+        {
+          type: "Oyun Önerisi",
+          author: "Efe_TR",
+          emailMasked: "ef***@outlook.com",
+          message: "Forza Horizon 5'te gece modunda drift ve otoban kapışması videosu bekliyoruz!",
+          date: "Arşiv"
+        },
+        {
+          type: "Turnuva / Topluluk Maçı",
+          author: "Berkay34",
+          emailMasked: "be***@gmail.com",
+          message: "Abonelerle özel Rocket League 2v2 veya 3v3 turnuvası düzenlesen çok sarar.",
+          date: "Arşiv"
         }
       ];
+
+      /* Masum kelimelerin yanlışlıkla engellenmesini önleyen güvenli kelime listesi */
+      const SAFE_WHITELIST = new Set([
+        "sikayet", "sikayeti", "sikayetim", "sikayetci",
+        "sakin", "sakinim", "sakinlik",
+        "sikinti", "sikintisi", "sikintili",
+        "analiz", "analizi", "analizler", "analog",
+        "amblem", "ambar", "ambalaj", "ameliyat", "amac", "amaci", "aman", "amma", "amca", "amcam",
+        "gotik", "gotham",
+        "malzeme", "maliyet", "malum", "malatya",
+        "yarin", "yarim", "yari", "yaris", "yardim", "yaratici", "yuzles", "yuzlesme"
+      ]);
+
+      /* Küçültme sırasında korunacak bilinen oyun/teknik kısaltmalar */
+      const PRESERVED_ACRONYMS = new Map([
+        ["cs2", "CS2"],
+        ["cs", "CS"],
+        ["fps", "FPS"],
+        ["moba", "MOBA"],
+        ["fc26", "FC 26"],
+        ["fc", "FC"],
+        ["fifa", "FIFA"],
+        ["f1", "F1"],
+        ["lol", "LoL"],
+        ["yt", "YT"],
+        ["tr", "TR"],
+        ["gta", "GTA"],
+        ["pubg", "PUBG"],
+        ["ets2", "ETS 2"],
+        ["1v1", "1v1"],
+        ["2v2", "2v2"],
+        ["3v3", "3v3"],
+        ["5v5", "5v5"]
+      ]);
+
+      /* Fonetik kontrolde sessiz harf yığılmasından muaf tutulacak oyun/terim kelimeleri */
+      const KNOWN_GAMING_TERMS = new Set([
+        "cs2", "cs", "fps", "moba", "fc26", "fc", "f1", "lol", "yt", "tr", "gta", "pubg",
+        "ets2", "minecraft", "valorant", "efootball", "rocket", "league", "forza", "horizon",
+        "shorts", "short", "phonk", "clutch", "spray", "rush", "rank", "ranked", "aim",
+        "headshot", "deagle", "awp", "jett", "reyna", "jungle", "drift", "pack", "draft",
+        "squad", "fut", "pro", "clubs", "minecraft", "roblox", "rust", "apex", "fortnite",
+        "witcher", "cyberpunk", "stardew", "terraria", "ark", "dayz", "scum", "hunt",
+        "brawl", "clash", "royale", "tarkov", "warzone", "battlefield", "overwatch", "dota",
+        "rainbow", "siege", "assetto", "corsa", "gran", "turismo", "nfs", "need", "speed"
+      ]);
+
+      /* Tam eşleşme argo / küfür / kısaltma listesi (normalize edilmiş) */
+      const EXACT_SLANG_TOKENS = new Set([
+        "amk", "aq", "amq", "mk", "mq", "sg", "oc", "skm", "skim", "skym", "skrm",
+        "siktir", "sktr", "amc", "amck", "pic", "pc", "got", "gt",
+        "yrrk", "yrk", "ibn", "ibne", "gvt", "gavat", "klt", "pezevenk", "pzv", "pzvng",
+        "orospu", "orsp", "orsbu", "orosbu", "kahpe", "khp", "surtuk", "fahise", "kevase", "sillik",
+        "mal", "aptal", "salak", "gerizekali", "yavsak", "lavuk", "dalyarak", "dalyarrak", "pust",
+        "serefsiz", "haysiyetsiz", "namussuz", "kansiz", "embesil", "angut", "beyinsiz",
+        "bok", "boktan", "sidik", "osbir", "otuzbir", "sakso", "dildo", "eskort", "escort",
+        "porn", "porno", "sex", "seks", "nsfw", "xxx", "nude", "nudes", "milf", "cum", "cock",
+        "dick", "pussy", "slut", "whore", "bitch", "fuck", "fck", "fuk", "shit", "cunt", "asshole", "bastard"
+      ]);
+
+      /* Kök, ek almış hal, leetspeak (s2m/s2k/g0t) ve cümle içi kombinasyon kalıpları */
+      const REGEX_PATTERNS = [
+        /\bs[\W_]*2[\W_]*(?:m|k|s|ş|y|e|t|l|n|i|ı)/i,
+        /\bs[\W_]*[iı1!*]+[\W_]*k[\W_]*(?:[iıeaoöuü1!*]*[\W_]*(?:m|im|ym|rm|tr|tir|is|iş|ik|er|em|ec|s[iı]n|l[ea]|t[iı]))?/i,
+        /\bs[\W_]*k[\W_]*(?:m|tr|s[iı]n|ik|er|ym|rm)/i,
+        /\bg[\W_]*[oö0][\W_]*t(?:[uüoö0][\W_]*(?:n|m|ne|nu|nü|nde|nden|me|mu|mü|muz|nuz)?|l[ae]r[iı]?|veren|lek|lalesi|o[sş])?\b/i,
+        /\by[\W_]*a[\W_]*r+[\W_]*a[\W_]*(?:k|g|ğ|m)/i,
+        /\ba[\W_]*m[\W_]*(?:k|q|c[\W_]*[iı1]*[\W_]*[kğg]|[iı1]*[\W_]*n[\W_]*[aıiuü]|s[\W_]*[iı1]*[\W_]*z)/i,
+        /\ba[\W_]*q+\b/i,
+        /\bm[\W_]*k+\b/i,
+        /\bo[\W_]*r[\W_]*[o0uü]*[\W_]*s[\W_]*[pb][\W_]*[uüo0]/i,
+        /\bo[\W_]*[cç]\b/i,
+        /\bp[\W_]*[iı1!*]*[\W_]*[cç](?:l[iı]k|kurusu|o[gğ]lu)?\b/i,
+        /\ba[\W_]*n[\W_]*a[\W_]*n[\W_]*[iı1uü](?:n|z|s[iı]|sk|sik)?/i,
+        /\ba[\W_]*n[\W_]*a[\W_]*s[\W_]*[iı1]/i,
+        /\bb[\W_]*a[\W_]*c[\W_]*[iı1][\W_]*n[\W_]*[iı1]/i,
+        /\ba[\W_]*v[\W_]*r[\W_]*a[\W_]*d[\W_]*[iı1]/i,
+        /\bs[\W_]*[uü][\W_]*l[\W_]*a[\W_]*l[\W_]*e[\W_]*n/i,
+        /\be[\W_]*c[\W_]*d[\W_]*a[\W_]*d/i,
+        /\b[iı1][\W_]*b[\W_]*n[\W_]*e/i,
+        /\bk[\W_]*a[\W_]*h[\W_]*p[\W_]*e/i,
+        /\bk[\W_]*a[\W_]*l[\W_]*t[\W_]*a[\W_]*k/i,
+        /\bs[\W_]*[uü][\W_]*r[\W_]*t[\W_]*[uü][\W_]*k/i,
+        /\by[\W_]*a[\W_]*v[\W_]*[sş][\W_]*a[\W_]*k/i,
+        /\b[sş][\W_]*e[\W_]*r[\W_]*e[\W_]*f[\W_]*s[\W_]*[iı1][\W_]*z/i,
+        /\bd[\W_]*a[\W_]*l[\W_]*y[\W_]*a[\W_]*r+/i,
+        /\b[td][\W_]*a[\W_]*[sş]+[\W_]*a[\W_]*k/i,
+        /\bp[\W_]*e[\W_]*z[\W_]*e[\W_]*v[\W_]*e[\W_]*n[\W_]*k/i,
+        /\bg[\W_]*a[\W_]*v[\W_]*a[\W_]*t/i,
+        /\bp[\W_]*u[\W_]*[sş][\W_]*t/i,
+        /\b(?:k[iı][cç][iı]n|g[oö0]t[uü]n|ba[gğ][iı]rsa[gğ][iı]n).{0,16}(?:yar[iı]y[iı]m|yarar[iı]m|yarmak|sok|koy|gir)/i,
+        /\b(?:koyay[iı]m|koyim|sokay[iı]m|sokim|sokar[iı]m|ge[cç]ireyim|saplayay[iı]m|s[iı][cç]ay[iı]m)\b/i,
+        /\bp[\W_]*[o0][\W_]*r[\W_]*n/i,
+        /\bs[\W_]*e[\W_]*[kx][\W_]*s?/i,
+        /\b(?:31[\W_]*(?:[cç]ek|ci)|otuz[\W_]*bir|os[\W_]*bir|bo[sş]al(?:ay[iı]m|mak|d[iı]m)|azg[iı]n|sakso|vajina|penis|klitoris|mast[uü]rbasyon|erotik|\+18|18\+|nsfw|xxx|onlyfans|brazzers|pornhub|xvideos|xnxx|hentai|tecav[uü]z|ensest|eskort|escort|f[uü]ck|b[iı]tch|motherfucker|asshole|whore|slut|blowjob|handjob)\b/i
+      ];
+
+      /* Klavye random / troll kalıpları */
+      const KEYBOARD_MASH_PATTERNS = [
+        /(?:asdf|sdfg|dfgh|fghj|ghjk|hjkl|jklş|klşi|qwer|wert|erty|rtyu|tyuı|yuıo|uıop|zxcv|xcvb|cvbn|vbnm|bnmö|nmöç|şlkj|lkjh|kjhg|jhgf|hgfd|gfds|fdsa|poıu|oıuy|ıuyt|uytr|ytre|trew|rewq)/i,
+        /(?:sjsj|jsjs|ajaj|jaja|ksks|sksk|hjhj|jhjh|djdj|jdjd|asas|sasa|erer|rere|erer|qwqw|wqwq|zxzx|xzxz|lklk|klkl|adad|dada)/i,
+        /(.)\1{3,}/i
+      ];
+
+      const TROLL_PHRASES = new Set([
+        "deneme", "deneme mesaj", "deneme yazisi", "test", "test mesaji",
+        "selam", "selamlar", "merhaba", "naber", "nasilsin", "sa", "as", "selamun aleykum",
+        "bos yorum", "bos mesaj", "troll", "rastgele", "random", "salladim", "sallama",
+        "bir sey yok", "hicbir sey", "bilmiyorum", "fark etmez", "canim sikildi", "oylesine yazdim"
+      ]);
+
+      /* Kategori Bazlı Konu Uyumluluk Anahtar Kelimeleri (Normalize edilmiş) */
+      const CATEGORY_TOPIC_KEYWORDS = {
+        "Oyun Önerisi": [
+          "oyun", "oyna", "oynasan", "oynar", "oynamali", "cs2", "cs", "counter", "valorant", "valo",
+          "fc", "fifa", "efootball", "pes", "lol", "league", "rocket", "forza", "f1", "minecraft", "mc",
+          "gta", "pubg", "apex", "fortnite", "rust", "ets", "assetto", "warzone", "cod", "battlefield",
+          "stardew", "terraria", "witcher", "cyberpunk", "rdr", "elden", "souls", "hades", "brawl",
+          "clash", "roblox", "tarkov", "rainbow", "siege", "overwatch", "dota", "korku", "hikaye",
+          "simulasyon", "yaris", "fps", "moba", "kariyer", "serisi", "bolum", "mod", "gelsin", "cek"
+        ],
+        "Video Konsepti": [
+          "video", "konsept", "challenge", "fikir", "icerik", "seri", "serisi", "bolum", "karsilasma",
+          "vs", "1v1", "2v2", "troll", "montaj", "komik", "anlar", "derleme", "inceleme", "rehber",
+          "taktik", "kadro", "paket", "acilim", "cezali", "sadece", "silahsiz", "bicak", "tabanca",
+          "deagle", "awp", "hiz", "test", "rekor", "gorev", "deney", "mac", "derbi", "gelsin", "cek"
+        ],
+        "Shorts Edit İsteği": [
+          "shorts", "short", "edit", "klip", "kesit", "vurus", "anlar", "phonk", "muzik", "sarki",
+          "beat", "gecis", "efekt", "saniye", "dikey", "ritim", "senkron", "highlight", "montage",
+          "capcut", "slow", "hizli", "akici", "reels", "tiktok", "editli", "arkaplan", "ses"
+        ],
+        "Turnuva / Topluluk Maçı": [
+          "turnuva", "topluluk", "abone", "aboneler", "izleyici", "izleyiciler", "takipci", "mac",
+          "ozel", "oda", "custom", "lobi", "1v1", "2v2", "3v3", "5v5", "takim", "kapisma", "etkinlik",
+          "odullu", "discord", "birlikte", "beraber", "katil", "oynayalim", "cekilis", "lig", "kupa"
+        ],
+        "Genel Öneri": [
+          "kanal", "video", "ses", "mikrofon", "goruntu", "kalite", "kapak", "thumbnail", "intro",
+          "outro", "site", "tema", "yayin", "sure", "duzen", "saat", "gun", "muzik", "kurgu",
+          "tavsiye", "oneri", "geri", "bildirim", "elestiri", "gelisim", "basari", "icerik", "kamera",
+          "ekipman", "ayar", "fps", "render", "baslik", "aciklama", "oynatma", "listesi"
+        ]
+      };
+
+      function normalizeForModeration(text) {
+        return String(text || "")
+          .toLocaleLowerCase("tr-TR")
+          .replace(/s2/g, "siki")
+          .replace(/0/g, "o")
+          .replace(/1/g, "i")
+          .replace(/3/g, "e")
+          .replace(/4/g, "a")
+          .replace(/5/g, "s")
+          .replace(/7/g, "t")
+          .replace(/@/g, "a")
+          .replace(/\$/g, "s")
+          .replace(/!/g, "i")
+          .replace(/\*/g, "")
+          .replace(/ı/g, "i")
+          .replace(/ğ/g, "g")
+          .replace(/ü/g, "u")
+          .replace(/ş/g, "s")
+          .replace(/ö/g, "o")
+          .replace(/ç/g, "c");
+      }
+
+      function collapseRepeatedChars(str) {
+        return str.replace(/(.)\1{2,}/g, "$1");
+      }
+
+      /* Caps Lock açık yazılan büyük harfleri otomatik cümle düzenine küçült */
+      function normalizeCapsLockText(rawText) {
+        const text = String(rawText || "");
+        const letters = text.match(/[A-Za-zÇĞİÖŞÜçğıöşü]/g) || [];
+        if (letters.length < 4) return text;
+
+        const upperLetters = text.match(/[A-ZÇĞİÖŞÜ]/g) || [];
+        const upperRatio = upperLetters.length / letters.length;
+        const hasLongCapsStreak = /[A-ZÇĞİÖŞÜ]{4,}/.test(text);
+
+        if (upperRatio < 0.52 && !hasLongCapsStreak) {
+          return text;
+        }
+
+        let lower = text.toLocaleLowerCase("tr-TR");
+        /* Cümle başlarını büyük harf yap */
+        lower = lower.replace(/(^|[.!?]\s+)([a-zçğıöşü])/g, (m, prefix, ch) => {
+          return prefix + ch.toLocaleUpperCase("tr-TR");
+        });
+
+        /* Bilinen oyun kısaltmalarını doğru büyük/küçük biçimde koru */
+        lower = lower.replace(/\b[a-zçğıöşü0-9]+\b/g, (word) => {
+          const mapped = PRESERVED_ACRONYMS.get(word);
+          return mapped || word;
+        });
+
+        return lower;
+      }
+
+      /* Küfür / Argo / +18 Denetimi */
+      function containsInappropriateContent(rawText) {
+        const lowerRaw = String(rawText || "").toLocaleLowerCase("tr-TR");
+        const normalized = normalizeForModeration(lowerRaw);
+        const collapsed = collapseRepeatedChars(normalized);
+
+        const rawTokens = collapsed.split(/[^a-z0-9+]+/).filter(Boolean);
+        const filteredTokens = rawTokens.filter((tok) => !SAFE_WHITELIST.has(tok));
+        const cleanedSentence = filteredTokens.join(" ");
+
+        for (const tok of filteredTokens) {
+          const singleCharReduced = tok.replace(/(.)\1+/g, "$1");
+          if (EXACT_SLANG_TOKENS.has(tok) || EXACT_SLANG_TOKENS.has(singleCharReduced)) {
+            return true;
+          }
+        }
+
+        for (const rx of REGEX_PATTERNS) {
+          if (rx.test(cleanedSentence) || rx.test(lowerRaw)) {
+            if (rawTokens.length === 1 && SAFE_WHITELIST.has(rawTokens[0])) {
+              continue;
+            }
+            return true;
+          }
+        }
+
+        const joinedSingleLetters = cleanedSentence.replace(/\b([a-z0-9])[\s._-]+(?=[a-z0-9]\b)/g, "$1");
+        const joinedTokens = joinedSingleLetters.split(/[^a-z0-9+]+/).filter(Boolean);
+        for (const jTok of joinedTokens) {
+          if (EXACT_SLANG_TOKENS.has(jTok)) return true;
+        }
+        for (const rx of REGEX_PATTERNS) {
+          if (rx.test(joinedSingleLetters)) return true;
+        }
+
+        return false;
+      }
+
+      /* Random / Klavye Ezme / Troll Mesaj Denetimi */
+      function isRandomOrTrollMessage(rawText) {
+        const trimmed = String(rawText || "").trim();
+        if (!trimmed) return true;
+
+        const lowerTr = trimmed.toLocaleLowerCase("tr-TR");
+        const norm = normalizeForModeration(lowerTr);
+        const cleanWords = norm.split(/[^a-z0-9]+/).filter(Boolean);
+
+        /* En az 2 kelime ve toplamda en az 8 harf olmalı */
+        const alphaOnly = lowerTr.replace(/[^a-zçğıöşü]/g, "");
+        if (alphaOnly.length < 8 || cleanWords.length < 2) {
+          return true;
+        }
+
+        /* Bilinen tek düze troll / boş mesaj kalıpları */
+        const joinedClean = cleanWords.join(" ");
+        if (TROLL_PHRASES.has(joinedClean)) {
+          return true;
+        }
+
+        /* Klavye random dizileri veya aynı harfin 4+ tekrarı */
+        for (const rx of KEYBOARD_MASH_PATTERNS) {
+          if (rx.test(lowerTr) || rx.test(norm)) {
+            return true;
+          }
+        }
+
+        /* Aynı kelimenin mesaj içinde spam şeklinde tekrarlanması */
+        const wordFreq = new Map();
+        for (const w of cleanWords) {
+          wordFreq.set(w, (wordFreq.get(w) || 0) + 1);
+        }
+        for (const [, count] of wordFreq.entries()) {
+          if (count >= 3 || (cleanWords.length >= 3 && count / cleanWords.length >= 0.6)) {
+            return true;
+          }
+        }
+
+        /* Türkçe sesli harf oranı ve anlamsız kelime oranı kontrolü */
+        const vowels = alphaOnly.match(/[aeıioöuü]/g) || [];
+        if (vowels.length / alphaOnly.length < 0.2) {
+          return true;
+        }
+
+        let gibberishWordCount = 0;
+        for (const w of cleanWords) {
+          if (KNOWN_GAMING_TERMS.has(w)) continue;
+          const lettersOnly = w.replace(/[^a-z]/g, "");
+          if (lettersOnly.length >= 4) {
+            const hasVowel = /[aeiou]/.test(lettersOnly);
+            const hasFourConsonants = /[^aeiou]{4,}/.test(lettersOnly);
+            if (!hasVowel || hasFourConsonants) {
+              gibberishWordCount++;
+            }
+          }
+        }
+
+        if (gibberishWordCount >= 1) {
+          return true;
+        }
+
+        return false;
+      }
+
+      /* Seçilen Kategori / Konu ile Uyum Kontrolü */
+      function isTopicRelevant(category, rawText) {
+        const keywords = CATEGORY_TOPIC_KEYWORDS[category];
+        if (!keywords || !keywords.length) return true;
+
+        const norm = normalizeForModeration(rawText);
+        const tokens = norm.split(/[^a-z0-9]+/).filter(Boolean);
+
+        /* Doğrudan kategori anahtar kelimesi veya kök eşleşmesi ara */
+        for (const kw of keywords) {
+          if (kw.length <= 3) {
+            if (tokens.includes(kw)) return true;
+          } else {
+            if (norm.includes(kw)) return true;
+          }
+        }
+
+        /* Genel oyun adı geçiyorsa "Oyun Önerisi" veya "Video Konsepti" ile uyumlu say */
+        if (category === "Oyun Önerisi" || category === "Video Konsepti") {
+          for (const tok of tokens) {
+            if (KNOWN_GAMING_TERMS.has(tok)) return true;
+          }
+        }
+
+        return false;
+      }
+
+      /* Canlı Karakter Sayacı ve Caps Lock Otomatik Küçültme Bağlantısı */
+      function updateCharCounter() {
+        if (!msgInput || !charCounterText) return;
+        const len = msgInput.value.length;
+        charCounterText.textContent = `${len} / ${MAX_MSG_LEN}`;
+        charCounterText.classList.toggle("is-warn", len > 0 && (len < MIN_MSG_LEN || len >= MAX_MSG_LEN - 10));
+      }
+
+      if (msgInput) {
+        msgInput.addEventListener("input", () => {
+          const start = msgInput.selectionStart;
+          const end = msgInput.selectionEnd;
+          let val = msgInput.value;
+
+          if (val.length > MAX_MSG_LEN) {
+            val = val.slice(0, MAX_MSG_LEN);
+          }
+
+          const normalizedVal = normalizeCapsLockText(val);
+          if (normalizedVal !== msgInput.value) {
+            msgInput.value = normalizedVal;
+            try {
+              msgInput.setSelectionRange(
+                Math.min(start, normalizedVal.length),
+                Math.min(end, normalizedVal.length)
+              );
+            } catch (e) {}
+          }
+
+          updateCharCounter();
+        });
+      }
+
+      if (nameInput) {
+        nameInput.addEventListener("input", () => {
+          const val = nameInput.value;
+          const letters = val.match(/[A-Za-zÇĞİÖŞÜçğıöşü]/g) || [];
+          const uppers = val.match(/[A-ZÇĞİÖŞÜ]/g) || [];
+          if (letters.length >= 4 && uppers.length / letters.length > 0.7) {
+            const lower = val.toLocaleLowerCase("tr-TR");
+            nameInput.value = lower.charAt(0).toLocaleUpperCase("tr-TR") + lower.slice(1);
+          }
+        });
+      }
+
+      updateCharCounter();
+
+      /* --- Cihaz Bazlı Aylık (30 Gün) 1 Öneri Limiti Yönetimi --- */
+      function getDeviceSubmissionState() {
+        let lastTs = 0;
+        try {
+          const saved = JSON.parse(localStorage.getItem(DEVICE_LIMIT_KEY) || "null");
+          if (saved && typeof saved.lastSubmitAt === "number") {
+            lastTs = saved.lastSubmitAt;
+          }
+        } catch (e) {}
+
+        if (!lastTs) {
+          const cookieMatch = document.cookie.match(/(?:^|;\s*)kalimerotr_sub_lock=(\d+)/);
+          if (cookieMatch && cookieMatch[1]) {
+            lastTs = Number(cookieMatch[1]) || 0;
+          }
+        }
+
+        if (!lastTs) {
+          return { allowed: true, remainingDays: 0, nextDateLabel: "" };
+        }
+
+        const elapsed = Date.now() - lastTs;
+        if (elapsed >= THIRTY_DAYS_MS) {
+          return { allowed: true, remainingDays: 0, nextDateLabel: "" };
+        }
+
+        const remainingMs = THIRTY_DAYS_MS - elapsed;
+        const remainingDays = Math.max(1, Math.ceil(remainingMs / (24 * 60 * 60 * 1000)));
+        const nextDate = new Date(lastTs + THIRTY_DAYS_MS);
+        const nextDateLabel = nextDate.toLocaleDateString("tr-TR", {
+          day: "numeric",
+          month: "long",
+          year: "numeric"
+        });
+
+        return { allowed: false, remainingDays, nextDateLabel };
+      }
+
+      function recordDeviceSubmission() {
+        const now = Date.now();
+        try {
+          localStorage.setItem(DEVICE_LIMIT_KEY, JSON.stringify({ lastSubmitAt: now }));
+        } catch (e) {}
+        try {
+          document.cookie = `kalimerotr_sub_lock=${now}; max-age=${30 * 24 * 60 * 60}; path=/; SameSite=Lax`;
+        } catch (e) {}
+        syncDeviceLimitUI();
+      }
+
+      function syncDeviceLimitUI() {
+        const state = getDeviceSubmissionState();
+        if (!limitBanner || !limitText) return;
+
+        if (state.allowed) {
+          limitBanner.classList.remove("is-locked");
+          limitText.textContent = "🛡️ Spam Koruması: Her cihazdan ayda 1 kez öneri/istek gönderilebilir (Hakkınız aktif).";
+          if (submitBtn) submitBtn.disabled = false;
+          if (gmailBtn) gmailBtn.disabled = false;
+          if (emailInput) emailInput.disabled = false;
+          if (nameInput) nameInput.disabled = false;
+          if (typeInput) typeInput.disabled = false;
+          if (msgInput) msgInput.disabled = false;
+        } else {
+          limitBanner.classList.add("is-locked");
+          limitText.textContent = `⏳ Bu cihazdan bu ayki öneri hakkınız kullanıldı. Yeni öneri hakkı: ${state.nextDateLabel} (${state.remainingDays} gün kaldı).`;
+          if (submitBtn) submitBtn.disabled = true;
+          if (gmailBtn) gmailBtn.disabled = true;
+          if (emailInput) emailInput.disabled = true;
+          if (nameInput) nameInput.disabled = true;
+          if (typeInput) typeInput.disabled = true;
+          if (msgInput) msgInput.disabled = true;
+        }
+      }
+
+      syncDeviceLimitUI();
 
       function maskEmail(email) {
         const parts = String(email).split("@");
@@ -3313,16 +3929,37 @@
           .replace(/"/g, "&quot;");
       }
 
+      /* Kayıtlı önerileri yüklerken alakasız, random veya uygunsuz yorumları otomatik sil */
       function loadSuggestions() {
         try {
           const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
-          if (Array.isArray(saved) && saved.length > 0) return saved;
+          if (Array.isArray(saved) && saved.length > 0) {
+            const validItems = saved.filter((item) => {
+              if (!item || !item.message || !item.type) return false;
+              if (item.message.length < MIN_MSG_LEN || item.message.length > MAX_MSG_LEN) return false;
+              if (containsInappropriateContent(item.message) || containsInappropriateContent(item.author || "")) return false;
+              if (isRandomOrTrollMessage(item.message)) return false;
+              if (!isTopicRelevant(item.type, item.message)) return false;
+              return true;
+            });
+
+            if (validItems.length !== saved.length) {
+              try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(validItems));
+              } catch (e) {}
+            }
+
+            return validItems.length > 0 ? validItems : DEFAULT_SUGGESTIONS;
+          }
         } catch (e) {}
         return DEFAULT_SUGGESTIONS;
       }
 
       function renderSuggestions() {
-        const items = loadSuggestions().slice(0, 4);
+        const items = loadSuggestions();
+        if (countBadge) {
+          countBadge.textContent = `TOPLAM ${items.length} İLETİ • KAYDIRILABİLİR`;
+        }
         feedList.innerHTML = items.map((item) => `
           <div class="request-item">
             <div class="request-item__top">
@@ -3338,10 +3975,18 @@
       renderSuggestions();
 
       function validateAndGetPayload() {
+        const limitState = getDeviceSubmissionState();
+        if (!limitState.allowed) {
+          showToast(`⏳ Spam koruması: Bu cihazdan ayda 1 kez öneri gönderebilirsiniz. Sonraki hak: ${limitState.nextDateLabel}`);
+          return null;
+        }
+
         const email = emailInput.value.trim();
         const name = nameInput.value.trim();
         const type = typeInput.value;
-        const message = msgInput.value.trim();
+        const normalizedMsg = normalizeCapsLockText(msgInput.value.trim()).slice(0, MAX_MSG_LEN);
+        msgInput.value = normalizedMsg;
+        updateCharCounter();
 
         const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
         if (!emailValid) {
@@ -3349,12 +3994,38 @@
           emailInput.focus();
           return null;
         }
-        if (message.length < 5) {
-          showToast("Lütfen öneri veya isteğinizi kısaca yazın.");
+        if (normalizedMsg.length < MIN_MSG_LEN) {
+          showToast(`Öneriniz çok kısa! En az ${MIN_MSG_LEN} karakterlik anlamlı bir öneri yazın.`);
           msgInput.focus();
           return null;
         }
-        return { email, name, type, message };
+        if (normalizedMsg.length > MAX_MSG_LEN) {
+          showToast(`Öneriniz en fazla ${MAX_MSG_LEN} karakter olabilir.`);
+          msgInput.focus();
+          return null;
+        }
+        if (containsInappropriateContent(name)) {
+          showToast("⚠️ Uygunsuz ad/nick tespit edildi. Lütfen farklı bir isim girin.");
+          nameInput.focus();
+          return null;
+        }
+        if (containsInappropriateContent(normalizedMsg)) {
+          showToast("⚠️ Argo, küfür, hakaret veya +18 içerikli mesajlar gönderilemez!");
+          msgInput.focus();
+          return null;
+        }
+        if (isRandomOrTrollMessage(normalizedMsg)) {
+          showToast("⚠️ Random, anlamsız veya troll içerikli mesajlar engellendi. Lütfen anlaşılır bir öneri yazın.");
+          msgInput.focus();
+          return null;
+        }
+        if (!isTopicRelevant(type, normalizedMsg)) {
+          showToast(`⚠️ Yazdığınız mesaj seçilen "${type}" kategorisiyle alakasız tespit edildi ve engellendi!`);
+          msgInput.focus();
+          return null;
+        }
+
+        return { email, name, type, message: normalizedMsg };
       }
 
       form.addEventListener("submit", (e) => {
@@ -3372,10 +4043,12 @@
         });
 
         try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(current.slice(0, 10)));
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(current.slice(0, 100)));
         } catch (err) {}
 
+        recordDeviceSubmission();
         renderSuggestions();
+        feedList.scrollTop = 0;
 
         const subject = `[KalimeroTR ${data.type}] ${data.name || data.email}`;
         const body = `Gönderen E-Posta: ${data.email}\nAd / Nick: ${data.name || "-"}\nKategori: ${data.type}\n\nÖneri / İstek:\n${data.message}`;
@@ -3383,12 +4056,14 @@
 
         showToast("Önerin kaydedildi ve e-posta metni panoya kopyalandı!");
         msgInput.value = "";
+        updateCharCounter();
       });
 
       if (gmailBtn) {
         gmailBtn.addEventListener("click", () => {
           const data = validateAndGetPayload();
           if (!data) return;
+          recordDeviceSubmission();
           const subject = `[KalimeroTR ${data.type}] ${data.name || data.email}`;
           const body = `Gönderen E-Posta: ${data.email}\nAd / Nick: ${data.name || "-"}\nKategori: ${data.type}\n\nÖneri / İstek:\n${data.message}`;
           const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(CHANNEL_BRANDING.contactEmail)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
@@ -3397,13 +4072,30 @@
       }
     }
 
-    /* --- Kaydırma İlerleme Çubuğu & Scroll Reveal --- */
+    /* --- Kaydırma İlerleme Çubuğu & Bölüm Giriş Animasyonları (Scroll Reveal) --- */
     function initScrollEffects() {
       const scrollBar = document.getElementById("scrollBar");
       const navAnchors = document.querySelectorAll(".nav-links a");
       const sections = document.querySelectorAll("main section[id]");
+      const revealEls = document.querySelectorAll(".reveal");
 
-      document.querySelectorAll(".reveal").forEach((el) => el.classList.add("is-visible"));
+      if ("IntersectionObserver" in window) {
+        const revealObserver = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              revealObserver.unobserve(entry.target);
+            }
+          });
+        }, {
+          threshold: 0.08,
+          rootMargin: "0px 0px -45px 0px"
+        });
+
+        revealEls.forEach((el) => revealObserver.observe(el));
+      } else {
+        revealEls.forEach((el) => el.classList.add("is-visible"));
+      }
 
       window.addEventListener("scroll", () => {
         const docHeight = document.documentElement.scrollHeight - window.innerHeight;
