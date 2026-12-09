@@ -4145,7 +4145,11 @@
 
         if (SHARED_DB_URL) {
           /* Herkese açık akışa gönder (e-posta adresi sadece maskeli haliyle yazılır) */
-          submitBtn.disabled = true;
+          const defaultBtnLabel = submitBtn ? submitBtn.textContent : "Öneri / İstek Gönder";
+          if (submitBtn) {
+            submitBtn.disabled = true;
+            submitBtn.textContent = "Gönderiliyor...";
+          }
           try {
             const base = SHARED_DB_URL.replace(/\/+$/, "");
             const res = await fetch(base + "/suggestions.json", {
@@ -4153,11 +4157,26 @@
               headers: { "Content-Type": "application/json" },
               body: JSON.stringify(Object.assign({}, newItem, { ts: { ".sv": "timestamp" } }))
             });
-            if (!res.ok) throw new Error("http " + res.status);
+            if (!res.ok) throw new Error("HTTP_" + res.status);
           } catch (err) {
-            submitBtn.disabled = false;
-            showToast("⚠️ Öneri gönderilemedi. İnternetini kontrol edip tekrar dene.");
+            if (submitBtn) {
+              submitBtn.disabled = false;
+              submitBtn.textContent = defaultBtnLabel;
+            }
+            const errMsg = String((err && err.message) || "");
+            if (errMsg.includes("HTTP_401") || errMsg.includes("HTTP_403")) {
+              showToast("⚠️ Veritabanı yazma izni kapalı (HTTP 401). Firebase Rules ayarını kontrol edin.");
+            } else if (errMsg.includes("HTTP_404")) {
+              showToast("⚠️ Veritabanı adresi bulunamadı (HTTP 404). SHARED_DB_URL bağlantısını kontrol edin.");
+            } else if (errMsg.includes("HTTP_400")) {
+              showToast("⚠️ Mesaj formatı veritabanı kurallarına uymuyor (HTTP 400).");
+            } else {
+              showToast("⚠️ Öneri gönderilemedi. İnternet bağlantınızı kontrol edip tekrar deneyin.");
+            }
             return;
+          }
+          if (submitBtn) {
+            submitBtn.textContent = defaultBtnLabel;
           }
           sharedItems = [newItem].concat(sharedItems || []);
           refreshSharedSuggestions();
