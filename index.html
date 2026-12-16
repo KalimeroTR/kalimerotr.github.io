@@ -58,7 +58,7 @@
 
   <style>
     /* =====================================================================
-       1. ÇOKLU TEMA & KÖŞE / YOĞUNLUK DEĞİŞKENLERİ
+1. ÇOKLU TEMA & KÖŞE / YOĞUNLUK DEĞİŞKENLERİ
        ===================================================================== */
     :root,
     html[data-theme="cyber"] {
@@ -194,7 +194,7 @@
     }
 
     /* =====================================================================
-       2. TEMEL SIFIRLAMA VE GENEL YAPILAR
+2. TEMEL SIFIRLAMA VE GENEL YAPILAR
        ===================================================================== */
     *,
     *::before,
@@ -298,7 +298,7 @@
     }
 
     /* =====================================================================
-       3. AÇILIŞ KARŞILAMA EKRANI
+3. AÇILIŞ KARŞILAMA EKRANI
        ===================================================================== */
     .splash-screen {
       position: fixed;
@@ -393,7 +393,7 @@
     }
 
     /* =====================================================================
-       4. KANAL LOGOSU & BANNER KONTEYNERLERİ
+4. KANAL LOGOSU & BANNER KONTEYNERLERİ
        ===================================================================== */
     .channel-avatar {
       position: relative;
@@ -474,7 +474,7 @@
     }
 
     /* =====================================================================
-       5. YAPIŞKAN NAVBAR & ÇARK (GÖRÜNÜM AYARLARI) BUTONU
+5. YAPIŞKAN NAVBAR & ÇARK (GÖRÜNÜM AYARLARI) BUTONU
        ===================================================================== */
     .navbar {
       position: sticky;
@@ -749,7 +749,7 @@
     }
 
     /* =====================================================================
-       6. ORTAK BÖLÜM & KART STİLLERİ
+6. ORTAK BÖLÜM & KART STİLLERİ
        ===================================================================== */
     main {
       position: relative;
@@ -916,7 +916,7 @@
     .reveal.is-visible .tilt-card:nth-child(6) { transition-delay: 0.42s; }
 
     /* =====================================================================
-       7. ANA SAYFA (KANAL BANNER & LOGO + CANLI ABONE SAYACI)
+7. ANA SAYFA (KANAL BANNER & LOGO + CANLI ABONE SAYACI)
        ===================================================================== */
     .hero {
       padding: 1.35rem 0 1.75rem;
@@ -1122,7 +1122,7 @@
     }
 
     /* =====================================================================
-       14. E-POSTA DOĞRULAMA (OTP) MODALI (TÜM TEMALARA UYUMLU)
+14. E-POSTA DOĞRULAMA (OTP) MODALI (TÜM TEMALARA UYUMLU)
        ===================================================================== */
     .otp-modal__box {
       position: relative;
@@ -1321,7 +1321,7 @@
     }
 
     /* =====================================================================
-       8. SON VİDEOLAR & KONUK VİDEOLARI (YATAY KAYDIRILABİLİR ŞERİT)
+8. SON VİDEOLAR & KONUK VİDEOLARI (YATAY KAYDIRILABİLİR ŞERİT)
        ===================================================================== */
     .sync-bar {
       display: inline-flex;
@@ -1559,7 +1559,7 @@
     }
 
     /* =====================================================================
-       9. YOUTUBE SHORTS ŞERİDİ
+9. YOUTUBE SHORTS ŞERİDİ
        ===================================================================== */
     .shorts-track {
       display: flex;
@@ -1670,7 +1670,7 @@
     }
 
     /* =====================================================================
-       10. KANAL İÇERİĞİ & HAKKIMDA / SETUP
+10. KANAL İÇERİĞİ & HAKKIMDA / SETUP
        ===================================================================== */
     .universe-grid {
       display: grid;
@@ -1765,7 +1765,7 @@
     }
 
     /* =====================================================================
-       11. ÖNERİ & İSTEKLER BÖLÜMÜ (AYLIK LİMİT + KAYDIRILABİLİR GEÇMİŞ AKIŞ)
+11. ÖNERİ & İSTEKLER BÖLÜMÜ (AYLIK LİMİT + KAYDIRILABİLİR GEÇMİŞ AKIŞ)
        ===================================================================== */
     .request-grid {
       display: grid;
@@ -1915,7 +1915,7 @@
     }
 
     /* =====================================================================
-       12. SSS & İLETİŞİM & FOOTER
+12. SSS & İLETİŞİM & FOOTER
        ===================================================================== */
     .faq-list {
       display: flex;
@@ -2016,7 +2016,7 @@
     }
 
     /* =====================================================================
-       13. VİDEO & SHORTS MODAL OYNATICI + TOAST
+13. VİDEO & SHORTS MODAL OYNATICI + TOAST
        ===================================================================== */
     .modal {
       position: fixed;
@@ -2333,18 +2333,26 @@
 
   <main>
     <!-- =====================================================================
-         1. ANA SAYFA (KANAL BANNER & LOGO + CANLI ABONE SAYACI)
+1. ANA SAYFA (KANAL BANNER & LOGO + CANLI ABONE SAYACI)
          ===================================================================== -->
     <section class="hero" id="anasayfa">
       <div class="container">
         <div class="channel-hub">
-          <!-- YouTube Kanal Bannerı -->
-          <div class="channel-banner is-loading" id="channelBannerBox">
+          <!-- YouTube Kanal Bannerı (Repodaki yüksek kaliteli banner.webp doğrudan yüklenir) -->
+          <div class="channel-banner" id="channelBannerBox">
             <div class="channel-banner__fallback" aria-hidden="true">
               <div class="channel-banner__fallback-title">Kalimero<span>TR</span></div>
               <div class="channel-banner__fallback-sub">OYUN • EĞLENCE • REKABET</div>
             </div>
-            <img alt="KalimeroTR YouTube Kanal Bannerı" id="channelBannerImg" />
+            <img
+              src="banner.webp"
+              alt="KalimeroTR YouTube Kanal Bannerı"
+              id="channelBannerImg"
+              fetchpriority="high"
+              decoding="async"
+              onload="this.parentElement.classList.remove('is-loading')"
+              onerror="if(!this.dataset.triedSm){this.dataset.triedSm='1';this.src='banner-sm.webp';}else{this.parentElement.classList.add('is-loading');}"
+            />
           </div>
 
           <!-- Alt Bilgi & Canlı Abone Sayacı Barı -->
@@ -2392,7 +2400,7 @@
     </section>
 
     <!-- =====================================================================
-         2. SON VİDEOLAR (SAĞDAN SOLA KAYDIRILABİLİR YATAY ŞERİT)
+2. SON VİDEOLAR (SAĞDAN SOLA KAYDIRILABİLİR YATAY ŞERİT)
          ===================================================================== -->
     <section class="section reveal" id="videolar">
       <div class="container">
@@ -2449,7 +2457,7 @@
     </section>
 
     <!-- =====================================================================
-         3. YOUTUBE SHORTS ŞERİDİ (SAĞDAN SOLA KAYDIRILABİLİR)
+3. YOUTUBE SHORTS ŞERİDİ (SAĞDAN SOLA KAYDIRILABİLİR)
          ===================================================================== -->
     <section class="section reveal" id="shorts">
       <div class="container">
@@ -2470,7 +2478,7 @@
     </section>
 
     <!-- =====================================================================
-         4. KANAL İÇERİĞİ (ANA OYUN TÜRLERİ)
+4. KANAL İÇERİĞİ (ANA OYUN TÜRLERİ)
          ===================================================================== -->
     <section class="section reveal" id="icerik">
       <div class="container">
@@ -2509,7 +2517,7 @@
     </section>
 
     <!-- =====================================================================
-         5. ÖNERİ & İSTEKLER BÖLÜMÜ (AYLIK 1 KEZ IP & CİHAZ LİMİTİ + KAYDIRILABİLİR GEÇMİŞ)
+5. ÖNERİ & İSTEKLER BÖLÜMÜ (AYLIK 1 KEZ IP & CİHAZ LİMİTİ + KAYDIRILABİLİR GEÇMİŞ)
          ===================================================================== -->
     <section class="section reveal" id="oneriler">
       <div class="container">
@@ -2576,7 +2584,7 @@
     </section>
 
     <!-- =====================================================================
-         6. HAKKIMDA & EKİPMANLARIM
+6. HAKKIMDA & EKİPMANLARIM
          ===================================================================== -->
     <section class="section reveal" id="hakkimda">
       <div class="container">
@@ -2612,7 +2620,7 @@
     </section>
 
     <!-- =====================================================================
-         7. SIKÇA SORULAN SORULAR
+7. SIKÇA SORULAN SORULAR
          ===================================================================== -->
     <section class="section reveal" id="sss">
       <div class="container">
@@ -2639,7 +2647,7 @@
     </section>
 
     <!-- =====================================================================
-         8. İLETİŞİM
+8. İLETİŞİM
          ===================================================================== -->
     <section class="section reveal" id="iletisim">
       <div class="container">
@@ -2771,7 +2779,7 @@
       handle: '@KalimeroTR',
       channelUrl: 'https://www.youtube.com/@KalimeroTR',
       localLogoCandidates: ['logo.webp', 'logo.png', 'logo-192.webp'],
-      localBannerCandidates: [],
+      localBannerCandidates: ['banner.webp', 'banner-sm.webp', 'assets/img/banner.webp'],
       remoteLogoFallback: 'https://unavatar.io/youtube/KalimeroTR',
       contactEmail: 'yigitcanbicer.reklam@gmail.com'
     };
@@ -2945,16 +2953,19 @@
     });
 
     /* ---------------------------------------------------------------------
-       DOĞRUDAN YOUTUBE KANALINDAN LOGO & BANNER ÇEKME
+       YEREL YÜKSEK ÇÖZÜNÜRLÜKLÜ LOGO & BANNER + YOUTUBE YEDEK ÇEKİCİ
        --------------------------------------------------------------------- */
     function initChannelBrandingDirect() {
       document.querySelectorAll("[data-channel-main-link]").forEach((el) => el.setAttribute("href", CHANNEL_BRANDING.channelUrl));
       document.querySelectorAll("[data-channel-sub-link]").forEach((el) => el.setAttribute("href", CHANNEL_BRANDING.channelUrl + "?sub_confirmation=1"));
 
       const BRAND_CACHE_KEY = "kalimerotr_yt_real_branding_v1";
+      let hasLocalLogo = false;
+      let hasLocalBanner = false;
 
-      function applyLogoUrl(url) {
+      function applyLogoUrl(url, isLocal = false) {
         if (!url) return;
+        if (isLocal) hasLocalLogo = true;
         document.querySelectorAll("[data-logo-box]").forEach((box) => {
           const img = box.querySelector("[data-channel-logo]");
           if (!img) return;
@@ -2966,31 +2977,19 @@
         if (fav) fav.href = url;
       }
 
-      function applyBannerUrl(url) {
+      function applyBannerUrl(url, isLocal = false) {
         const bannerBox = document.getElementById("channelBannerBox");
         const bannerImg = document.getElementById("channelBannerImg");
         if (!bannerBox || !bannerImg || !url) return;
+        if (isLocal) hasLocalBanner = true;
 
-        // YouTube kanalının gerçek banner görselini kullan.
         bannerImg.onload = () => bannerBox.classList.remove("is-loading");
         bannerImg.onerror = () => bannerBox.classList.add("is-loading");
-        if (bannerImg.src !== url) bannerImg.src = url;
-      }
-
-      let hasCachedLogo = false;
-      try {
-        const cached = JSON.parse(localStorage.getItem(BRAND_CACHE_KEY) || "null");
-        if (cached) {
-          if (cached.logoUrl) {
-            applyLogoUrl(cached.logoUrl);
-            hasCachedLogo = true;
-          }
-          if (cached.bannerUrl) applyBannerUrl(cached.bannerUrl);
+        if (bannerImg.getAttribute("src") !== url) {
+          bannerImg.src = url;
+        } else if (bannerImg.complete && bannerImg.naturalWidth > 0) {
+          bannerBox.classList.remove("is-loading");
         }
-      } catch (e) {}
-
-      if (!hasCachedLogo && CHANNEL_BRANDING.remoteLogoFallback) {
-        applyLogoUrl(CHANNEL_BRANDING.remoteLogoFallback);
       }
 
       function probeImageCandidates(candidates, onSuccess) {
@@ -3009,43 +3008,76 @@
         tryNext();
       }
 
-      probeImageCandidates(CHANNEL_BRANDING.localLogoCandidates, applyLogoUrl);
-      probeImageCandidates(CHANNEL_BRANDING.localBannerCandidates, applyBannerUrl);
+      // Öncelik: Repodaki yüksek kaliteli yerel logo.webp ve banner.webp dosyaları
+      probeImageCandidates(CHANNEL_BRANDING.localLogoCandidates, (url) => applyLogoUrl(url, true));
+      probeImageCandidates(CHANNEL_BRANDING.localBannerCandidates, (url) => {
+        applyBannerUrl(url, true);
+        try {
+          const prev = JSON.parse(localStorage.getItem(BRAND_CACHE_KEY) || "{}");
+          if (prev.bannerUrl) {
+            delete prev.bannerUrl;
+            localStorage.setItem(BRAND_CACHE_KEY, JSON.stringify(prev));
+          }
+        } catch (e) {}
+      });
 
+      // Yerel dosya henüz doğrulanmadıysa önbellek / remote fallback uygula
+      let hasCachedLogo = false;
+      try {
+        const cached = JSON.parse(localStorage.getItem(BRAND_CACHE_KEY) || "null");
+        if (cached) {
+          if (!hasLocalLogo && cached.logoUrl) {
+            applyLogoUrl(cached.logoUrl, false);
+            hasCachedLogo = true;
+          }
+          if (!hasLocalBanner && cached.bannerUrl) {
+            applyBannerUrl(cached.bannerUrl, false);
+          }
+        }
+      } catch (e) {}
+
+      if (!hasLocalLogo && !hasCachedLogo && CHANNEL_BRANDING.remoteLogoFallback) {
+        applyLogoUrl(CHANNEL_BRANDING.remoteLogoFallback, false);
+      }
+
+      // YouTube kanalından yalnızca yerel dosya yoksa yedek olarak çek (yüksek çözünürlüklü banner.webp üzerine yazmaz)
       fetchYouTubeChannelHtml().then((html) => {
         if (!html) return;
 
         let extractedLogo = "";
         let extractedBanner = "";
 
-        const ogImageMatch = html.match(/<meta\s+property=["']og:image["']\s+content=["'](https:\/\/yt3\.googleusercontent\.com\/[^"']+)["']/i)
-          || html.match(/"avatar":\{"thumbnails":\[\{"url":"(https:\/\/yt3\.googleusercontent\.com\/[^"]+)"/);
+        if (!hasLocalLogo) {
+          const ogImageMatch = html.match(/<meta\s+property=["']og:image["']\s+content=["'](https:\/\/yt3\.googleusercontent\.com\/[^"']+)["']/i)
+            || html.match(/"avatar":\{"thumbnails":\[\{"url":"(https:\/\/yt3\.googleusercontent\.com\/[^"]+)"/);
 
-        if (ogImageMatch && ogImageMatch[1]) {
-          extractedLogo = ogImageMatch[1]
-            .replace(/\\u0026/g, "&")
-            .replace(/=s\d+[^"']*/, "=s512-c-k-c0x00ffffff-no-rj");
+          if (ogImageMatch && ogImageMatch[1]) {
+            extractedLogo = ogImageMatch[1]
+              .replace(/\\u0026/g, "&")
+              .replace(/=s\d+[^"']*/, "=s512-c-k-c0x00ffffff-no-rj");
+            applyLogoUrl(extractedLogo, false);
+          }
         }
 
-        const bannerMatch = html.match(/"imageBannerViewModel":\{"image":\{"sources":\[\{"url":"(https:\/\/yt3\.googleusercontent\.com\/[^"]+)"/)
-          || html.match(/"banner":\{"thumbnails":\[\{"url":"(https:\/\/yt3\.googleusercontent\.com\/[^"]+)"/)
-          || html.match(/"tvBanner":\{"thumbnails":\[\{"url":"(https:\/\/yt3\.googleusercontent\.com\/[^"]+)"/);
+        if (!hasLocalBanner) {
+          const bannerMatch = html.match(/"imageBannerViewModel":\{"image":\{"sources":\[\{"url":"(https:\/\/yt3\.googleusercontent\.com\/[^"]+)"/)
+            || html.match(/"banner":\{"thumbnails":\[\{"url":"(https:\/\/yt3\.googleusercontent\.com\/[^"]+)"/)
+            || html.match(/"tvBanner":\{"thumbnails":\[\{"url":"(https:\/\/yt3\.googleusercontent\.com\/[^"]+)"/);
 
-        if (bannerMatch && bannerMatch[1]) {
-          extractedBanner = bannerMatch[1]
-            .replace(/\\u0026/g, "&")
-            .replace(/=w\d+[^"']*/, "=w2120-fcrop64=1,00005a57ffffa5a8-k-c0xffffffff-no-nd-rj");
+          if (bannerMatch && bannerMatch[1]) {
+            extractedBanner = bannerMatch[1]
+              .replace(/\\u0026/g, "&")
+              .replace(/=w\d+[^"']*/, "=w2560-fcrop64=1,00005a57ffffa5a8-k-c0xffffffff-no-nd-rj");
+            applyBannerUrl(extractedBanner, false);
+          }
         }
-
-        if (extractedLogo) applyLogoUrl(extractedLogo);
-        if (extractedBanner) applyBannerUrl(extractedBanner);
 
         if (extractedLogo || extractedBanner) {
           try {
             const prev = JSON.parse(localStorage.getItem(BRAND_CACHE_KEY) || "{}");
             localStorage.setItem(BRAND_CACHE_KEY, JSON.stringify({
-              logoUrl: extractedLogo || prev.logoUrl || "",
-              bannerUrl: extractedBanner || prev.bannerUrl || "",
+              logoUrl: hasLocalLogo ? "" : (extractedLogo || prev.logoUrl || ""),
+              bannerUrl: hasLocalBanner ? "" : (extractedBanner || prev.bannerUrl || ""),
               updatedAt: Date.now()
             }));
           } catch (e) {}
@@ -3679,12 +3711,12 @@
 
     /* ---------------------------------------------------------------------
        ÖNERİ & İSTEKLER SİSTEMİ
-       - IP Adresi + E-Posta + Cihaz Bazlı Aylık (30 Gün) 1 Öneri Kilidi (Gizli Sekme Korumalı)
-       - Gelişmiş Küfür / Argo / Leetspeak / +18 Koruması
-       - Random / Troll / Klavye Ezme Engeli
-       - Caps Lock Otomatik Küçültme & 12-180 Karakter Sınırı
-       - Kategori Uyumluluk Denetimi & Alakasız Yorumların Otomatik Filtrelenmesi
-       - Kaydırılabilir Tüm Geçmiş Mesajlar Akışı
+- IP Adresi + E-Posta + Cihaz Bazlı Aylık (30 Gün) 1 Öneri Kilidi (Gizli Sekme Korumalı)
+- Gelişmiş Küfür / Argo / Leetspeak / +18 Koruması
+- Random / Troll / Klavye Ezme Engeli
+- Caps Lock Otomatik Küçültme & 12-180 Karakter Sınırı
+- Kategori Uyumluluk Denetimi & Alakasız Yorumların Otomatik Filtrelenmesi
+- Kaydırılabilir Tüm Geçmiş Mesajlar Akışı
        --------------------------------------------------------------------- */
     function initSuggestionSystem() {
       const form = document.getElementById("suggestionForm");
@@ -4602,7 +4634,7 @@
         const remainingMs = Math.max(0, pendingOtpSession.expiresAt - now);
         const totalSec = Math.ceil(remainingMs / 1000);
         const mins = String(Math.floor(totalSec / 60)).padStart(2, "0");
-        const secs = String(totalSec % 60).padStart(2, "0");
+        const secs = String(totalSec % 60)).padStart(2, "0");
 
         if (otpCountdownText) {
           otpCountdownText.textContent = `${mins}:${secs}`;
