@@ -2,13 +2,159 @@
   "schemaVersion": 1,
   "channelId": "UCz7EwgaWNFo_UhhfRgrFXvQ",
   "channelTitle": "KalimeroTR",
-  "subscriberCount": null,
+  "subscriberCount": 32,
   "channel": {
-    "avatarUrl": "",
-    "bannerUrl": ""
+    "avatarUrl": "https://yt3.ggpht.com/LOwkXulQPQofjleebyNGCA64aI11EpMxDm-nQll90xdMyMlFrnyh2MDpI3DNweTIT3rJ4smV=s800-c-k-c0x00ffffff-no-rj",
+    "bannerUrl": "https://yt3.googleusercontent.com/FaPbYB2G3CHIq5vh_9k16APsIO7BK5IOEOcJjj0J4NKWJ5x5CBWM6cc9ykAtt87Wo3A1f1mPkw"
   },
-  "videos": [],
-  "shorts": [],
+  "videos": [
+    {
+      "id": "0a0_Dh5_WI4",
+      "videoInput": "https://www.youtube.com/watch?v=0a0_Dh5_WI4",
+      "url": "https://www.youtube.com/watch?v=0a0_Dh5_WI4",
+      "title": "BU KADAR BOŞ YAPILAN MAÇ GÖRMEDİNİZ!! | eFootball 2027",
+      "uploadDate": "2026-11-06",
+      "publishedAt": "2026-11-06T19:58:07Z",
+      "dateLabel": "6 Kasım 2026",
+      "duration": "11:57",
+      "category": "",
+      "isShort": false,
+      "description": "Arkadaşlar, bu videoda eFootball 2027 oynayalım dedik ama olay yine futboldan çıktı. \nMaçtan çok muhabbet, rekabetten çok makara döndü. \nArada sinirler gerildi, saçma sapan hareketler yapıldı, bolca maytaplar geçildi. \nKısacası oyun bahaneydi, eğlence şahane!\n",
+      "channelName": "KalimeroTR",
+      "views": "270 görüntülenme",
+      "tags": "efootball efootball 2027 efootball tips football game gaming konami pes soccer game efootball 2027 gameplay efootball tips and tricks efootball mobile efootball dribbling skills"
+    },
+    {
+      "id": "22vl9MweorM",
+      "videoInput": "https://www.youtube.com/watch?v=22vl9MweorM",
+      "url": "https://www.youtube.com/watch?v=22vl9MweorM",
+      "title": "BRONZLARIN İÇİNDEN GEÇİYORUZ! - ROCKET LEAGUE!",
+      "uploadDate": "2026-10-24",
+      "publishedAt": "2026-10-24T11:57:32Z",
+      "dateLabel": "24 Ekim 2026",
+      "duration": "13:33",
+      "category": "",
+      "isShort": false,
+      "description": "Rocket League 1v1 maçlarımda klavye ile nasıl goller attığımı ve top kontrolünü nasıl sağladığımı bu videoda izleyebilirsiniz.\n\nBu serinin ilk bölümünde, rekabetçi 1v1 modunda zorlu rakiplere karşı mücadele ediyorum. Oyunun mekaniklerine odaklanarak araç kontr",
+      "channelName": "KalimeroTR",
+      "views": "167 görüntülenme",
+      "tags": "rocket league tutorial game pc Rocket League 1v1 klavye"
+    },
+    {
+      "id": "NFhEYIq7qW8",
+      "videoInput": "https://www.youtube.com/watch?v=NFhEYIq7qW8",
+      "url": "https://www.youtube.com/watch?v=NFhEYIq7qW8",
+      "title": "17 YILLIK FİFACI DAYIM İÇİMDEN GEÇTİ !!",
+      "uploadDate": "2026-09-12",
+      "publishedAt": "2026-09-12T11:40:29Z",
+      "dateLabel": "12 Eylül 2026",
+      "duration": "18:30",
+      "category": "",
+      "isShort": false,
+      "description": "Dayımla FIFA maçlarımız oldukça heyecanlı geçiyor! ⚽🔥\n\nArda Güler'in kritik asistlerinden savunma hattımızdaki taktiksel hatalara kadar birçok önemli oyun anını değerlendiriyoruz. Son dakikalardaki penaltı vuruşlarını nasıl kullandığımızı ve Vinicius gibi oyun",
+      "channelName": "KalimeroTR",
+      "views": "92 görüntülenme",
+      "tags": "FIFA matches FIFA training FIFA marathon dribbling techniques"
+    },
+    {
+      "id": "zElRIHZXH40",
+      "videoInput": "https://www.youtube.com/watch?v=zElRIHZXH40",
+      "url": "https://www.youtube.com/watch?v=zElRIHZXH40",
+      "title": "JUNGLE OYNAMAZ OLAYDIM! - LEAGUE OF LEGENDS",
+      "uploadDate": "2024-10-20",
+      "publishedAt": "2024-10-20T17:02:29Z",
+      "dateLabel": "20 Ekim 2024",
+      "duration": "24:22",
+      "category": "",
+      "isShort": false,
+      "description": "Arkadaşlar, bu videoda jungle oynayayım dedim ama işler pek planladığım gibi gitmedi. 😂 Bir yerde yanlış baskın, diğer yerde saçma bir karar derken ortalık yine savaş alanına döndü.\n\nBazen ben mi oyunu oynuyorum, oyun mu benimle maytap geçiyor belli değil. Ney",
+      "channelName": "KalimeroTR",
+      "views": "55 görüntülenme",
+      "tags": "Advice Beginner Farming Gameplay How to Jungle League LoL Meta Mistakes Ranked Tips Tricks Vision Ward"
+    }
+  ],
+  "shorts": [
+    {
+      "id": "UcL_omF4gGY",
+      "videoInput": "https://www.youtube.com/watch?v=UcL_omF4gGY",
+      "url": "https://www.youtube.com/watch?v=UcL_omF4gGY",
+      "title": "Rocket League Funny Moments #shorts #edit #funnyshorts",
+      "uploadDate": "2026-10-28",
+      "publishedAt": "2026-10-28T11:45:25Z",
+      "dateLabel": "28 Ekim 2026",
+      "duration": "0:35",
+      "category": "",
+      "isShort": true,
+      "description": "Bugün Sizlere Rocket League'de ki Komik Anlarımı Derledim Umarım Hoşunuza Gitmiştir.\n\nRocket League komik anlar ile dolu bu derleme karşınızda!\n\nYoğun maçlar içindeki en eğlenceli ve şaşırtıcı anları bir araya getirdim. Rocket League clips arıyorsanız bu video",
+      "channelName": "KalimeroTR",
+      "views": "1.226 görüntülenme",
+      "tags": "#rocketleague edit shorts shitpost gameplay game rocket league moment Rocket League komik anlar Rocket League clips Rocket League gameplay"
+    },
+    {
+      "id": "NOh1LwD9hss",
+      "videoInput": "https://www.youtube.com/watch?v=NOh1LwD9hss",
+      "url": "https://www.youtube.com/watch?v=NOh1LwD9hss",
+      "title": "ROCKET LEAGUE BEST MOMENTS #1 #shorts #rocketleague #edit",
+      "uploadDate": "2026-10-26",
+      "publishedAt": "2026-10-26T11:48:06Z",
+      "dateLabel": "26 Ekim 2026",
+      "duration": "0:41",
+      "category": "",
+      "isShort": true,
+      "description": "Bugün Roclet League'de en iyi oynayışlarımı derledim umarım hoşunuza gitmiştir!\n\nDaha fazla bu tarz edit videosu için Kanala Abone Olmayı ve Videoyu BEĞENMEYİ Unutmayınız!\n\n#edit #rocketleague #rocketleagueclips #bestmoments #phonk",
+      "channelName": "KalimeroTR",
+      "views": "1.352 görüntülenme",
+      "tags": "edit best moment shorts rocket league viral shorts rocket league montage short game"
+    },
+    {
+      "id": "YqJLQy_d_Mw",
+      "videoInput": "https://www.youtube.com/watch?v=YqJLQy_d_Mw",
+      "url": "https://www.youtube.com/watch?v=YqJLQy_d_Mw",
+      "title": "Valorant Edits! - Bir Sivaslı Uğruna #valorant",
+      "uploadDate": "2026-10-25",
+      "publishedAt": "2026-10-25T18:10:51Z",
+      "dateLabel": "25 Ekim 2026",
+      "duration": "0:59",
+      "category": "",
+      "isShort": true,
+      "description": "Bir Sivaslı Uğruna şarkısı ile atılan en net vuruşlar ve ritme uygun bir edit... \nOyundaki en iyi vuruşlarımı derlediğim bir edit old. \nİçeriği beğendiyseniz daha fazla Valorant kurgusu için takip etmeyi ve videoyu beğenmeyi unutmayın. 🎯🔥\n#valorantclips #valor",
+      "channelName": "KalimeroTR",
+      "views": "717 görüntülenme",
+      "tags": "valorant edit best moments şarkı onetap sh shorts valorant gameplay valorant yeni ajan valorant türkiye"
+    },
+    {
+      "id": "VIDcn2JoJmA",
+      "videoInput": "https://www.youtube.com/watch?v=VIDcn2JoJmA",
+      "url": "https://www.youtube.com/watch?v=VIDcn2JoJmA",
+      "title": "OPENED 99 REYTİNGS PLAYER PACK! - FC 26 #gaming #fc26 #fifa #shorts #fc26packopening",
+      "uploadDate": "2026-09-12",
+      "publishedAt": "2026-09-12T15:39:33Z",
+      "dateLabel": "12 Eylül 2026",
+      "duration": "0:44",
+      "category": "",
+      "isShort": true,
+      "description": "Fc 26, 99 Reytingli Seçmeli Oyuncu Paket Açılımı!",
+      "channelName": "KalimeroTR",
+      "views": "662 görüntülenme",
+      "tags": "#shorts"
+    },
+    {
+      "id": "yOZMKp3YekI",
+      "videoInput": "https://www.youtube.com/watch?v=yOZMKp3YekI",
+      "url": "https://www.youtube.com/watch?v=yOZMKp3YekI",
+      "title": "Ankara Rüzgarı Valorant Edit #valorant #gaming #valorantclips",
+      "uploadDate": "2024-10-01",
+      "publishedAt": "2024-10-01T17:14:07Z",
+      "dateLabel": "1 Ekim 2024",
+      "duration": "0:35",
+      "category": "",
+      "isShort": true,
+      "description": "Ankara Rüzgarı Şarkısı ile Valorant Editi",
+      "channelName": "KalimeroTR",
+      "views": "1.294 görüntülenme",
+      "tags": "#shorts"
+    }
+  ],
   "guestVideos": [
     {
       "id": "E2ZjepdUZTI",
@@ -23,9 +169,7 @@
       "description": "erikdali cek kanalında başlığında @KalimeroTR etiketiyle yayınlanan Counter-Strike 2 ortak videosu."
     }
   ],
-  "updatedAt": null,
-  "lastGuestSearchAt": null,
-  "errors": {
-    "subscriberCount": "GitHub deposuna YOUTUBE_API_KEY gizli anahtarı eklenmeli."
-  }
+  "updatedAt": "2026-12-16T15:54:22Z",
+  "lastGuestSearchAt": "2026-12-16T15:54:22Z",
+  "errors": {}
 }
