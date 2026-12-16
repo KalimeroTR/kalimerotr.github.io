@@ -1,0 +1,45 @@
+name: Sync KalimeroTR YouTube data
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: kalimerotr-youtube-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Depoyu indir
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+
+      - name: Python kur
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: YouTube verilerini senkronize et
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+        run: python sync_youtube.py
+
+      - name: Güncellenen JSON dosyasını depoya kaydet
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add youtube.json
+          if git diff --cached --quiet; then
+            echo "Yeni YouTube verisi yok."
+          else
+            git commit -m "chore: sync KalimeroTR YouTube data"
+            git push
+          fi
