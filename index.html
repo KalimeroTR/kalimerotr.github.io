@@ -2847,14 +2847,14 @@
     let currentVideoFilter = "Tümü";
 
     /* --- Aynı alan adından güvenli YouTube senkronizasyon verisi --- */
-    const YOUTUBE_DATA_PATH = './youtube.json';
+    const YOUTUBE_DATA_PATH = './data/youtube.json';
     let syncedYouTubeDataPromise = null;
 
     async function loadSyncedYouTubeData(force = false) {
       if (syncedYouTubeDataPromise && !force) return syncedYouTubeDataPromise;
       syncedYouTubeDataPromise = (async () => {
         const response = await fetch(`${YOUTUBE_DATA_PATH}?_=${Date.now()}`, { cache: 'no-store' });
-        if (!response.ok) throw new Error(`youtube.json yüklenemedi (HTTP ${response.status})`);
+        if (!response.ok) throw new Error(`data/youtube.json yüklenemedi (HTTP ${response.status})`);
         const data = await response.json();
         if (!data || data.channelId !== CHANNEL_BRANDING.channelId) {
           throw new Error('YouTube veri dosyasındaki kanal kimliği eşleşmiyor');
@@ -2960,12 +2960,27 @@
       }
       function applyBannerUrl(url) {
         if (!url) return;
+
+        // YouTube görsel sunucusundan mümkün olan en yüksek genişlikte banner iste.
+        // API'nin döndürdüğü URL çoğu zaman boyut eki içermediği için w2560 eklenir.
+        let highResolutionUrl = url;
+        if (/googleusercontent\\.com|ggpht\\.com/i.test(url)) {
+          highResolutionUrl = url.replace(/=([^?]*)$/, "") + "=w2560";
+        }
+
         const bannerBox = document.getElementById("channelBannerBox");
         const bannerImg = document.getElementById("channelBannerImg");
         if (bannerBox && bannerImg) {
           bannerImg.onload = () => bannerBox.classList.remove("is-loading");
-          bannerImg.onerror = () => bannerBox.classList.add("is-loading");
-          bannerImg.src = url;
+          bannerImg.onerror = () => {
+            // Yüksek çözünürlük isteği desteklenmezse orijinal URL'ye geri dön.
+            if (bannerImg.src !== url) {
+              bannerImg.src = url;
+            } else {
+              bannerBox.classList.add("is-loading");
+            }
+          };
+          bannerImg.src = highResolutionUrl;
         }
       }
 
@@ -3203,10 +3218,51 @@
       const CACHE_KEY = "kalimerotr_live_subs_v5";
       let cached = null;
       let inFlight = false;
+
+      function showSubscriberCount(value, animate = false) {
+        const target = Math.max(0, Math.round(Number(value) || 0));
+        const currentText = countEl.textContent || "";
+        const currentMatch = currentText.match(/[\d.\s]+/);
+        const current = currentMatch
+          ? Number(currentMatch[0].replace(/\./g, "").replace(/\s/g, ""))
+          : target;
+
+        if (!animate || current === target || !Number.isFinite(current)) {
+          countEl.textContent = target.toLocaleString("tr-TR") + " Abone";
+          return;
+        }
+
+        const difference = Math.abs(target - current);
+        const duration = Math.min(2400, Math.max(750, 650 + Math.log10(difference + 1) * 650));
+        const startTime = performance.now();
+        countEl.animate(
+          [
+            { transform: "scale(1)", filter: "brightness(1)" },
+            { transform: "scale(1.09)", filter: "brightness(1.35)" },
+            { transform: "scale(1)", filter: "brightness(1)" }
+          ],
+          { duration: 700, easing: "cubic-bezier(0.22, 1, 0.36, 1)" }
+        );
+
+        function tick(now) {
+          const progress = Math.min(1, (now - startTime) / duration);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          const displayed = Math.round(current + (target - current) * eased);
+          countEl.textContent = displayed.toLocaleString("tr-TR") + " Abone";
+          if (progress < 1) {
+            requestAnimationFrame(tick);
+          } else {
+            countEl.textContent = target.toLocaleString("tr-TR") + " Abone";
+          }
+        }
+
+        requestAnimationFrame(tick);
+      }
+
       try {
         cached = JSON.parse(localStorage.getItem(CACHE_KEY) || "null");
         if (cached && Number(cached.count) > 0) {
-          countEl.textContent = Number(cached.count).toLocaleString("tr-TR") + " Abone";
+          showSubscriberCount(Number(cached.count));
         }
       } catch (e) {}
 
@@ -3218,7 +3274,10 @@
           const data = await loadSyncedYouTubeData(true);
           const count = Number(data.subscriberCount || 0);
           if (count > 0) {
-            countEl.textContent = count.toLocaleString("tr-TR") + " Abone";
+            const previousCount = cached && Number(cached.count) > 0
+              ? Number(cached.count)
+              : null;
+            showSubscriberCount(count, previousCount !== null && previousCount !== count);
             cached = { count, updatedAt: data.updatedAt || null };
             try { localStorage.setItem(CACHE_KEY, JSON.stringify(cached)); } catch (e) {}
           }
@@ -3321,7 +3380,7 @@
           if (statusEl) statusEl.textContent = statusText;
           if (force) showToast("Sitedeki YouTube verileri yeniden yüklendi.");
         } catch (error) {
-          if (statusEl) statusEl.textContent = "Son kayıtlı videolar gösteriliyor • youtube.json dosyası okunamadı";
+          if (statusEl) statusEl.textContent = "Son kayıtlı videolar gösteriliyor • data/youtube.json dosyası okunamadı";
           console.warn("KalimeroTR video data:", error);
           if (force) showToast("Senkronizasyon dosyası okunamadı. GitHub Actions kurulumunu kontrol et.");
         } finally {
