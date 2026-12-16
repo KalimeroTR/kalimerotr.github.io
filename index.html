@@ -2344,7 +2344,7 @@
               <div class="channel-banner__fallback-title">Kalimero<span>TR</span></div>
               <div class="channel-banner__fallback-sub">OYUN • EĞLENCE • REKABET</div>
             </div>
-            <img src="./banner.webp" alt="KalimeroTR YouTube Kanal Bannerı" id="channelBannerImg" />
+            <img alt="KalimeroTR YouTube Kanal Bannerı" id="channelBannerImg" />
           </div>
 
           <!-- Alt Bilgi & Canlı Abone Sayacı Barı -->
@@ -2771,7 +2771,7 @@
       handle: '@KalimeroTR',
       channelUrl: 'https://www.youtube.com/@KalimeroTR',
       localLogoCandidates: ['logo.webp', 'logo.png', 'logo-192.webp'],
-      localBannerCandidates: ['banner.webp', 'banner.png', 'banner-sm.webp'],
+      localBannerCandidates: [],
       remoteLogoFallback: 'https://unavatar.io/youtube/KalimeroTR',
       contactEmail: 'yigitcanbicer.reklam@gmail.com'
     };
@@ -2969,16 +2969,12 @@
       function applyBannerUrl(url) {
         const bannerBox = document.getElementById("channelBannerBox");
         const bannerImg = document.getElementById("channelBannerImg");
-        if (bannerBox && bannerImg) {
-          // Banner her zaman GitHub reposundaki orijinal dosyadan yüklenir.
-          // YouTube API, önbellek veya kanal HTML'i bu görseli değiştiremez.
-          const localBanner = "./banner.webp";
-          bannerImg.onload = () => bannerBox.classList.remove("is-loading");
-          bannerImg.onerror = () => bannerBox.classList.add("is-loading");
-          if (bannerImg.getAttribute("src") !== localBanner) {
-            bannerImg.src = localBanner;
-          }
-        }
+        if (!bannerBox || !bannerImg || !url) return;
+
+        // YouTube kanalının gerçek banner görselini kullan.
+        bannerImg.onload = () => bannerBox.classList.remove("is-loading");
+        bannerImg.onerror = () => bannerBox.classList.add("is-loading");
+        if (bannerImg.src !== url) bannerImg.src = url;
       }
 
       let hasCachedLogo = false;
