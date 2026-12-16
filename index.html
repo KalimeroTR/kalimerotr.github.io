@@ -2960,12 +2960,27 @@
       }
       function applyBannerUrl(url) {
         if (!url) return;
+
+        // YouTube görsel sunucusundan mümkün olan en yüksek genişlikte banner iste.
+        // API'nin döndürdüğü URL çoğu zaman boyut eki içermediği için w2560 eklenir.
+        let highResolutionUrl = url;
+        if (/googleusercontent\\.com|ggpht\\.com/i.test(url)) {
+          highResolutionUrl = url.replace(/=([^?]*)$/, "") + "=w2560";
+        }
+
         const bannerBox = document.getElementById("channelBannerBox");
         const bannerImg = document.getElementById("channelBannerImg");
         if (bannerBox && bannerImg) {
           bannerImg.onload = () => bannerBox.classList.remove("is-loading");
-          bannerImg.onerror = () => bannerBox.classList.add("is-loading");
-          bannerImg.src = url;
+          bannerImg.onerror = () => {
+            // Yüksek çözünürlük isteği desteklenmezse orijinal URL'ye geri dön.
+            if (bannerImg.src !== url) {
+              bannerImg.src = url;
+            } else {
+              bannerBox.classList.add("is-loading");
+            }
+          };
+          bannerImg.src = highResolutionUrl;
         }
       }
 
