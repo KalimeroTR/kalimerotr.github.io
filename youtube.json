@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "channelId": "UCz7EwgaWNFo_UhhfRgrFXvQ",
+  "channelTitle": "KalimeroTR",
+  "subscriberCount": null,
+  "channel": {
+    "avatarUrl": "",
+    "bannerUrl": ""
+  },
+  "videos": [],
+  "shorts": [],
+  "guestVideos": [
+    {
+      "id": "E2ZjepdUZTI",
+      "videoInput": "https://www.youtube.com/watch?v=E2ZjepdUZTI",
+      "url": "https://www.youtube.com/watch?v=E2ZjepdUZTI",
+      "title": "İLK DEFA EDİTÖRÜMLE OYNADIM!! (DOMİNE ETTİK) @KalimeroTR",
+      "channelName": "erikdali cek",
+      "uploadDate": "2026-12-06",
+      "dateLabel": "6 Aralık 2026",
+      "duration": "14:18",
+      "category": "FPS",
+      "description": "erikdali cek kanalında başlığında @KalimeroTR etiketiyle yayınlanan Counter-Strike 2 ortak videosu."
+    }
+  ],
+  "updatedAt": null,
+  "lastGuestSearchAt": null,
+  "errors": {
+    "subscriberCount": "GitHub deposuna YOUTUBE_API_KEY gizli anahtarı eklenmeli."
+  }
+}
