@@ -1,9 +1,8 @@
-
 name: Sync KalimeroTR YouTube data
 
 on:
   schedule:
-    - cron: "*/15 * * * *"
+    - cron: "7,22,37,52 * * * *"
   workflow_dispatch:
 
 permissions:
@@ -20,8 +19,6 @@ jobs:
     steps:
       - name: Depoyu indir
         uses: actions/checkout@v4
-        with:
-          ref: ${{ github.ref_name }}
 
       - name: Python kur
         uses: actions/setup-python@v5
@@ -38,7 +35,8 @@ jobs:
           mkdir -p data
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add youtube.json data/youtube.json
+          [ -f youtube.json ] && git add youtube.json
+          [ -f data/youtube.json ] && git add data/youtube.json
           if git diff --cached --quiet; then
             echo "Yeni YouTube verisi yok."
           else
