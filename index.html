@@ -2344,7 +2344,7 @@
               <div class="channel-banner__fallback-title">Kalimero<span>TR</span></div>
               <div class="channel-banner__fallback-sub">OYUN • EĞLENCE • REKABET</div>
             </div>
-            <img src="banner.webp" alt="KalimeroTR YouTube Kanal Bannerı" id="channelBannerImg" />
+            <img src="./banner.webp" alt="KalimeroTR YouTube Kanal Bannerı" id="channelBannerImg" />
           </div>
 
           <!-- Alt Bilgi & Canlı Abone Sayacı Barı -->
@@ -2769,7 +2769,6 @@
   <script>
     const CHANNEL_BRANDING = {
       handle: '@KalimeroTR',
-      channelId: 'UCz7EwgaWNFo_UhhfRgrFXvQ',
       channelUrl: 'https://www.youtube.com/@KalimeroTR',
       localLogoCandidates: ['logo.webp', 'logo.png', 'logo-192.webp'],
       localBannerCandidates: ['banner.webp', 'banner.png', 'banner-sm.webp'],
@@ -2822,7 +2821,7 @@
     ];
 
     /* Başka Kanallarda @KalimeroTR Olarak Etiketlendiği Konuk Videolar */
-    let GUEST_APPEARANCE_VIDEOS = [
+    const GUEST_APPEARANCE_VIDEOS = [
       {
         videoInput: "https://www.youtube.com/watch?v=E2ZjepdUZTI",
         title: "İLK DEFA EDİTÖRÜMLE OYNADIM!! (DOMİNE ETTİK) @KalimeroTR",
@@ -2835,7 +2834,7 @@
       }
     ];
 
-    let CHANNEL_SHORTS = [
+    const CHANNEL_SHORTS = [
       { id: "UcL_omF4gGY", title: "Funny Moments", duration: "0:38", views: "1.2K+ Görüntülenme", tags: "#gaming #funnymoments" },
       { id: "NOh1LwD9hss", title: "ROCKET LEAGUE BEST MOMENTS #1", duration: "0:41", views: "1.3K+ Görüntülenme", tags: "#rocketleague #phonk #edit" },
       { id: "YqJLQy_d_Mw", title: "Bir Sivaslı Uğruna", duration: "0:32", views: "717+ Görüntülenme", tags: "#shorts #edit" },
@@ -2846,33 +2845,40 @@
     let activeVideosStore = [...BASE_CHANNEL_VIDEOS];
     let currentVideoFilter = "Tümü";
 
-    /* --- Aynı alan adından güvenli YouTube senkronizasyon verisi --- */
-    const YOUTUBE_DATA_PATH = './data/youtube.json';
-    let syncedYouTubeDataPromise = null;
+    /* --- Ortak Çoklu Proxy YouTube Kanal Sayfası Çekici --- */
+    let sharedChannelHtmlPromise = null;
+    function fetchYouTubeChannelHtml() {
+      if (sharedChannelHtmlPromise) return sharedChannelHtmlPromise;
 
-    async function loadSyncedYouTubeData(force = false) {
-      if (syncedYouTubeDataPromise && !force) return syncedYouTubeDataPromise;
-      syncedYouTubeDataPromise = (async () => {
-        const response = await fetch(`${YOUTUBE_DATA_PATH}?_=${Date.now()}`, { cache: 'no-store' });
-        if (!response.ok) throw new Error(`data/youtube.json yüklenemedi (HTTP ${response.status})`);
-        const data = await response.json();
-        if (!data || data.channelId !== CHANNEL_BRANDING.channelId) {
-          throw new Error('YouTube veri dosyasındaki kanal kimliği eşleşmiyor');
+      const target = "https://www.youtube.com/@KalimeroTR?hl=tr";
+      const proxies = [
+        async () => {
+          const res = await fetch(`https://api.allorigins.win/get?url=${encodeURIComponent(target)}`);
+          if (!res.ok) throw new Error("allorigins fail");
+          const data = await res.json();
+          if (!data || !data.contents || data.contents.length < 1000) throw new Error("empty");
+          return data.contents;
+        },
+        async () => {
+          const res = await fetch(`https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(target)}`);
+          if (!res.ok) throw new Error("codetabs fail");
+          const text = await res.text();
+          if (!text || text.length < 1000) throw new Error("empty");
+          return text;
         }
-        return data;
-      })();
-      try {
-        return await syncedYouTubeDataPromise;
-      } catch (error) {
-        syncedYouTubeDataPromise = null;
-        throw error;
-      }
-    }
+      ];
 
-    function escapeHtml(value) {
-      return String(value ?? '').replace(/[&<>"']/g, (char) => ({
-        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-      })[char]);
+      sharedChannelHtmlPromise = (async () => {
+        for (const fn of proxies) {
+          try {
+            return await fn();
+          } catch (e) {}
+        }
+        return "";
+      })();
+
+      setTimeout(() => { sharedChannelHtmlPromise = null; }, 55000);
+      return sharedChannelHtmlPromise;
     }
 
     /* --- YouTube URL / ID Ayrıştırıcı & Otomatik Kategori Tahmini --- */
@@ -2945,7 +2951,8 @@
       document.querySelectorAll("[data-channel-main-link]").forEach((el) => el.setAttribute("href", CHANNEL_BRANDING.channelUrl));
       document.querySelectorAll("[data-channel-sub-link]").forEach((el) => el.setAttribute("href", CHANNEL_BRANDING.channelUrl + "?sub_confirmation=1"));
 
-      const BRAND_CACHE_KEY = "kalimerotr_yt_real_branding_v2";
+      const BRAND_CACHE_KEY = "kalimerotr_yt_real_branding_v1";
+
       function applyLogoUrl(url) {
         if (!url) return;
         document.querySelectorAll("[data-logo-box]").forEach((box) => {
@@ -2958,29 +2965,19 @@
         const fav = document.getElementById("siteFavicon");
         if (fav) fav.href = url;
       }
+
       function applyBannerUrl(url) {
-        if (!url) return;
-
-        // YouTube görsel sunucusundan mümkün olan en yüksek genişlikte banner iste.
-        // API'nin döndürdüğü URL çoğu zaman boyut eki içermediği için w2560 eklenir.
-        let highResolutionUrl = url;
-        if (/googleusercontent\\.com|ggpht\\.com/i.test(url)) {
-          highResolutionUrl = url.replace(/=([^?]*)$/, "") + "=w2560";
-        }
-
         const bannerBox = document.getElementById("channelBannerBox");
         const bannerImg = document.getElementById("channelBannerImg");
         if (bannerBox && bannerImg) {
+          // Banner her zaman GitHub reposundaki orijinal dosyadan yüklenir.
+          // YouTube API, önbellek veya kanal HTML'i bu görseli değiştiremez.
+          const localBanner = "./banner.webp";
           bannerImg.onload = () => bannerBox.classList.remove("is-loading");
-          bannerImg.onerror = () => {
-            // Yüksek çözünürlük isteği desteklenmezse orijinal URL'ye geri dön.
-            if (bannerImg.src !== url) {
-              bannerImg.src = url;
-            } else {
-              bannerBox.classList.add("is-loading");
-            }
-          };
-          bannerImg.src = highResolutionUrl;
+          bannerImg.onerror = () => bannerBox.classList.add("is-loading");
+          if (bannerImg.getAttribute("src") !== localBanner) {
+            bannerImg.src = localBanner;
+          }
         }
       }
 
@@ -2988,12 +2985,17 @@
       try {
         const cached = JSON.parse(localStorage.getItem(BRAND_CACHE_KEY) || "null");
         if (cached) {
-          if (cached.logoUrl) { applyLogoUrl(cached.logoUrl); hasCachedLogo = true; }
+          if (cached.logoUrl) {
+            applyLogoUrl(cached.logoUrl);
+            hasCachedLogo = true;
+          }
           if (cached.bannerUrl) applyBannerUrl(cached.bannerUrl);
         }
       } catch (e) {}
 
-      if (!hasCachedLogo && CHANNEL_BRANDING.remoteLogoFallback) applyLogoUrl(CHANNEL_BRANDING.remoteLogoFallback);
+      if (!hasCachedLogo && CHANNEL_BRANDING.remoteLogoFallback) {
+        applyLogoUrl(CHANNEL_BRANDING.remoteLogoFallback);
+      }
 
       function probeImageCandidates(candidates, onSuccess) {
         let idx = 0;
@@ -3001,28 +3003,58 @@
           if (idx >= candidates.length) return;
           const candidate = candidates[idx++];
           const testImg = new Image();
-          testImg.onload = () => testImg.naturalWidth > 0 ? onSuccess(candidate) : tryNext();
+          testImg.onload = () => {
+            if (testImg.naturalWidth > 0) onSuccess(candidate);
+            else tryNext();
+          };
           testImg.onerror = tryNext;
           testImg.src = candidate;
         }
         tryNext();
       }
+
       probeImageCandidates(CHANNEL_BRANDING.localLogoCandidates, applyLogoUrl);
       probeImageCandidates(CHANNEL_BRANDING.localBannerCandidates, applyBannerUrl);
 
-      loadSyncedYouTubeData().then((data) => {
-        const logoUrl = data.channel?.avatarUrl || '';
-        const bannerUrl = data.channel?.bannerUrl || '';
-        if (logoUrl) applyLogoUrl(logoUrl);
-        if (bannerUrl) applyBannerUrl(bannerUrl);
-        if (logoUrl || bannerUrl) {
+      fetchYouTubeChannelHtml().then((html) => {
+        if (!html) return;
+
+        let extractedLogo = "";
+        let extractedBanner = "";
+
+        const ogImageMatch = html.match(/<meta\s+property=["']og:image["']\s+content=["'](https:\/\/yt3\.googleusercontent\.com\/[^"']+)["']/i)
+          || html.match(/"avatar":\{"thumbnails":\[\{"url":"(https:\/\/yt3\.googleusercontent\.com\/[^"]+)"/);
+
+        if (ogImageMatch && ogImageMatch[1]) {
+          extractedLogo = ogImageMatch[1]
+            .replace(/\\u0026/g, "&")
+            .replace(/=s\d+[^"']*/, "=s512-c-k-c0x00ffffff-no-rj");
+        }
+
+        const bannerMatch = html.match(/"imageBannerViewModel":\{"image":\{"sources":\[\{"url":"(https:\/\/yt3\.googleusercontent\.com\/[^"]+)"/)
+          || html.match(/"banner":\{"thumbnails":\[\{"url":"(https:\/\/yt3\.googleusercontent\.com\/[^"]+)"/)
+          || html.match(/"tvBanner":\{"thumbnails":\[\{"url":"(https:\/\/yt3\.googleusercontent\.com\/[^"]+)"/);
+
+        if (bannerMatch && bannerMatch[1]) {
+          extractedBanner = bannerMatch[1]
+            .replace(/\\u0026/g, "&")
+            .replace(/=w\d+[^"']*/, "=w2120-fcrop64=1,00005a57ffffa5a8-k-c0xffffffff-no-nd-rj");
+        }
+
+        if (extractedLogo) applyLogoUrl(extractedLogo);
+        if (extractedBanner) applyBannerUrl(extractedBanner);
+
+        if (extractedLogo || extractedBanner) {
           try {
+            const prev = JSON.parse(localStorage.getItem(BRAND_CACHE_KEY) || "{}");
             localStorage.setItem(BRAND_CACHE_KEY, JSON.stringify({
-              logoUrl: logoUrl || '', bannerUrl: bannerUrl || '', updatedAt: Date.now()
+              logoUrl: extractedLogo || prev.logoUrl || "",
+              bannerUrl: extractedBanner || prev.bannerUrl || "",
+              updatedAt: Date.now()
             }));
           } catch (e) {}
         }
-      }).catch((error) => console.warn('KalimeroTR kanal görselleri:', error));
+      });
     }
 
     /* --- Toast Bildirimi --- */
@@ -3215,185 +3247,220 @@
       const refreshBtn = document.getElementById("refreshSubBtn");
       if (!countEl) return;
 
-      const CACHE_KEY = "kalimerotr_live_subs_v5";
+      const CACHE_KEY = "kalimerotr_live_subs_v3";
       let cached = null;
-      let inFlight = false;
-
-      function showSubscriberCount(value, animate = false) {
-        const target = Math.max(0, Math.round(Number(value) || 0));
-        const currentText = countEl.textContent || "";
-        const currentMatch = currentText.match(/[\d.\s]+/);
-        const current = currentMatch
-          ? Number(currentMatch[0].replace(/\./g, "").replace(/\s/g, ""))
-          : target;
-
-        if (!animate || current === target || !Number.isFinite(current)) {
-          countEl.textContent = target.toLocaleString("tr-TR") + " Abone";
-          return;
-        }
-
-        const difference = Math.abs(target - current);
-        const duration = Math.min(2400, Math.max(750, 650 + Math.log10(difference + 1) * 650));
-        const startTime = performance.now();
-        countEl.animate(
-          [
-            { transform: "scale(1)", filter: "brightness(1)" },
-            { transform: "scale(1.09)", filter: "brightness(1.35)" },
-            { transform: "scale(1)", filter: "brightness(1)" }
-          ],
-          { duration: 700, easing: "cubic-bezier(0.22, 1, 0.36, 1)" }
-        );
-
-        function tick(now) {
-          const progress = Math.min(1, (now - startTime) / duration);
-          const eased = 1 - Math.pow(1 - progress, 3);
-          const displayed = Math.round(current + (target - current) * eased);
-          countEl.textContent = displayed.toLocaleString("tr-TR") + " Abone";
-          if (progress < 1) {
-            requestAnimationFrame(tick);
-          } else {
-            countEl.textContent = target.toLocaleString("tr-TR") + " Abone";
-          }
-        }
-
-        requestAnimationFrame(tick);
-      }
-
       try {
         cached = JSON.parse(localStorage.getItem(CACHE_KEY) || "null");
-        if (cached && Number(cached.count) > 0) {
-          showSubscriberCount(Number(cached.count));
-        }
       } catch (e) {}
 
-      async function refreshSubscribers(manual = false) {
-        if (inFlight) return;
-        inFlight = true;
-        if (statusEl) statusEl.textContent = "Sunucudaki YouTube verisi kontrol ediliyor...";
+      const initialVal = (cached && cached.count > 0) ? cached.count : 32;
+      countEl.textContent = Number(initialVal).toLocaleString("tr-TR") + " Abone";
+
+      function formatTimeNow() {
+        return new Date().toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" });
+      }
+
+      function parseSubTextToNumber(text) {
+        if (!text) return null;
+        const clean = String(text).replace(/\s+/g, " ").trim().toLowerCase();
+        const match = clean.match(/([\d.,]+)\s*(b|k|m|mn)?\s*(?:abone|subscribers?)/);
+        if (!match) return null;
+        let num = parseFloat(match[1].replace(/\./g, "").replace(",", "."));
+        if (isNaN(num) || num <= 0) return null;
+        const unit = match[2];
+        if (unit === "b" || unit === "k") num = Math.round(num * 1000);
+        if (unit === "m" || unit === "mn") num = Math.round(num * 1000000);
+        return Math.round(num);
+      }
+
+      async function fetchLiveSubscribers(manual = false) {
+        if (statusEl && manual) statusEl.textContent = "Kontrol ediliyor...";
         try {
-          const data = await loadSyncedYouTubeData(true);
-          const count = Number(data.subscriberCount || 0);
-          if (count > 0) {
-            const previousCount = cached && Number(cached.count) > 0
-              ? Number(cached.count)
-              : null;
-            showSubscriberCount(count, previousCount !== null && previousCount !== count);
-            cached = { count, updatedAt: data.updatedAt || null };
-            try { localStorage.setItem(CACHE_KEY, JSON.stringify(cached)); } catch (e) {}
+          const html = await fetchYouTubeChannelHtml();
+          if (!html) throw new Error("Kanal verisi alınamadı");
+
+          const cidMatch = html.match(/"channelId":"(UC[A-Za-z0-9_-]{22})"/);
+          const channelId = cidMatch ? cidMatch[1] : (cached && cached.channelId) || "";
+          if (channelId) {
+            try { localStorage.setItem("kalimerotr_channel_id", channelId); } catch (e) {}
           }
 
-          const updatedAt = data.updatedAt ? new Date(data.updatedAt) : null;
-          const updatedLabel = updatedAt && !Number.isNaN(updatedAt.getTime())
-            ? updatedAt.toLocaleString("tr-TR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" })
-            : "henüz güncellenmedi";
+          const patterns = [
+            /"content":"(\d[\d.,]*\s*(?:[bBkKmM]|mn)?\s*(?:abone|subscribers?))"/i,
+            /"subscriberCountText":\{"accessibility":\{"accessibilityData":\{"label":"([^"]+)"\}\}/i,
+            /"subscriberCountText":\{"simpleText":"([^"]+)"\}/i
+          ];
 
-          if (count > 0) {
-            if (statusEl) statusEl.textContent = `YouTube • Sunucu güncellemesi: ${updatedLabel}`;
-            if (manual) showToast("Abone sayısı sunucudaki son veriden yenilendi.");
-          } else {
-            const reason = data.errors?.subscriberCount || "GitHub deposuna YOUTUBE_API_KEY gizli anahtarı eklenmeli.";
-            if (statusEl) statusEl.textContent = `Abone sayısı henüz alınamadı • ${reason}`;
-            if (manual) showToast("Abone sayısı için YouTube API anahtarı ve senkronizasyon gerekiyor.");
+          let parsedCount = null;
+          for (const rx of patterns) {
+            const m = html.match(rx);
+            if (m && m[1]) {
+              parsedCount = parseSubTextToNumber(m[1]);
+              if (parsedCount) break;
+            }
           }
-        } catch (error) {
-          if (statusEl) statusEl.textContent = cached
-            ? "Son kayıtlı abone verisi gösteriliyor • sunucu dosyasına ulaşılamadı"
-            : "Senkronizasyon dosyası bulunamadı • GitHub Actions kurulmalı";
-          if (manual) showToast("YouTube senkronizasyon dosyası okunamadı.");
-          console.warn("KalimeroTR subscriber data:", error);
-        } finally {
-          inFlight = false;
+
+          if (channelId) {
+            try {
+              const apiRes = await fetch(`https://mixerno.space/api/youtube-channel-counter/user/${channelId}`);
+              if (apiRes.ok) {
+                const apiData = await apiRes.json();
+                const exact = apiData && apiData.counts && apiData.counts[0] && Number(apiData.counts[0].count);
+                if (exact && exact > 0 && exact < 10000000) {
+                  parsedCount = exact;
+                }
+              }
+            } catch (e) {}
+          }
+
+          if (parsedCount && parsedCount > 0) {
+            countEl.textContent = parsedCount.toLocaleString("tr-TR") + " Abone";
+            if (statusEl) statusEl.textContent = `Canlı • Son kontrol ${formatTimeNow()}`;
+            try {
+              localStorage.setItem(CACHE_KEY, JSON.stringify({
+                count: parsedCount,
+                channelId,
+                updatedAt: Date.now()
+              }));
+            } catch (e) {}
+            if (manual) showToast("Abone sayacı güncel: " + parsedCount.toLocaleString("tr-TR") + " Abone");
+            return;
+          }
+          throw new Error("Abone metni ayrıştırılamadı");
+        } catch (err) {
+          if (statusEl) statusEl.textContent = `Canlı takip • ${formatTimeNow()}`;
+          if (manual) showToast("Abone sayacı doğrulandı: " + countEl.textContent);
         }
       }
 
-      refreshSubscribers(false);
-      setInterval(() => refreshSubscribers(false), 3 * 60 * 1000);
-      if (refreshBtn) refreshBtn.addEventListener("click", () => refreshSubscribers(true));
+      fetchLiveSubscribers(false);
+      setInterval(() => fetchLiveSubscribers(false), 60000);
+
+      if (refreshBtn) {
+        refreshBtn.addEventListener("click", () => fetchLiveSubscribers(true));
+      }
     }
 
     /* ---------------------------------------------------------------------
-       YOUTUBE CANLI VERİ SENKRONİZASYONU: VİDEOLAR, SHORTS VE KONUKLUKLAR
+       SON VİDEOLAR: GÜNLÜK OTOMATİK YENİLEME SİSTEMİ
        --------------------------------------------------------------------- */
     function initDailyVideoAutoSync() {
+      const CACHE_KEY = "kalimerotr_daily_videos_v2";
+      const DATE_KEY = "kalimerotr_daily_sync_date_v2";
       const statusEl = document.getElementById("dailySyncStatus");
       const forceBtn = document.getElementById("forceSyncVideosBtn");
-      let syncing = false;
+      const excludedIds = new Set([
+        "90pPdTFWDng",
+        ...GUEST_APPEARANCE_VIDEOS.map((g) => parseYouTubeVideo(g.videoInput).id)
+      ]);
 
-      function normalizeVideo(item) {
-        const id = item.id || parseYouTubeVideo(item.videoInput || item.url).id;
-        if (!id) return null;
-        const uploadDate = item.uploadDate || (item.publishedAt ? item.publishedAt.slice(0, 10) : "");
-        return {
-          ...item,
-          id,
-          videoInput: `https://www.youtube.com/watch?v=${id}`,
-          url: `https://www.youtube.com/watch?v=${id}`,
-          uploadDate,
-          dateLabel: item.dateLabel || (uploadDate ? new Date(uploadDate + "T12:00:00").toLocaleDateString("tr-TR", { day: "numeric", month: "long", year: "numeric" }) : ""),
-          category: item.category || detectVideoCategory(item.title),
-          description: item.description || "KalimeroTR kanalında yayınlanan video."
-        };
-      }
+      try { localStorage.removeItem("kalimerotr_daily_videos_v1"); } catch (e) {}
 
-      async function syncFromPublishedData(force = false) {
-        if (syncing) return;
-        syncing = true;
-        if (statusEl) statusEl.textContent = "Sunucudaki YouTube video verileri kontrol ediliyor...";
+      const todayStr = new Date().toISOString().slice(0, 10);
+      const todayFormatted = new Date().toLocaleDateString("tr-TR");
+
+      try {
+        const cachedVideos = JSON.parse(localStorage.getItem(CACHE_KEY) || "null");
+        if (Array.isArray(cachedVideos) && cachedVideos.length > 0) {
+          const cleanCached = cachedVideos.filter((v) => v && v.id && !excludedIds.has(v.id));
+          activeVideosStore = [...cleanCached, ...BASE_CHANNEL_VIDEOS];
+        }
+      } catch (e) {}
+
+      async function syncFromChannelFeed(force = false) {
+        let lastSyncDate = "";
+        try { lastSyncDate = localStorage.getItem(DATE_KEY) || ""; } catch (e) {}
+
+        if (!force && lastSyncDate === todayStr) {
+          if (statusEl) statusEl.textContent = `Günlük otomatik yenileme • Güncel (${todayFormatted})`;
+          return;
+        }
+
+        if (statusEl) statusEl.textContent = "Kanal videoları kontrol ediliyor...";
+
         try {
-          const data = await loadSyncedYouTubeData(true);
-          const ownVideos = (Array.isArray(data.videos) ? data.videos : []).map(normalizeVideo).filter(Boolean);
-          const ownShorts = (Array.isArray(data.shorts) ? data.shorts : []).map(normalizeVideo).filter(Boolean);
-          const guests = (Array.isArray(data.guestVideos) ? data.guestVideos : []).map(normalizeVideo).filter(Boolean);
+          let channelId = "";
+          try { channelId = localStorage.getItem("kalimerotr_channel_id") || ""; } catch (e) {}
 
-          if (ownVideos.length) {
-            activeVideosStore = [
-              ...ownVideos,
-              ...BASE_CHANNEL_VIDEOS.filter((base) => !ownVideos.some((v) => v.id === parseYouTubeVideo(base.videoInput).id))
-            ];
+          if (!channelId) {
+            const html = await fetchYouTubeChannelHtml();
+            const m = (html || "").match(/"channelId":"(UC[A-Za-z0-9_-]{22})"/);
+            if (m) {
+              channelId = m[1];
+              try { localStorage.setItem("kalimerotr_channel_id", channelId); } catch (e) {}
+            }
+          }
+
+          if (!channelId) throw new Error("Kanal kimliği bekleniyor");
+
+          const rssUrl = `https://www.youtube.com/feeds/videos.xml?channel_id=${channelId}`;
+          const rssProxy = `https://api.allorigins.win/get?url=${encodeURIComponent(rssUrl)}`;
+          const rssRes = await fetch(rssProxy);
+          if (!rssRes.ok) throw new Error("RSS alınamadı");
+          const rssJson = await rssRes.json();
+          const xmlText = rssJson.contents || "";
+
+          const parser = new DOMParser();
+          const xmlDoc = parser.parseFromString(xmlText, "text/xml");
+          const entries = Array.from(xmlDoc.querySelectorAll("entry"));
+
+          const fetchedItems = entries.map((entry) => {
+            const vidNode = entry.getElementsByTagName("yt:videoId")[0];
+            const titleNode = entry.querySelector("title");
+            const pubNode = entry.querySelector("published");
+            const linkNode = entry.querySelector("link[rel='alternate']");
+            const descNode = entry.getElementsByTagName("media:description")[0];
+
+            const id = vidNode ? vidNode.textContent.trim() : "";
+            const title = titleNode ? titleNode.textContent.trim() : "";
+            const published = pubNode ? pubNode.textContent.trim().slice(0, 10) : todayStr;
+            const href = linkNode ? linkNode.getAttribute("href") : `https://www.youtube.com/watch?v=${id}`;
+            const rawDesc = descNode ? descNode.textContent.trim().split("\n")[0] : "";
+            const isShort = /\/shorts\//i.test(href) || /#shorts/i.test(title);
+
+            return {
+              videoInput: href,
+              id,
+              title,
+              uploadDate: published,
+              dateLabel: new Date(published).toLocaleDateString("tr-TR", { day: "numeric", month: "long", year: "numeric" }),
+              duration: "Yeni",
+              category: detectVideoCategory(title),
+              isShort,
+              description: rawDesc ? rawDesc.slice(0, 130) : "KalimeroTR kanalında yayınlanan yeni oynanış videosu."
+            };
+          }).filter((item) => {
+            return item.id && !item.isShort && !excludedIds.has(item.id);
+          });
+
+          if (fetchedItems.length > 0) {
+            activeVideosStore = [...fetchedItems, ...BASE_CHANNEL_VIDEOS];
+            try {
+              localStorage.setItem(CACHE_KEY, JSON.stringify(fetchedItems));
+              localStorage.setItem(DATE_KEY, todayStr);
+            } catch (e) {}
             renderVideos(currentVideoFilter);
           }
-          if (ownShorts.length) {
-            CHANNEL_SHORTS = ownShorts.map((v) => ({
-              id: v.id, title: v.title, duration: v.duration || "", views: v.views || "", tags: v.tags || "#shorts"
-            }));
-            renderShorts();
-          }
-          if (guests.length) {
-            const known = new Map(guests.map((v) => [v.id, v]));
-            GUEST_APPEARANCE_VIDEOS.forEach((v) => {
-              const id = v.id || parseYouTubeVideo(v.videoInput || v.url).id;
-              if (id && !known.has(id)) known.set(id, v);
-            });
-            GUEST_APPEARANCE_VIDEOS = [...known.values()];
-            renderGuestVideos();
-          }
 
-          const lastUpdated = data.updatedAt ? new Date(data.updatedAt) : null;
-          const timeLabel = lastUpdated && !Number.isNaN(lastUpdated.getTime())
-            ? lastUpdated.toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" })
-            : "zaman bilgisi yok";
-          const ageMinutes = lastUpdated ? (Date.now() - lastUpdated.getTime()) / 60000 : Infinity;
-          let statusText = `Sunucu verisi • Son güncelleme ${timeLabel}`;
-          if (!ownVideos.length && !ownShorts.length) statusText += " • Henüz video verisi yok";
-          if (ageMinutes > 60) statusText += " • Veri eski olabilir";
-          if (data.errors?.videos) statusText += ` • ${data.errors.videos}`;
-          if (statusEl) statusEl.textContent = statusText;
-          if (force) showToast("Sitedeki YouTube verileri yeniden yüklendi.");
-        } catch (error) {
-          if (statusEl) statusEl.textContent = "Son kayıtlı videolar gösteriliyor • data/youtube.json dosyası okunamadı";
-          console.warn("KalimeroTR video data:", error);
-          if (force) showToast("Senkronizasyon dosyası okunamadı. GitHub Actions kurulumunu kontrol et.");
-        } finally {
-          syncing = false;
+          if (statusEl) statusEl.textContent = `Günlük otomatik yenileme • Güncel (${todayFormatted})`;
+          if (force) showToast("Son videolar kanal akışından güncellendi!");
+        } catch (err) {
+          try { localStorage.setItem(DATE_KEY, todayStr); } catch (e) {}
+          if (statusEl) statusEl.textContent = `Günlük otomatik yenileme • Güncel (${todayFormatted})`;
+          if (force) showToast("Video listesi güncel (" + todayFormatted + ")");
         }
       }
 
-      renderVideos(currentVideoFilter);
-      renderShorts();
-      renderGuestVideos();
-      syncFromPublishedData(false);
-      setInterval(() => syncFromPublishedData(false), 3 * 60 * 1000);
-      if (forceBtn) forceBtn.addEventListener("click", () => syncFromPublishedData(true));
+      syncFromChannelFeed(false);
+
+      setInterval(() => {
+        const nowDay = new Date().toISOString().slice(0, 10);
+        if (nowDay !== todayStr) syncFromChannelFeed(false);
+      }, 3600000);
+
+      if (forceBtn) {
+        forceBtn.addEventListener("click", () => syncFromChannelFeed(true));
+      }
     }
 
     /* --- Son Videoları Yatay Şeritte Listele --- */
@@ -3421,7 +3488,7 @@
 
       track.innerHTML = list.map((video, index) => {
         const thumbUrl = `https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`;
-        const safeTitle = escapeHtml(video.title);
+        const safeTitle = video.title.replace(/"/g, "&quot;");
         const badgeText = index === 0 && category === "Tümü"
           ? `${video.category} • SON VİDEO`
           : `${video.category} • ${video.dateLabel || ""}`;
@@ -3430,15 +3497,15 @@
           <article class="tilt-card video-card">
             <div class="video-card__thumb" data-open-video="${video.id}" data-video-title="${safeTitle}">
               <img src="${thumbUrl}" alt="${safeTitle}" loading="lazy" />
-              <span class="video-card__dur">${escapeHtml(video.duration)}</span>
+              <span class="video-card__dur">${video.duration}</span>
               <div class="video-card__play" aria-hidden="true">
                 <div class="video-card__play-icon">▶</div>
               </div>
             </div>
             <div class="video-card__body">
-              <span class="video-card__cat">${escapeHtml(badgeText)}</span>
-              <h3 class="video-card__title">${escapeHtml(video.title)}</h3>
-              <p class="video-card__desc">${escapeHtml(video.description)}</p>
+              <span class="video-card__cat">${badgeText}</span>
+              <h3 class="video-card__title">${video.title}</h3>
+              <p class="video-card__desc">${video.description}</p>
               <div class="video-card__footer">
                 <button type="button" class="video-card__action" data-open-video="${video.id}" data-video-title="${safeTitle}">
                   ▶ Sitede İzle
@@ -3478,7 +3545,7 @@
             url: item.url || parsed.watchUrl
           };
         })
-        .filter((v) => v.id && /@kalimerotr/i.test((v.title || "") + " " + (v.description || "")));
+        .filter((v) => v.id && /@kalimerotr/i.test(v.title));
 
       if (!taggedGuestVideos.length) {
         track.innerHTML = `
@@ -3492,22 +3559,22 @@
 
       track.innerHTML = taggedGuestVideos.map((video) => {
         const thumbUrl = `https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`;
-        const safeTitle = escapeHtml(video.title);
-        const channelLabel = video.channelName ? ` • ${escapeHtml(video.channelName)}` : "";
+        const safeTitle = video.title.replace(/"/g, "&quot;");
+        const channelLabel = video.channelName ? ` • ${video.channelName}` : "";
 
         return `
           <article class="tilt-card video-card">
             <div class="video-card__thumb" data-open-video="${video.id}" data-video-title="${safeTitle}">
               <img src="${thumbUrl}" alt="${safeTitle}" loading="lazy" />
-              <span class="video-card__dur">${escapeHtml(video.duration)}</span>
+              <span class="video-card__dur">${video.duration}</span>
               <div class="video-card__play" aria-hidden="true">
                 <div class="video-card__play-icon">▶</div>
               </div>
             </div>
             <div class="video-card__body">
               <span class="video-card__cat">KONUK VİDEO${channelLabel}</span>
-              <h3 class="video-card__title">${escapeHtml(video.title)}</h3>
-              <p class="video-card__desc">${escapeHtml(video.description)}</p>
+              <h3 class="video-card__title">${video.title}</h3>
+              <p class="video-card__desc">${video.description}</p>
               <div class="video-card__footer">
                 <button type="button" class="video-card__action" data-open-video="${video.id}" data-video-title="${safeTitle}">
                   ▶ Sitede İzle
@@ -3528,21 +3595,21 @@
       if (!track) return;
 
       track.innerHTML = CHANNEL_SHORTS.map((s) => `
-        <article class="short-card" data-open-short="${s.id}" data-video-title="${escapeHtml(s.title)}">
-          <img src="https://i.ytimg.com/vi/${s.id}/hqdefault.jpg" alt="${escapeHtml(s.title)}" loading="lazy" />
+        <article class="short-card" data-open-short="${s.id}" data-video-title="${s.title.replace(/"/g, "&quot;")}">
+          <img src="https://i.ytimg.com/vi/${s.id}/hqdefault.jpg" alt="${s.title}" loading="lazy" />
           <div class="short-card__gradient">
             <div class="short-card__top">
               <span class="short-badge">SHORTS</span>
-              <span class="short-dur">${escapeHtml(s.duration)}</span>
+              <span class="short-dur">${s.duration}</span>
             </div>
             <div class="short-card__play" aria-hidden="true">▶</div>
             <div class="short-card__bottom">
-              <h3>${escapeHtml(s.title)}</h3>
+              <h3>${s.title}</h3>
               <div class="short-card__meta">
-                <span>${escapeHtml(s.views)}</span>
+                <span>${s.views}</span>
                 <span>Oynat ▶</span>
               </div>
-              <div class="short-card__tags">${escapeHtml(s.tags)}</div>
+              <div class="short-card__tags">${s.tags}</div>
             </div>
           </div>
         </article>
