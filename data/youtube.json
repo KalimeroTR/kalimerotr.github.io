@@ -149,7 +149,24 @@
       "tags": "#shorts"
     }
   ],
-  "guestVideos": [],
+  "guestVideos": [
+    {
+      "id": "E2ZjepdUZTI",
+      "videoInput": "https://www.youtube.com/watch?v=E2ZjepdUZTI",
+      "url": "https://www.youtube.com/watch?v=E2ZjepdUZTI",
+      "title": "İLK DEFA EDİTÖRÜMLE OYNADIM!! (DOMİNE ETTİK) @KalimeroTR👿👿",
+      "uploadDate": "2026-12-06",
+      "publishedAt": "2026-12-06T12:10:31Z",
+      "dateLabel": "6 Aralık 2026",
+      "duration": "20:37",
+      "category": "",
+      "isShort": false,
+      "description": "Editör: @KalimeroTR cs2 memesense vac vac live counter strike counter strike 2 cs2 cheat exloader enigma enigmahvh nixware ...",
+      "channelName": "Erikdalı Çek",
+      "views": "284 görüntülenme",
+      "tags": ""
+    }
+  ],
   "errors": {},
   "channelTitle": "KalimeroTR",
   "channel": {
@@ -157,6 +174,6 @@
     "bannerUrl": "https://yt3.googleusercontent.com/FaPbYB2G3CHIq5vh_9k16APsIO7BK5IOEOcJjj0J4NKWJ5x5CBWM6cc9ykAtt87Wo3A1f1mPkw"
   },
   "subscriberCount": 31,
-  "lastGuestSearchAt": "2026-12-30T03:52:48Z",
-  "updatedAt": "2026-12-31T02:37:57Z"
+  "lastGuestSearchAt": "2026-12-31T02:53:01Z",
+  "updatedAt": "2026-12-31T02:53:01Z"
 }
