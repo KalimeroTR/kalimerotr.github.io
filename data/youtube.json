@@ -167,7 +167,10 @@
       "tags": ""
     }
   ],
-  "errors": {},
+  "errors": {
+    "api": "<urlopen error _ssl.c:1130: The handshake operation timed out>",
+    "videos": "YouTube RSS alınamadı: HTTP Error 503: Service Unavailable"
+  },
   "channelTitle": "KalimeroTR",
   "channel": {
     "avatarUrl": "https://yt3.ggpht.com/LOwkXulQPQofjleebyNGCA64aI11EpMxDm-nQll90xdMyMlFrnyh2MDpI3DNweTIT3rJ4smV=s800-c-k-c0x00ffffff-no-rj",
